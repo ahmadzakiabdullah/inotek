@@ -29,12 +29,6 @@ export default function PublicLayout({
                     </Link>
                     <nav className="hidden items-center gap-8 text-sm text-muted-foreground md:flex">
                         <Link
-                            href="/leaderboard"
-                            className="transition-colors hover:text-foreground"
-                        >
-                            Leaderboard
-                        </Link>
-                        <Link
                             href="/contact"
                             className="transition-colors hover:text-foreground"
                         >
@@ -69,7 +63,6 @@ export default function PublicLayout({
                 {open && (
                     <div className="border-t border-border/60 px-6 py-4 md:hidden">
                         <div className="flex flex-col gap-4 text-sm">
-                            <Link href="/leaderboard">Leaderboard</Link>
                             <Link href="/contact" onClick={() => setOpen(false)}>Contact</Link>
                             <Link href={auth.user ? dashboard() : login()}>
                                 {auth.user ? 'Dashboard' : 'Log in'}

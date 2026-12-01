@@ -12,6 +12,7 @@
 /resources/js/wayfinder
 /vendor
 .DS_Store
+Thumbs.db
 .env
 .env.backup
 .env.production

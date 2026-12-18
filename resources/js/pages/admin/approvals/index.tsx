@@ -19,6 +19,7 @@ import {
     Plus,
     Trash2,
     UserPlus,
+    RotateCcw,
 } from 'lucide-react';
 import React, { useState, useMemo, useEffect } from 'react';
 import InputError from '@/components/input-error';
@@ -135,6 +136,8 @@ export default function ApprovalsIndex({ projects, sessions, categories, student
     const [editingProject, setEditingProject] = useState<Project | null>(null);
 
     const [rejectProject, setRejectProject] = useState<Project | null>(null);
+    // The comments dialog either rejects a submitted project or reopens a cancelled one.
+    const [rejectMode, setRejectMode] = useState<'reject' | 'reopen'>('reject');
     const [editCodeProject, setEditCodeProject] = useState<Project | null>(
         null,
     );
@@ -406,7 +409,8 @@ return;
         }
     };
 
-    const handleOpenReject = (project: Project) => {
+    const handleOpenReject = (project: Project, mode: 'reject' | 'reopen' = 'reject') => {
+        setRejectMode(mode);
         setRejectProject(project);
         rejectForm.setData('admin_comments', '');
         rejectForm.clearErrors();
@@ -419,7 +423,7 @@ return;
 return;
 }
 
-        rejectForm.post(`/dashboard/approvals/${rejectProject.id}/reject`, {
+        rejectForm.post(`/dashboard/approvals/${rejectProject.id}/${rejectMode}`, {
             onSuccess: () => {
                 setRejectProject(null);
                 rejectForm.reset();
@@ -937,6 +941,21 @@ return;
                                                                             <XOctagon className="h-4 w-4" />
                                                                         </Button>
                                                                     </>
+                                                                ) : project.status === 6 && userRole === 'admin' ? (
+                                                                    // Cancelled projects can be reopened for editing
+                                                                    // (ProjectApprovalController::reopen).
+                                                                    <Button
+                                                                        type="button"
+                                                                        variant="outline"
+                                                                        size="sm"
+                                                                        onClick={() => handleOpenReject(project, 'reopen')}
+                                                                        className="h-8 gap-1.5 px-2.5 text-amber-600 hover:bg-amber-500/10"
+                                                                        title="Reopen for editing"
+                                                                        aria-label={`Reopen ${project.title} for editing`}
+                                                                    >
+                                                                        <RotateCcw className="h-4 w-4" />
+                                                                        Reopen
+                                                                    </Button>
                                                                 ) : (
                                                                     // Only submitted projects can be rejected
                                                                     // (ProjectApprovalController::reject).
@@ -1456,10 +1475,15 @@ setEditingProject(null);
             >
                 <DialogContent className="sm:max-w-[425px]">
                     <DialogHeader>
-                        <DialogTitle>Reject & Request Modification</DialogTitle>
+                        <DialogTitle>
+                            {rejectMode === 'reopen'
+                                ? 'Reopen Cancelled Project'
+                                : 'Reject & Request Modification'}
+                        </DialogTitle>
                         <DialogDescription>
-                            Explain what changes the participant needs to make
-                            to their project registration.
+                            {rejectMode === 'reopen'
+                                ? 'The project returns to the participant as "Edit Project" so they can update and resubmit it. Explain why it is being reopened.'
+                                : 'Explain what changes the participant needs to make to their project registration.'}
                         </DialogDescription>
                     </DialogHeader>
                     {rejectProject && (
@@ -1498,12 +1522,16 @@ setEditingProject(null);
                                 </Button>
                                 <Button
                                     type="submit"
-                                    variant="destructive"
+                                    variant={rejectMode === 'reopen' ? 'default' : 'destructive'}
                                     disabled={rejectForm.processing}
                                 >
-                                    {rejectForm.processing
-                                        ? 'Rejecting...'
-                                        : 'Confirm Rejection'}
+                                    {rejectMode === 'reopen'
+                                        ? rejectForm.processing
+                                            ? 'Reopening...'
+                                            : 'Confirm Reopen'
+                                        : rejectForm.processing
+                                          ? 'Rejecting...'
+                                          : 'Confirm Rejection'}
                                 </Button>
                             </DialogFooter>
                         </form>

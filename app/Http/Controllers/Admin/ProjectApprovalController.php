@@ -239,27 +239,61 @@ class ProjectApprovalController extends Controller
             "Rejected project: '{$project->title}' (Reason: {$validated['admin_comments']})"
         );
 
-        // Notify Student
+        $this->notifyReturned($project, $validated['admin_comments']);
+
+        $this->toast(['type' => 'warning', 'message' => __('Project rejected and sent back for editing.')]);
+
+        return redirect()->route('admin.approvals.index');
+    }
+
+    /**
+     * Reopen a cancelled project so the participant can edit and resubmit it.
+     */
+    public function reopen(Request $request, Project $project): RedirectResponse
+    {
+        $validated = $request->validate([
+            'admin_comments' => ['required', 'string', 'max:1000'],
+        ]);
+
+        if ($project->status !== Project::STATUS_CANCELLED) {
+            abort(403, __('Only cancelled projects can be reopened.'));
+        }
+
+        $project->update([
+            'status' => Project::STATUS_EDIT,
+            'admin_comments' => $validated['admin_comments'],
+        ]);
+
+        AuditLogger::log(
+            'REOPEN_PROJECT',
+            "Reopened cancelled project: '{$project->title}' (Reason: {$validated['admin_comments']})"
+        );
+
+        $this->notifyReturned($project, $validated['admin_comments']);
+
+        $this->toast(['type' => 'success', 'message' => __('Project reopened and sent back for editing.')]);
+
+        return redirect()->route('admin.approvals.index');
+    }
+
+    private function notifyReturned(Project $project, string $comments): void
+    {
         try {
             $project->user?->notify(new SystemNotification(
                 'Project Returned for Editing',
-                "Your project '{$project->title}' has been returned for correction. Reason: {$validated['admin_comments']}",
+                "Your project '{$project->title}' has been returned for correction. Reason: {$comments}",
                 '/dashboard/projects',
                 'warning',
                 mailEvent: 'project_returned',
                 mailData: [
                     'project_title' => $project->title,
                     'project_code' => $project->pcode,
-                    'comments' => $validated['admin_comments'],
+                    'comments' => $comments,
                 ],
             ));
         } catch (\Exception $e) {
             report($e);
         }
-
-        $this->toast(['type' => 'warning', 'message' => __('Project rejected and sent back for editing.')]);
-
-        return redirect()->route('admin.approvals.index');
     }
 
     /**

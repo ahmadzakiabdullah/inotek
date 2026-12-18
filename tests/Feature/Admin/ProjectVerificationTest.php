@@ -184,6 +184,78 @@ class ProjectVerificationTest extends TestCase
         ]);
     }
 
+    private function projectWithStatus(int $status): Project
+    {
+        $session = CompetitionSession::create(['name' => 'Session 1', 'is_active' => true]);
+        $category = Category::create(['session_id' => $session->id, 'code' => 'C1', 'name' => 'Tech']);
+
+        return Project::create([
+            'session_id' => $session->id,
+            'category_id' => $category->id,
+            'user_id' => User::factory()->create(['role_id' => 4])->id,
+            'title' => 'Project 1',
+            'abstract' => 'Sample',
+            'institution_type' => 'utem',
+            'status' => $status,
+            'supervisor_name' => 'Super',
+            'supervisor_email' => 's@test.com',
+        ]);
+    }
+
+    public function test_admin_can_reopen_cancelled_project(): void
+    {
+        $admin = User::factory()->create(['role_id' => 1]);
+        $project = $this->projectWithStatus(Project::STATUS_CANCELLED);
+
+        $response = $this->actingAs($admin)->post(route('admin.approvals.reopen', $project), [
+            'admin_comments' => 'Cancelled by mistake, please resubmit.',
+        ]);
+
+        $response->assertRedirect(route('admin.approvals.index'));
+        $this->assertDatabaseHas('projects', [
+            'id' => $project->id,
+            'status' => Project::STATUS_EDIT,
+            'admin_comments' => 'Cancelled by mistake, please resubmit.',
+        ]);
+    }
+
+    public function test_reopen_requires_comments(): void
+    {
+        $admin = User::factory()->create(['role_id' => 1]);
+        $project = $this->projectWithStatus(Project::STATUS_CANCELLED);
+
+        $this->actingAs($admin)
+            ->post(route('admin.approvals.reopen', $project), ['admin_comments' => ''])
+            ->assertSessionHasErrors('admin_comments');
+
+        $this->assertSame(Project::STATUS_CANCELLED, $project->fresh()->status);
+    }
+
+    public function test_only_cancelled_projects_can_be_reopened(): void
+    {
+        $admin = User::factory()->create(['role_id' => 1]);
+        $project = $this->projectWithStatus(Project::STATUS_APPROVED);
+
+        $this->actingAs($admin)
+            ->post(route('admin.approvals.reopen', $project), ['admin_comments' => 'Reopen'])
+            ->assertForbidden();
+
+        $this->assertSame(Project::STATUS_APPROVED, $project->fresh()->status);
+    }
+
+    public function test_lecturer_cannot_reopen_cancelled_project(): void
+    {
+        $lecturer = User::factory()->create(['role_id' => 2, 'email' => 'lecturer@utem.edu.my']);
+        $project = $this->projectWithStatus(Project::STATUS_CANCELLED);
+        $project->update(['supervisor_email' => 'lecturer@utem.edu.my']);
+
+        $this->actingAs($lecturer)
+            ->post(route('admin.approvals.reopen', $project), ['admin_comments' => 'Reopen'])
+            ->assertForbidden();
+
+        $this->assertSame(Project::STATUS_CANCELLED, $project->fresh()->status);
+    }
+
     public function test_admin_can_override_project_code(): void
     {
         $admin = User::factory()->create(['role_id' => 1]);

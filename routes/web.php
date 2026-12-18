@@ -85,6 +85,7 @@ Route::middleware(['auth', 'verified', 'role:admin'])
         // Use POST because IIS blocks PUT, PATCH and DELETE before Laravel receives them.
         Route::post('approvals/{project}/delete', [ProjectApprovalController::class, 'destroy'])->name('approvals.delete');
         Route::post('approvals/{project}/update', [ProjectApprovalController::class, 'updateProject'])->name('approvals.updateProject');
+        Route::post('approvals/{project}/reopen', [ProjectApprovalController::class, 'reopen'])->name('approvals.reopen');
         // IIS may reject PUT/PATCH/DELETE before Laravel receives the request.
         Route::resource('rubrics', RubricController::class)->except(['create', 'show', 'edit', 'update', 'destroy']);
         Route::post('rubrics/{rubric}/update', [RubricController::class, 'update'])->name('rubrics.update');

@@ -144,19 +144,26 @@ Route::middleware(['auth', 'verified', 'role:judge'])
         Route::post('evaluations/{project}', [JudgeController::class, 'store']);
     });
 
-Route::middleware(['auth', 'verified', 'role:admin'])
+// Judge Assignments: admins, plus lecturers an admin has allowed to assign
+// judges (users.can_assign_judges). Auto-assign stays admin-only below.
+Route::middleware(['auth', 'verified', 'can:assign-judges'])
     ->prefix('dashboard')
     ->name('admin.')
     ->group(function () {
-        // Judge Assignments
         Route::get('assignments', [JudgeAssignmentController::class, 'index'])->name('assignments.index');
         Route::post('assignments', [JudgeAssignmentController::class, 'store'])->name('assignments.store');
-        // Must be registered before assignments/{assignment}.
-        Route::post('assignments/auto', [JudgeAssignmentController::class, 'autoAssign'])->name('assignments.auto');
         Route::post('assignments/bulk', [JudgeAssignmentController::class, 'bulk'])->name('assignments.bulk');
         // IIS may reject DELETE before Laravel receives the request.
         Route::post('assignments/{assignment}/delete', [JudgeAssignmentController::class, 'destroy'])->name('assignments.delete');
         Route::delete('assignments/{assignment}', [JudgeAssignmentController::class, 'destroy'])->name('assignments.destroy');
+    });
+
+Route::middleware(['auth', 'verified', 'role:admin'])
+    ->prefix('dashboard')
+    ->name('admin.')
+    ->group(function () {
+        // Auto-assign changes every project in the round at once, so only admins may run it.
+        Route::post('assignments/auto', [JudgeAssignmentController::class, 'autoAssign'])->name('assignments.auto');
 
         // Round 2 Shortlisting & Scoring
         Route::get('round2', [Round2Controller::class, 'index'])->name('round2.index');

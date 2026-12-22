@@ -23,6 +23,7 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
  * @property string $name
  * @property string $email
  * @property int|null $role_id
+ * @property bool $can_assign_judges
  * @property-read Role|null $role
  * @property Carbon|null $email_verified_at
  * @property string $password
@@ -31,7 +32,7 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
  * @property Carbon|null $two_factor_confirmed_at
  * @property string|null $remember_token
  */
-#[Fillable(['name', 'username', 'email', 'password', 'role_id'])]
+#[Fillable(['name', 'username', 'email', 'password', 'role_id', 'can_assign_judges'])]
 #[Hidden(['password', 'two_factor_secret', 'two_factor_recovery_codes', 'remember_token'])]
 class User extends Authenticatable implements PasskeyUser
 {
@@ -54,6 +55,7 @@ class User extends Authenticatable implements PasskeyUser
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'two_factor_confirmed_at' => 'datetime',
+            'can_assign_judges' => 'boolean',
         ];
     }
 
@@ -95,6 +97,16 @@ class User extends Authenticatable implements PasskeyUser
         }
 
         return $roleName === $roles;
+    }
+
+    /**
+     * Admins can always manage judge assignments; lecturers only when an
+     * admin has given them the permission.
+     */
+    public function canAssignJudges(): bool
+    {
+        return $this->hasRole('admin')
+            || ($this->hasRole('lecturer') && $this->can_assign_judges);
     }
 
     /**

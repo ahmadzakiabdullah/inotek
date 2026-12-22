@@ -8,6 +8,8 @@ export type User = {
     two_factor_enabled?: boolean;
     /** Role name shared by HandleInertiaRequests (admin, lecturer, judge, user). */
     role?: string | null;
+    /** Admins, and lecturers an admin has allowed to assign judges. */
+    can_assign_judges?: boolean;
     created_at: string;
     updated_at: string;
     [key: string]: unknown;

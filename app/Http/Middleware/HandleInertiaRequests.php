@@ -49,6 +49,7 @@ class HandleInertiaRequests extends Middleware
             'auth' => [
                 'user' => $request->user() ? array_merge($request->user()->toArray(), [
                     'role' => $request->user()->role?->name,
+                    'can_assign_judges' => $request->user()->canAssignJudges(),
                 ]) : null,
                 'notifications_unread_count' => $request->user()
                     ? $request->user()->unreadNotifications()->count()

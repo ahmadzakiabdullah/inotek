@@ -38,9 +38,11 @@ class UserController extends Controller
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
             'password' => ['required', 'string', Password::defaults()],
             'role_id' => ['required', 'exists:roles,id'],
+            'can_assign_judges' => ['sometimes', 'boolean'],
         ]);
 
         $validated['password'] = Hash::make($validated['password']);
+        $validated['can_assign_judges'] = $this->canAssignJudgesFor($validated);
 
         $newUser = User::create($validated);
 
@@ -81,7 +83,10 @@ class UserController extends Controller
             ],
             'password' => ['nullable', 'string', Password::defaults()],
             'role_id' => ['required', 'exists:roles,id'],
+            'can_assign_judges' => ['sometimes', 'boolean'],
         ]);
+
+        $validated['can_assign_judges'] = $this->canAssignJudgesFor($validated);
 
         if (! empty($validated['password'])) {
             $validated['password'] = Hash::make($validated['password']);
@@ -104,10 +109,30 @@ class UserController extends Controller
             "Updated user: '{$user->name}' (Email: {$user->email}, Role ID: {$user->role_id})"
         );
 
+        if ($user->wasChanged('can_assign_judges')) {
+            AuditLogger::log(
+                $user->can_assign_judges ? 'GRANT_ASSIGN_JUDGES' : 'REVOKE_ASSIGN_JUDGES',
+                ($user->can_assign_judges ? 'Allowed' : 'Removed permission for')
+                    ." '{$user->name}' (Email: {$user->email}) to assign judges to projects."
+            );
+        }
+
         $msg = __('User updated successfully.');
         $this->toast(['type' => 'success', 'message' => $msg]);
 
         return redirect()->route('admin.users.index');
+    }
+
+    /**
+     * Only lecturers can hold the judge-assignment permission; changing a
+     * lecturer to another role clears it.
+     *
+     * @param  array<string, mixed>  $validated
+     */
+    private function canAssignJudgesFor(array $validated): bool
+    {
+        return ! empty($validated['can_assign_judges'])
+            && Role::whereKey($validated['role_id'])->where('name', 'lecturer')->exists();
     }
 
     /**

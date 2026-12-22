@@ -35,11 +35,12 @@ class JudgeAssignmentController extends Controller
      * what the page needs to grey out ineligible judges before submitting.
      * The server re-checks every rule when an assignment is made.
      */
-    public function index(): Response
+    public function index(Request $request): Response
     {
         $activeSession = CompetitionSession::active();
         $autoAssign = [
-            'enabled' => JudgeAutoAssigner::isEnabled(),
+            // Lecturers with assignment permission never see auto-assign: it is admin-only.
+            'enabled' => JudgeAutoAssigner::isEnabled() && $request->user()->hasRole('admin'),
             'judgesPerProject' => JudgeAutoAssigner::judgesPerProject(),
             'max' => JudgeAutoAssigner::MAX_JUDGES_PER_PROJECT,
         ];

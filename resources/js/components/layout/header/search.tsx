@@ -23,6 +23,7 @@ export default function Search() {
     const [open, setOpen] = useState(false);
     const { props } = usePage();
     const userRole = (props.auth as any)?.user?.role;
+    const canAssignJudges = Boolean((props.auth as any)?.user?.can_assign_judges);
 
     useEffect(() => {
         const down = (e: KeyboardEvent) => {
@@ -37,7 +38,7 @@ export default function Search() {
     }, []);
 
     const items = React.useMemo(() => {
-        const rawGroups = getNavItems(userRole);
+        const rawGroups = getNavItems(userRole, canAssignJudges);
 
         return rawGroups.map(group => {
             const flattenedItems: any[] = [];
@@ -60,7 +61,7 @@ export default function Search() {
                 items: flattenedItems,
             };
         });
-    }, [userRole]);
+    }, [userRole, canAssignJudges]);
 
     return (
         <div className="lg:flex-1">

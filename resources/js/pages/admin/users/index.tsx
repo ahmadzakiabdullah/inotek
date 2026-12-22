@@ -18,6 +18,7 @@ import React, { useState, useMemo, useEffect } from 'react';
 import InputError from '@/components/input-error';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
 import {
     Card,
     CardContent,
@@ -62,6 +63,7 @@ interface User {
     email: string;
     role_id: number | null;
     role: Role | null;
+    can_assign_judges?: boolean;
     created_at?: string | null;
     updated_at?: string | null;
 }
@@ -69,6 +71,48 @@ interface User {
 interface Props {
     users: User[];
     roles: Role[];
+}
+
+/**
+ * Lets an admin allow a lecturer to manage judge assignments. Shown only
+ * while the selected role is lecturer; the server ignores it for other roles.
+ */
+function AssignJudgesField({
+    id,
+    roles,
+    roleId,
+    checked,
+    onChange,
+}: {
+    id: string;
+    roles: Role[];
+    roleId: string;
+    checked: boolean;
+    onChange: (checked: boolean) => void;
+}) {
+    const isLecturer = roles.find((role) => role.id.toString() === roleId)?.name === 'lecturer';
+
+    if (!isLecturer) {
+        return null;
+    }
+
+    return (
+        <div className="flex items-start gap-3 rounded-md border p-3">
+            <Checkbox
+                id={id}
+                checked={checked}
+                onCheckedChange={(value) => onChange(value === true)}
+                className="mt-0.5"
+            />
+            <div className="grid gap-1">
+                <Label htmlFor={id}>Can assign judges</Label>
+                <p className="text-xs text-muted-foreground">
+                    Lets this lecturer assign judges to and remove them from
+                    projects. Auto-assign stays with admins.
+                </p>
+            </div>
+        </div>
+    );
 }
 
 export default function UsersIndex({ users, roles }: Props) {
@@ -94,6 +138,7 @@ export default function UsersIndex({ users, roles }: Props) {
         email: '',
         password: '',
         role_id: '4', // Default role 'user'
+        can_assign_judges: false,
     });
 
     // Inertia form for edit
@@ -103,6 +148,7 @@ export default function UsersIndex({ users, roles }: Props) {
         email: '',
         password: '', // Optional
         role_id: '',
+        can_assign_judges: false,
     });
 
     // Inertia form for delete
@@ -230,6 +276,7 @@ return filteredUsers;
             email: user.email,
             password: '',
             role_id: user.role_id?.toString() ?? '',
+            can_assign_judges: Boolean(user.can_assign_judges),
         });
         editForm.clearErrors();
         setIsEditOpen(true);
@@ -556,6 +603,11 @@ return;
                                                         {user.role?.label ||
                                                             'No Role'}
                                                     </Badge>
+                                                    {user.role?.name === 'lecturer' && user.can_assign_judges && (
+                                                        <Badge variant="outline" className="ml-1.5">
+                                                            Assigns judges
+                                                        </Badge>
+                                                    )}
                                                 </TableCell>
                                                 <TableCell className="pr-6 text-right">
                                                     <div className="flex items-center justify-end gap-2">
@@ -800,6 +852,13 @@ return;
                             </NativeSelect>
                             <InputError message={createForm.errors.role_id} />
                         </div>
+                        <AssignJudgesField
+                            id="can_assign_judges"
+                            roles={roles}
+                            roleId={createForm.data.role_id}
+                            checked={createForm.data.can_assign_judges}
+                            onChange={(value) => createForm.setData('can_assign_judges', value)}
+                        />
                         <DialogFooter className="pt-4">
                             <Button
                                 type="button"
@@ -948,6 +1007,13 @@ return;
                                     )}
                                 <InputError message={editForm.errors.role_id} />
                             </div>
+                            <AssignJudgesField
+                                id="edit-can_assign_judges"
+                                roles={roles}
+                                roleId={editForm.data.role_id}
+                                checked={editForm.data.can_assign_judges}
+                                onChange={(value) => editForm.setData('can_assign_judges', value)}
+                            />
                             <DialogFooter className="pt-4">
                                 <Button
                                     type="button"

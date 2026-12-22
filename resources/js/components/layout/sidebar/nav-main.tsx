@@ -92,7 +92,10 @@ type NavItem = {
     items?: NavItem;
 }[];
 
-export function getNavItems(userRole: string | null | undefined): NavGroup[] {
+export function getNavItems(
+    userRole: string | null | undefined,
+    canAssignJudges = false,
+): NavGroup[] {
     const items: NavGroup[] = [
         {
             title: 'Platform',
@@ -237,6 +240,14 @@ export function getNavItems(userRole: string | null | undefined): NavGroup[] {
                     href: '/dashboard/approvals',
                     icon: SquareCheckIcon,
                 },
+                // Only lecturers an admin has allowed to assign judges.
+                ...(canAssignJudges
+                    ? [{
+                        title: 'Judge Assignments',
+                        href: '/dashboard/assignments',
+                        icon: ClipboardCheckIcon,
+                    }]
+                    : []),
             ],
         });
     }
@@ -302,10 +313,11 @@ export function NavMain() {
     const { isMobile } = useSidebar();
     const user = (props.auth as any)?.user;
     const userRole = user?.role;
+    const canAssignJudges = Boolean(user?.can_assign_judges);
 
     const filteredItems = React.useMemo(() => {
-        return getNavItems(userRole);
-    }, [userRole]);
+        return getNavItems(userRole, canAssignJudges);
+    }, [userRole, canAssignJudges]);
 
     return (
         <>

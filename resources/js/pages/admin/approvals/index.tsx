@@ -804,21 +804,21 @@ return;
                                                                 </span>
                                                             )}
                                                         </TableCell>
-                                                        <TableCell className="max-w-sm truncate font-medium">
+                                                        <TableCell className="min-w-[280px] whitespace-normal font-medium">
                                                             <button
                                                                 onClick={() =>
                                                                     toggleRow(
                                                                         project.id,
                                                                     )
                                                                 }
-                                                                className="flex w-full items-center gap-1.5 truncate text-left font-semibold hover:underline"
+                                                                className="flex w-full items-start gap-1.5 text-left font-semibold hover:underline"
                                                             >
                                                                 {isExpanded ? (
-                                                                    <ChevronUp className="h-4 w-4 shrink-0 opacity-60" />
+                                                                    <ChevronUp className="mt-0.5 h-4 w-4 shrink-0 opacity-60" />
                                                                 ) : (
-                                                                    <ChevronDown className="h-4 w-4 shrink-0 opacity-60" />
+                                                                    <ChevronDown className="mt-0.5 h-4 w-4 shrink-0 opacity-60" />
                                                                 )}
-                                                                <span className="truncate">
+                                                                <span className="min-w-0 break-words">
                                                                     {
                                                                         project.title
                                                                     }

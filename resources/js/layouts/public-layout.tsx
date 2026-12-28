@@ -63,7 +63,12 @@ export default function PublicLayout({
                 {open && (
                     <div className="border-t border-border/60 px-6 py-4 md:hidden">
                         <div className="flex flex-col gap-4 text-sm">
-                            <Link href="/contact" onClick={() => setOpen(false)}>Contact</Link>
+                            <Link
+                                href="/contact"
+                                onClick={() => setOpen(false)}
+                            >
+                                Contact
+                            </Link>
                             <Link href={auth.user ? dashboard() : login()}>
                                 {auth.user ? 'Dashboard' : 'Log in'}
                             </Link>

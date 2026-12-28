@@ -30,10 +30,14 @@ export default function ManagePasskeys(props: Props) {
 
     const handleDelete = (id: number, onError: () => void) => {
         // POST + _method: IIS rejects real DELETE requests.
-        router.post(destroy.url(id), { _method: 'delete' }, {
-            preserveScroll: true,
-            onError,
-        });
+        router.post(
+            destroy.url(id),
+            { _method: 'delete' },
+            {
+                preserveScroll: true,
+                onError,
+            },
+        );
     };
 
     const handleRegisterSuccess = () => {

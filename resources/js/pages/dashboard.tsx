@@ -162,8 +162,8 @@ const getStatusDetails = (status: number) => {
 
 const StatsGrid = ({ stats }: { stats: Props['stats'] }) => {
     if (!stats) {
-return null;
-}
+        return null;
+    }
 
     return (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -263,8 +263,8 @@ const AdminDashboard = ({
 
     const handleNudgeJudges = () => {
         if (pendingJudges.length === 0) {
-return;
-}
+            return;
+        }
 
         if (
             confirm(
@@ -848,7 +848,9 @@ const UserDashboard = ({
                             </p>
                         </div>
 
-                        {(project.poster_url || project.video_url || project.admin_comments) && (
+                        {(project.poster_url ||
+                            project.video_url ||
+                            project.admin_comments) && (
                             <div className="grid gap-4 sm:grid-cols-2">
                                 {project.poster_url && (
                                     <a
@@ -871,7 +873,7 @@ const UserDashboard = ({
                                     </a>
                                 )}
                                 {project.admin_comments && (
-                                    <div className="space-y-1 rounded-lg border border-orange-200/60 bg-orange-50/50 p-3 text-sm dark:border-orange-900/50 dark:bg-orange-950/20 sm:col-span-2">
+                                    <div className="space-y-1 rounded-lg border border-orange-200/60 bg-orange-50/50 p-3 text-sm sm:col-span-2 dark:border-orange-900/50 dark:bg-orange-950/20">
                                         <span className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
                                             Administrator feedback
                                         </span>

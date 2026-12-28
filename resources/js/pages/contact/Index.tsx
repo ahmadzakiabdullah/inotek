@@ -27,18 +27,32 @@ export default function ContactIndex() {
                         <div className="flex size-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
                             <Mail className="size-5" aria-hidden="true" />
                         </div>
-                        <h2 className="mt-6 text-xl font-semibold">INOTEK Secretariat</h2>
+                        <h2 className="mt-6 text-xl font-semibold">
+                            INOTEK Secretariat
+                        </h2>
                         <p className="mt-3 text-sm leading-6 text-muted-foreground">
                             For INOTEK enquiries, contact the Faculty of
                             Electronic and Computer Technology and Engineering.
                         </p>
                         <div className="mt-6 space-y-3 text-sm">
-                            <a className="flex items-center gap-3 font-medium hover:text-primary" href="tel:+6062292118">
-                                <Phone className="size-4 text-muted-foreground" aria-hidden="true" />
+                            <a
+                                className="flex items-center gap-3 font-medium hover:text-primary"
+                                href="tel:+6062292118"
+                            >
+                                <Phone
+                                    className="size-4 text-muted-foreground"
+                                    aria-hidden="true"
+                                />
                                 +606-2292118
                             </a>
-                            <a className="flex items-center gap-3 font-medium hover:text-primary" href="mailto:ftkek@utem.edu.my">
-                                <Mail className="size-4 text-muted-foreground" aria-hidden="true" />
+                            <a
+                                className="flex items-center gap-3 font-medium hover:text-primary"
+                                href="mailto:ftkek@utem.edu.my"
+                            >
+                                <Mail
+                                    className="size-4 text-muted-foreground"
+                                    aria-hidden="true"
+                                />
                                 ftkek@utem.edu.my
                             </a>
                         </div>
@@ -54,10 +68,13 @@ export default function ContactIndex() {
                             Engineering, Universiti Teknikal Malaysia Melaka.
                         </p>
                         <div className="mt-5 flex items-start gap-3 text-sm leading-6 text-muted-foreground">
-                            <MapPin className="mt-1 size-4 shrink-0" aria-hidden="true" />
+                            <MapPin
+                                className="mt-1 size-4 shrink-0"
+                                aria-hidden="true"
+                            />
                             <span>
-                                Hang Tuah Jaya, 76100 Durian Tunggal,
-                                Melaka, Malaysia.
+                                Hang Tuah Jaya, 76100 Durian Tunggal, Melaka,
+                                Malaysia.
                             </span>
                         </div>
                         <a
@@ -67,16 +84,20 @@ export default function ContactIndex() {
                             className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-primary underline underline-offset-4 hover:opacity-80"
                         >
                             Visit faculty website
-                            <ArrowUpRight className="size-4" aria-hidden="true" />
+                            <ArrowUpRight
+                                className="size-4"
+                                aria-hidden="true"
+                            />
                         </a>
                     </article>
                 </div>
 
                 <div className="mx-auto mt-10 max-w-4xl rounded-2xl bg-muted/40 px-6 py-5 text-center text-sm text-muted-foreground">
-                    <p>
-                        INOTEK — Universiti Teknikal Malaysia Melaka
-                    </p>
-                    <Link href="/" className="mt-2 inline-block font-medium text-foreground underline underline-offset-4">
+                    <p>INOTEK — Universiti Teknikal Malaysia Melaka</p>
+                    <Link
+                        href="/"
+                        className="mt-2 inline-block font-medium text-foreground underline underline-offset-4"
+                    >
                         Return to homepage
                     </Link>
                 </div>

@@ -4,14 +4,14 @@ import ProfileController from '@/actions/App/Http/Controllers/Settings/ProfileCo
 import DeleteUser from '@/components/delete-user';
 import Heading from '@/components/heading';
 import InputError from '@/components/input-error';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { useInitials } from '@/hooks/use-initials';
 import { edit } from '@/routes/profile';
 import { send } from '@/routes/verification';
 import type { Auth } from '@/types';
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { useInitials } from '@/hooks/use-initials';
 
 type PageProps = {
     auth: Auth;
@@ -27,7 +27,8 @@ export default function Profile({
     const { auth } = usePage<PageProps>().props;
     const getInitials = useInitials();
     // Must match ProfileUpdateRequest::EMAIL_LOCKED_ROLES on the server.
-    const emailLocked = auth.user.role === 'lecturer' || auth.user.role === 'judge';
+    const emailLocked =
+        auth.user.role === 'lecturer' || auth.user.role === 'judge';
 
     return (
         <>
@@ -50,7 +51,9 @@ export default function Profile({
                     </Avatar>
                     <div>
                         <p className="text-sm font-medium">{auth.user.name}</p>
-                        <p className="text-xs text-muted-foreground">Profile initials</p>
+                        <p className="text-xs text-muted-foreground">
+                            Profile initials
+                        </p>
                     </div>
                 </div>
 
@@ -112,14 +115,23 @@ export default function Profile({
                                     name="email"
                                     required
                                     readOnly={emailLocked}
-                                    aria-describedby={emailLocked ? 'email-locked-hint' : undefined}
+                                    aria-describedby={
+                                        emailLocked
+                                            ? 'email-locked-hint'
+                                            : undefined
+                                    }
                                     autoComplete="username"
                                     placeholder="Email address"
                                 />
 
                                 {emailLocked && (
-                                    <p id="email-locked-hint" className="text-xs text-muted-foreground">
-                                        Your email address links you to supervised projects and judging checks. Contact an administrator to change it.
+                                    <p
+                                        id="email-locked-hint"
+                                        className="text-xs text-muted-foreground"
+                                    >
+                                        Your email address links you to
+                                        supervised projects and judging checks.
+                                        Contact an administrator to change it.
                                     </p>
                                 )}
 

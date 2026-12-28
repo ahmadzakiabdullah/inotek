@@ -35,32 +35,40 @@ const typeColors: Record<string, string> = {
 
 const playNotificationSound = () => {
     try {
-        const AudioContext = window.AudioContext || (window as any).webkitAudioContext;
+        const AudioContext =
+            window.AudioContext || (window as any).webkitAudioContext;
 
         if (!AudioContext) {
-return;
-}
+            return;
+        }
 
         const ctx = new AudioContext();
-        
-        const playNote = (freq: number, startTime: number, duration: number) => {
+
+        const playNote = (
+            freq: number,
+            startTime: number,
+            duration: number,
+        ) => {
             const osc = ctx.createOscillator();
             const gain = ctx.createGain();
-            
+
             osc.type = 'sine';
             osc.frequency.setValueAtTime(freq, startTime);
-            
+
             gain.gain.setValueAtTime(0, startTime);
             gain.gain.linearRampToValueAtTime(0.12, startTime + 0.04);
-            gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
-            
+            gain.gain.exponentialRampToValueAtTime(
+                0.0001,
+                startTime + duration,
+            );
+
             osc.connect(gain);
             gain.connect(ctx.destination);
-            
+
             osc.start(startTime);
             osc.stop(startTime + duration);
         };
-        
+
         const now = ctx.currentTime;
         playNote(523.25, now, 0.3); // C5
         playNote(659.25, now + 0.08, 0.3); // E5
@@ -78,12 +86,12 @@ const Notifications = () => {
 
     useEffect(() => {
         if (!user || !(window as any).Echo) {
-return;
-}
+            return;
+        }
 
         const echo = (window as any).Echo;
         const channel = echo.private(`App.Models.User.${user.id}`);
-        
+
         channel.notification((notification: any) => {
             // Reload the notifications list dynamically
             router.reload({ only: ['auth'] });
@@ -116,13 +124,17 @@ return;
     }, [user?.id]);
 
     const handleNotificationClick = (item: Notification) => {
-        router.post(`/dashboard/notifications/${item.id}/read`, {}, {
-            onSuccess: () => {
-                if (item.action_url && item.action_url !== '#') {
-                    router.visit(item.action_url);
-                }
-            }
-        });
+        router.post(
+            `/dashboard/notifications/${item.id}/read`,
+            {},
+            {
+                onSuccess: () => {
+                    if (item.action_url && item.action_url !== '#') {
+                        router.visit(item.action_url);
+                    }
+                },
+            },
+        );
     };
 
     const handleMarkAllAsRead = (e: React.MouseEvent) => {
@@ -146,8 +158,8 @@ return;
                 className="ms-4 w-80 p-0"
             >
                 <DropdownMenuLabel className="sticky top-0 z-10 bg-background p-0 dark:bg-muted">
-                    <div className="flex justify-between items-center border-b px-6 py-4">
-                        <div className="font-medium text-sm">Notifications</div>
+                    <div className="flex items-center justify-between border-b px-6 py-4">
+                        <div className="text-sm font-medium">Notifications</div>
                         {list.length > 0 && (
                             <Button
                                 variant="link"
@@ -167,29 +179,39 @@ return;
                             <DropdownMenuItem
                                 key={item.id || key}
                                 onClick={() => handleNotificationClick(item)}
-                                className="group flex cursor-pointer items-start gap-3 rounded-none border-b px-4 py-3 hover:bg-muted/40 transition-colors"
+                                className="group flex cursor-pointer items-start gap-3 rounded-none border-b px-4 py-3 transition-colors hover:bg-muted/40"
                             >
                                 <div className="flex flex-1 items-start gap-3">
                                     <div className="flex-none">
                                         <Avatar className="size-8">
                                             {item.avatar ? (
                                                 <AvatarImage
-                                                    src={item.avatar.startsWith('http') ? item.avatar : `/images/avatars/${item.avatar}`}
+                                                    src={
+                                                        item.avatar.startsWith(
+                                                            'http',
+                                                        )
+                                                            ? item.avatar
+                                                            : `/images/avatars/${item.avatar}`
+                                                    }
                                                 />
                                             ) : null}
-                                            <AvatarFallback className={`font-bold text-xs ${typeColors[item.type] || 'bg-primary/10 text-primary'}`}>
-                                                {item.title ? item.title.charAt(0) : 'N'}
+                                            <AvatarFallback
+                                                className={`text-xs font-bold ${typeColors[item.type] || 'bg-primary/10 text-primary'}`}
+                                            >
+                                                {item.title
+                                                    ? item.title.charAt(0)
+                                                    : 'N'}
                                             </AvatarFallback>
                                         </Avatar>
                                     </div>
                                     <div className="flex flex-1 flex-col gap-1">
-                                        <div className="dark:group-hover:text-default-800 text-sm font-semibold leading-tight">
+                                        <div className="dark:group-hover:text-default-800 text-sm leading-tight font-semibold">
                                             {item.title}
                                         </div>
-                                        <div className="dark:group-hover:text-default-700 text-xs text-muted-foreground leading-normal">
+                                        <div className="dark:group-hover:text-default-700 text-xs leading-normal text-muted-foreground">
                                             {item.desc}
                                         </div>
-                                        <div className="dark:group-hover:text-default-500 flex items-center gap-1 text-[10px] text-muted-foreground mt-1">
+                                        <div className="dark:group-hover:text-default-500 mt-1 flex items-center gap-1 text-[10px] text-muted-foreground">
                                             <ClockIcon className="size-3" />
                                             {item.date}
                                         </div>

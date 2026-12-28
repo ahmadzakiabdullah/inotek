@@ -1,7 +1,19 @@
 import { Head, router } from '@inertiajs/react';
-import { AlertTriangle, FileDown, FileSpreadsheet, FileText } from 'lucide-react';
+import {
+    AlertTriangle,
+    FileDown,
+    FileSpreadsheet,
+    FileText,
+} from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+    Card,
+    CardContent,
+    CardDescription,
+    CardFooter,
+    CardHeader,
+    CardTitle,
+} from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 
 interface SessionOption {
@@ -24,9 +36,18 @@ interface Props {
     reports: ReportType[];
 }
 
-export default function ReportsIndex({ sessions, selectedSessionId, resultsFinalized, reports }: Props) {
+export default function ReportsIndex({
+    sessions,
+    selectedSessionId,
+    resultsFinalized,
+    reports,
+}: Props) {
     const changeSession = (id: string) => {
-        router.get('/dashboard/reports', { session_id: id }, { preserveScroll: true, preserveState: true });
+        router.get(
+            '/dashboard/reports',
+            { session_id: id },
+            { preserveScroll: true, preserveState: true },
+        );
     };
 
     const downloadUrl = (type: string, format: 'csv' | 'pdf') =>
@@ -44,18 +65,21 @@ export default function ReportsIndex({ sessions, selectedSessionId, resultsFinal
                             Reports &amp; Export
                         </h1>
                         <p className="text-sm text-muted-foreground">
-                            Download competition data as CSV (opens in Excel) or as a printable PDF.
+                            Download competition data as CSV (opens in Excel) or
+                            as a printable PDF.
                         </p>
                     </div>
 
                     {sessions.length > 0 && (
                         <div className="space-y-1.5 sm:w-72">
-                            <Label htmlFor="report-session">Competition session</Label>
+                            <Label htmlFor="report-session">
+                                Competition session
+                            </Label>
                             <select
                                 id="report-session"
                                 value={selectedSessionId ?? ''}
                                 onChange={(e) => changeSession(e.target.value)}
-                                className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+                                className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm focus:ring-2 focus:ring-ring focus:outline-none"
                             >
                                 {sessions.map((session) => (
                                     <option key={session.id} value={session.id}>
@@ -78,30 +102,61 @@ export default function ReportsIndex({ sessions, selectedSessionId, resultsFinal
                             <div className="flex items-start gap-2 rounded-lg border border-amber-500/30 bg-amber-500/5 p-3 text-sm text-amber-700 dark:text-amber-400">
                                 <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
                                 <p>
-                                    Round 2 has not been finalized for this session. The results report is marked as a draft, and
-                                    its ranks and awards may still change.
+                                    Round 2 has not been finalized for this
+                                    session. The results report is marked as a
+                                    draft, and its ranks and awards may still
+                                    change.
                                 </p>
                             </div>
                         )}
 
                         <div className="grid gap-4 md:grid-cols-2">
                             {reports.map((report) => (
-                                <Card key={report.key} className="flex flex-col border border-border/50 bg-card/60 shadow-sm">
+                                <Card
+                                    key={report.key}
+                                    className="flex flex-col border border-border/50 bg-card/60 shadow-sm"
+                                >
                                     <CardHeader>
-                                        <CardTitle className="text-base font-semibold">{report.title}</CardTitle>
-                                        <CardDescription>{report.description}</CardDescription>
+                                        <CardTitle className="text-base font-semibold">
+                                            {report.title}
+                                        </CardTitle>
+                                        <CardDescription>
+                                            {report.description}
+                                        </CardDescription>
                                     </CardHeader>
                                     <CardContent className="flex-1" />
                                     <CardFooter className="gap-2">
                                         {/* Plain links: the browser handles the file download. */}
-                                        <Button asChild variant="outline" size="sm" className="gap-1.5">
-                                            <a href={downloadUrl(report.key, 'csv')} aria-label={`Download ${report.title} as CSV`}>
+                                        <Button
+                                            asChild
+                                            variant="outline"
+                                            size="sm"
+                                            className="gap-1.5"
+                                        >
+                                            <a
+                                                href={downloadUrl(
+                                                    report.key,
+                                                    'csv',
+                                                )}
+                                                aria-label={`Download ${report.title} as CSV`}
+                                            >
                                                 <FileSpreadsheet className="h-4 w-4" />
                                                 CSV / Excel
                                             </a>
                                         </Button>
-                                        <Button asChild variant="outline" size="sm" className="gap-1.5">
-                                            <a href={downloadUrl(report.key, 'pdf')} aria-label={`Download ${report.title} as PDF`}>
+                                        <Button
+                                            asChild
+                                            variant="outline"
+                                            size="sm"
+                                            className="gap-1.5"
+                                        >
+                                            <a
+                                                href={downloadUrl(
+                                                    report.key,
+                                                    'pdf',
+                                                )}
+                                                aria-label={`Download ${report.title} as PDF`}
+                                            >
                                                 <FileText className="h-4 w-4" />
                                                 PDF
                                             </a>

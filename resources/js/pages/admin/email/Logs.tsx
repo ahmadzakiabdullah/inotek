@@ -6,7 +6,10 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select';
+import {
+    NativeSelect,
+    NativeSelectOption,
+} from '@/components/ui/native-select';
 
 interface LogRow {
     id: number;
@@ -46,7 +49,13 @@ function formatDateTime(value: string | null): string {
 
     return Number.isNaN(date.getTime())
         ? value
-        : date.toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+        : date.toLocaleString('en-GB', {
+              day: '2-digit',
+              month: 'short',
+              year: 'numeric',
+              hour: '2-digit',
+              minute: '2-digit',
+          });
 }
 
 /** Laravel's pagination labels contain HTML entities such as &laquo;. */
@@ -59,9 +68,15 @@ export default function Logs({ logs, filters, events, summary }: Props) {
 
     const applyFilters = (changes: Partial<Props['filters']>) => {
         const next = { ...filters, search, ...changes };
-        const query = Object.fromEntries(Object.entries(next).filter(([, value]) => value !== ''));
+        const query = Object.fromEntries(
+            Object.entries(next).filter(([, value]) => value !== ''),
+        );
 
-        router.get('/dashboard/email/logs', query, { preserveState: true, preserveScroll: true, replace: true });
+        router.get('/dashboard/email/logs', query, {
+            preserveState: true,
+            preserveScroll: true,
+            replace: true,
+        });
     };
 
     const handleSearch = (e: React.FormEvent) => {
@@ -80,7 +95,8 @@ export default function Logs({ logs, filters, events, summary }: Props) {
                         Email &amp; Notifications
                     </h1>
                     <p className="text-sm text-muted-foreground">
-                        Every email the mail server accepted, and queued emails that failed after all retries.
+                        Every email the mail server accepted, and queued emails
+                        that failed after all retries.
                     </p>
                 </div>
 
@@ -91,8 +107,12 @@ export default function Logs({ logs, filters, events, summary }: Props) {
                         <CardContent className="flex items-center gap-3 p-4">
                             <CheckCircle2 className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
                             <div>
-                                <p className="text-xl font-semibold">{summary.sent}</p>
-                                <p className="text-xs text-muted-foreground">Sent in the last 30 days</p>
+                                <p className="text-xl font-semibold">
+                                    {summary.sent}
+                                </p>
+                                <p className="text-xs text-muted-foreground">
+                                    Sent in the last 30 days
+                                </p>
                             </div>
                         </CardContent>
                     </Card>
@@ -100,8 +120,12 @@ export default function Logs({ logs, filters, events, summary }: Props) {
                         <CardContent className="flex items-center gap-3 p-4">
                             <XCircle className="h-5 w-5 text-destructive" />
                             <div>
-                                <p className="text-xl font-semibold">{summary.failed}</p>
-                                <p className="text-xs text-muted-foreground">Failed in the last 30 days</p>
+                                <p className="text-xl font-semibold">
+                                    {summary.failed}
+                                </p>
+                                <p className="text-xs text-muted-foreground">
+                                    Failed in the last 30 days
+                                </p>
                             </div>
                         </CardContent>
                     </Card>
@@ -117,27 +141,43 @@ export default function Logs({ logs, filters, events, summary }: Props) {
                             aria-label="Search recipient or subject"
                             className="flex-1"
                         />
-                        <Button type="submit" variant="outline" aria-label="Search">
+                        <Button
+                            type="submit"
+                            variant="outline"
+                            aria-label="Search"
+                        >
                             <Search className="h-4 w-4" />
                         </Button>
                     </form>
                     <NativeSelect
                         value={filters.status}
-                        onChange={(e) => applyFilters({ status: e.target.value })}
+                        onChange={(e) =>
+                            applyFilters({ status: e.target.value })
+                        }
                         aria-label="Filter by status"
                         className="md:w-40"
                     >
-                        <NativeSelectOption value="">All statuses</NativeSelectOption>
-                        <NativeSelectOption value="sent">Sent</NativeSelectOption>
-                        <NativeSelectOption value="failed">Failed</NativeSelectOption>
+                        <NativeSelectOption value="">
+                            All statuses
+                        </NativeSelectOption>
+                        <NativeSelectOption value="sent">
+                            Sent
+                        </NativeSelectOption>
+                        <NativeSelectOption value="failed">
+                            Failed
+                        </NativeSelectOption>
                     </NativeSelect>
                     <NativeSelect
                         value={filters.event}
-                        onChange={(e) => applyFilters({ event: e.target.value })}
+                        onChange={(e) =>
+                            applyFilters({ event: e.target.value })
+                        }
                         aria-label="Filter by email type"
                         className="md:w-56"
                     >
-                        <NativeSelectOption value="">All email types</NativeSelectOption>
+                        <NativeSelectOption value="">
+                            All email types
+                        </NativeSelectOption>
                         {Object.entries(events).map(([key, label]) => (
                             <NativeSelectOption key={key} value={key}>
                                 {label}
@@ -149,43 +189,75 @@ export default function Logs({ logs, filters, events, summary }: Props) {
                 <Card className="border border-border/50 bg-card/60 shadow-md">
                     <CardContent className="p-0">
                         {logs.data.length === 0 ? (
-                            <p className="p-8 text-center text-sm text-muted-foreground">No emails match these filters.</p>
+                            <p className="p-8 text-center text-sm text-muted-foreground">
+                                No emails match these filters.
+                            </p>
                         ) : (
                             <div className="overflow-x-auto">
                                 <table className="w-full text-sm">
                                     <thead className="border-b border-border bg-muted/40 text-left text-xs text-muted-foreground">
                                         <tr>
-                                            <th className="px-4 py-2 font-medium">Time</th>
-                                            <th className="px-4 py-2 font-medium">Recipient</th>
-                                            <th className="px-4 py-2 font-medium">Type</th>
-                                            <th className="px-4 py-2 font-medium">Subject</th>
-                                            <th className="px-4 py-2 font-medium">Status</th>
+                                            <th className="px-4 py-2 font-medium">
+                                                Time
+                                            </th>
+                                            <th className="px-4 py-2 font-medium">
+                                                Recipient
+                                            </th>
+                                            <th className="px-4 py-2 font-medium">
+                                                Type
+                                            </th>
+                                            <th className="px-4 py-2 font-medium">
+                                                Subject
+                                            </th>
+                                            <th className="px-4 py-2 font-medium">
+                                                Status
+                                            </th>
                                         </tr>
                                     </thead>
                                     <tbody className="divide-y divide-border/60">
                                         {logs.data.map((log) => (
-                                            <tr key={log.id} className="align-top">
+                                            <tr
+                                                key={log.id}
+                                                className="align-top"
+                                            >
                                                 <td className="px-4 py-2 whitespace-nowrap text-muted-foreground">
-                                                    {formatDateTime(log.created_at)}
+                                                    {formatDateTime(
+                                                        log.created_at,
+                                                    )}
                                                 </td>
-                                                <td className="px-4 py-2 break-all">{log.recipient}</td>
+                                                <td className="px-4 py-2 break-all">
+                                                    {log.recipient}
+                                                </td>
                                                 <td className="px-4 py-2 whitespace-nowrap">
-                                                    {log.event ? (events[log.event] ?? log.event) : '-'}
+                                                    {log.event
+                                                        ? (events[log.event] ??
+                                                          log.event)
+                                                        : '-'}
                                                 </td>
                                                 <td className="px-4 py-2">
-                                                    <span className="line-clamp-2">{log.subject ?? '-'}</span>
+                                                    <span className="line-clamp-2">
+                                                        {log.subject ?? '-'}
+                                                    </span>
                                                     {log.error && (
-                                                        <span className="mt-1 block text-xs break-words text-destructive">{log.error}</span>
+                                                        <span className="mt-1 block text-xs break-words text-destructive">
+                                                            {log.error}
+                                                        </span>
                                                     )}
                                                 </td>
                                                 <td className="px-4 py-2">
                                                     {log.status === 'sent' ? (
-                                                        <Badge variant="secondary" className="gap-1 font-normal">
+                                                        <Badge
+                                                            variant="secondary"
+                                                            className="gap-1 font-normal"
+                                                        >
                                                             <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
                                                             Sent
                                                         </Badge>
                                                     ) : (
-                                                        <Badge variant="destructive" className="gap-1 font-normal">
+                                                        <Badge
+                                                            variant="destructive"
+                                                            className="gap-1 font-normal"
+                                                        >
                                                             <XCircle className="h-3.5 w-3.5" />
                                                             Failed
                                                         </Badge>
@@ -205,14 +277,19 @@ export default function Logs({ logs, filters, events, summary }: Props) {
                         <p className="text-xs text-muted-foreground">
                             Showing {logs.from}–{logs.to} of {logs.total}
                         </p>
-                        <nav aria-label="Pagination" className="flex flex-wrap gap-1">
+                        <nav
+                            aria-label="Pagination"
+                            className="flex flex-wrap gap-1"
+                        >
                             {logs.links.map((link, index) =>
                                 link.url ? (
                                     <Link
                                         key={index}
                                         href={link.url}
                                         preserveScroll
-                                        aria-current={link.active ? 'page' : undefined}
+                                        aria-current={
+                                            link.active ? 'page' : undefined
+                                        }
                                         className={`min-w-8 rounded-md border px-2 py-1 text-center text-xs ${
                                             link.active
                                                 ? 'border-primary bg-primary text-primary-foreground'

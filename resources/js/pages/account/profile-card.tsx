@@ -2,7 +2,13 @@ import { usePage } from '@inertiajs/react';
 import { Mail, ShieldCheck, UserRound } from 'lucide-react';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+    Card,
+    CardContent,
+    CardDescription,
+    CardHeader,
+    CardTitle,
+} from '@/components/ui/card';
 
 export function ProfileCard() {
     const { auth } = usePage().props as any;
@@ -49,13 +55,17 @@ export function ProfileCard() {
                     <ShieldCheck className="size-4 text-muted-foreground" />
                     <div>
                         <p className="text-xs text-muted-foreground">Role</p>
-                        <Badge variant="secondary" className="mt-1 capitalize">{role}</Badge>
+                        <Badge variant="secondary" className="mt-1 capitalize">
+                            {role}
+                        </Badge>
                     </div>
                 </div>
                 <div className="flex items-center gap-3 rounded-lg border p-4 sm:col-span-2">
                     <UserRound className="size-4 text-muted-foreground" />
                     <div>
-                        <p className="text-xs text-muted-foreground">Account status</p>
+                        <p className="text-xs text-muted-foreground">
+                            Account status
+                        </p>
                         <p className="text-sm font-medium">Active account</p>
                     </div>
                 </div>

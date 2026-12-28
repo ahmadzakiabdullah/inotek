@@ -32,8 +32,9 @@ export default function Templates({ templates, emailEnabled }: Props) {
                         Email &amp; Notifications
                     </h1>
                     <p className="text-sm text-muted-foreground">
-                        Edit the subject and message of each notification email. The layout, greeting and button are the same
-                        for every email.
+                        Edit the subject and message of each notification email.
+                        The layout, greeting and button are the same for every
+                        email.
                     </p>
                 </div>
 
@@ -43,7 +44,8 @@ export default function Templates({ templates, emailEnabled }: Props) {
                     <div className="flex gap-2 rounded-md border border-amber-500/30 bg-amber-500/10 p-3 text-sm text-amber-900 dark:text-amber-100">
                         <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
                         <span>
-                            Email notifications are turned off, so these templates are not used until you turn them on under{' '}
+                            Email notifications are turned off, so these
+                            templates are not used until you turn them on under{' '}
                             <Link href="/dashboard/email" className="underline">
                                 Settings
                             </Link>
@@ -55,32 +57,58 @@ export default function Templates({ templates, emailEnabled }: Props) {
                 <Card className="border border-border/50 bg-card/60 shadow-md backdrop-blur-sm">
                     <CardContent className="divide-y divide-border/60 p-0">
                         {templates.map((template) => (
-                            <div key={template.key} className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
+                            <div
+                                key={template.key}
+                                className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between"
+                            >
                                 <div className="min-w-0 space-y-1">
                                     <div className="flex flex-wrap items-center gap-2">
-                                        <span className="text-sm font-semibold text-foreground">{template.label}</span>
-                                        <Badge variant="secondary" className="text-[11px] font-normal">
+                                        <span className="text-sm font-semibold text-foreground">
+                                            {template.label}
+                                        </span>
+                                        <Badge
+                                            variant="secondary"
+                                            className="text-[11px] font-normal"
+                                        >
                                             To: {template.recipient}
                                         </Badge>
                                         {template.customized ? (
-                                            <Badge className="text-[11px] font-normal">Edited</Badge>
+                                            <Badge className="text-[11px] font-normal">
+                                                Edited
+                                            </Badge>
                                         ) : (
-                                            <Badge variant="outline" className="text-[11px] font-normal">
+                                            <Badge
+                                                variant="outline"
+                                                className="text-[11px] font-normal"
+                                            >
                                                 Default
                                             </Badge>
                                         )}
                                         {!template.enabled && (
-                                            <Badge variant="outline" className="text-[11px] font-normal text-muted-foreground">
+                                            <Badge
+                                                variant="outline"
+                                                className="text-[11px] font-normal text-muted-foreground"
+                                            >
                                                 Email off
                                             </Badge>
                                         )}
                                     </div>
-                                    <p className="truncate text-xs text-muted-foreground" title={template.subject}>
+                                    <p
+                                        className="truncate text-xs text-muted-foreground"
+                                        title={template.subject}
+                                    >
                                         Subject: {template.subject}
                                     </p>
                                 </div>
-                                <Button asChild variant="outline" size="sm" className="shrink-0">
-                                    <Link href={`/dashboard/email/templates/${template.slug}`}>
+                                <Button
+                                    asChild
+                                    variant="outline"
+                                    size="sm"
+                                    className="shrink-0"
+                                >
+                                    <Link
+                                        href={`/dashboard/email/templates/${template.slug}`}
+                                    >
                                         <PencilLine className="h-4 w-4" />
                                         Edit &amp; preview
                                     </Link>
@@ -91,7 +119,8 @@ export default function Templates({ templates, emailEnabled }: Props) {
                 </Card>
 
                 <p className="text-xs text-muted-foreground">
-                    Announcements and the test email use the text written when they are sent, so they have no template.
+                    Announcements and the test email use the text written when
+                    they are sent, so they have no template.
                 </p>
             </div>
         </>

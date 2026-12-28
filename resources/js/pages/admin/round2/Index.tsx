@@ -1,13 +1,39 @@
 import { Head, useForm, Link, router } from '@inertiajs/react';
-import { Sliders, Lock, Unlock, ClipboardList, CheckSquare, Sparkles, Trophy, MessageSquare } from 'lucide-react';
+import {
+    Sliders,
+    Lock,
+    Unlock,
+    ClipboardList,
+    CheckSquare,
+    Sparkles,
+    Trophy,
+    MessageSquare,
+} from 'lucide-react';
 import React, { useState } from 'react';
 import { toast } from 'sonner';
 import WildcardsPanel from '@/components/round2/wildcards-panel';
-import type { Round2Wildcard, WildcardCandidate, WildcardCategory } from '@/components/round2/wildcards-panel';
+import type {
+    Round2Wildcard,
+    WildcardCandidate,
+    WildcardCategory,
+} from '@/components/round2/wildcards-panel';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import {
+    Card,
+    CardContent,
+    CardDescription,
+    CardHeader,
+    CardTitle,
+} from '@/components/ui/card';
+import {
+    Table,
+    TableBody,
+    TableCell,
+    TableHead,
+    TableHeader,
+    TableRow,
+} from '@/components/ui/table';
 
 interface Project {
     id: number;
@@ -77,7 +103,12 @@ export default function Round2Index({
     const handleLockToggle = (e: React.FormEvent) => {
         e.preventDefault();
 
-        if (!activeSession?.r2_locked && !window.confirm('Finalize Round 2 judging? Judges will no longer be able to submit or edit scores, and Round 2 assignments cannot be changed.')) {
+        if (
+            !activeSession?.r2_locked &&
+            !window.confirm(
+                'Finalize Round 2 judging? Judges will no longer be able to submit or edit scores, and Round 2 assignments cannot be changed.',
+            )
+        ) {
             return;
         }
 
@@ -89,12 +120,15 @@ export default function Round2Index({
                 if (!err.error) {
                     toast.error('Error toggling Round 2 lock status.');
                 }
-            }
+            },
         });
     };
 
     // Helper to calculate total qualified project count across all categories
-    const totalShortlisted = Object.values(shortlist).reduce((acc, list) => acc + list.length, 0);
+    const totalShortlisted = Object.values(shortlist).reduce(
+        (acc, list) => acc + list.length,
+        0,
+    );
 
     return (
         <>
@@ -109,8 +143,8 @@ export default function Round2Index({
                             Round 2 Shortlist & Scoring
                         </h1>
                         <p className="text-sm text-muted-foreground">
-                            {activeSession 
-                                ? `Active Session: ${activeSession.name}` 
+                            {activeSession
+                                ? `Active Session: ${activeSession.name}`
                                 : 'No active competition session.'}
                         </p>
                     </div>
@@ -118,8 +152,14 @@ export default function Round2Index({
                     {activeSession && (
                         <div className="flex items-center gap-2">
                             {/* Limit Adjuster Form */}
-                            <form method="GET" action="/dashboard/round2" className="flex items-center gap-2 mr-2">
-                                <span className="text-xs font-semibold text-muted-foreground whitespace-nowrap">Shortlist size:</span>
+                            <form
+                                method="GET"
+                                action="/dashboard/round2"
+                                className="mr-2 flex items-center gap-2"
+                            >
+                                <span className="text-xs font-semibold whitespace-nowrap text-muted-foreground">
+                                    Shortlist size:
+                                </span>
                                 <select
                                     name="limit"
                                     value={currentLimit}
@@ -127,13 +167,20 @@ export default function Round2Index({
                                         const limit = Number(e.target.value);
                                         const previousLimit = currentLimit;
                                         setCurrentLimit(limit);
-                                        router.post('/dashboard/round2/shortlist-limit', { limit }, {
-                                            preserveScroll: true,
-                                            // Revert the dropdown if the server refuses the new size.
-                                            onError: () => setCurrentLimit(previousLimit),
-                                        });
+                                        router.post(
+                                            '/dashboard/round2/shortlist-limit',
+                                            { limit },
+                                            {
+                                                preserveScroll: true,
+                                                // Revert the dropdown if the server refuses the new size.
+                                                onError: () =>
+                                                    setCurrentLimit(
+                                                        previousLimit,
+                                                    ),
+                                            },
+                                        );
                                     }}
-                                    className="rounded-md border border-border bg-background px-2 py-1 text-xs focus:outline-none focus:ring-1 focus:ring-ring"
+                                    className="rounded-md border border-border bg-background px-2 py-1 text-xs focus:ring-1 focus:ring-ring focus:outline-none"
                                 >
                                     <option value="3">Top 3 Projects</option>
                                     <option value="5">Top 5 Projects</option>
@@ -145,9 +192,13 @@ export default function Round2Index({
                             <form onSubmit={handleLockToggle}>
                                 <Button
                                     type="submit"
-                                    variant={activeSession.r2_locked ? "destructive" : "default"}
+                                    variant={
+                                        activeSession.r2_locked
+                                            ? 'destructive'
+                                            : 'default'
+                                    }
                                     disabled={lockForm.processing}
-                                    className="gap-1.5 h-8 text-xs font-semibold shadow-md"
+                                    className="h-8 gap-1.5 text-xs font-semibold shadow-md"
                                 >
                                     {activeSession.r2_locked ? (
                                         <>
@@ -167,7 +218,7 @@ export default function Round2Index({
                 </div>
 
                 {!activeSession ? (
-                    <div className="rounded-lg border border-warning/20 bg-warning/5 p-4 text-sm text-warning">
+                    <div className="border-warning/20 bg-warning/5 text-warning rounded-lg border p-4 text-sm">
                         No active competition session found at this time.
                     </div>
                 ) : (
@@ -177,129 +228,244 @@ export default function Round2Index({
                             <div className="flex items-center gap-2.5 rounded-lg border border-destructive/20 bg-destructive/5 p-3 text-xs text-destructive">
                                 <Lock className="h-4 w-4 shrink-0" />
                                 <div>
-                                <span className="font-bold">Round 2 Finalized:</span> Scores and assignments are final. Judges cannot add or modify scores.
+                                    <span className="font-bold">
+                                        Round 2 Finalized:
+                                    </span>{' '}
+                                    Scores and assignments are final. Judges
+                                    cannot add or modify scores.
                                 </div>
                             </div>
                         )}
 
                         {/* Top Shortlist Grid by Category */}
                         <div className="grid gap-6 md:grid-cols-2">
-                            {Object.entries(shortlist).map(([categoryId, projects]) => {
-                                const category = categories.find((c) => String(c.id) === categoryId);
-                                const categoryName = category ? `${category.name} (${category.code})` : `Category ${categoryId}`;
-                                const categoryWildcards = wildcards.filter((w) => String(w.category_id) === categoryId);
-                                const tie = shortlistTies[Number(categoryId)];
-                                
-                                return (
-                                    <Card key={categoryId} className="border border-border/50 bg-card/60 backdrop-blur-sm shadow-md overflow-hidden">
-                                        <CardHeader className="bg-primary/5 border-b border-border/40 p-4 flex flex-row items-center justify-between">
-                                            <div>
-                                                <CardTitle className="text-sm font-bold text-foreground">
-                                                    {categoryName}
-                                                </CardTitle>
-                                                <CardDescription className="text-[10px]">
-                                                    Showing Top {limit} ordered by average Round 1 score
-                                                    {categoryWildcards.length > 0 && `, plus ${categoryWildcards.length} wildcard`}
-                                                </CardDescription>
-                                            </div>
-                                            <Badge className="font-mono text-[10px] bg-primary/10 text-primary hover:bg-primary/20 border-primary/20">
-                                                {projects.length + categoryWildcards.length} Qualified
-                                            </Badge>
-                                        </CardHeader>
-                                        {tie && (
-                                            <div className="border-b border-amber-500/30 bg-amber-500/10 px-4 py-2.5 text-[11px] text-amber-800 dark:text-amber-300">
-                                                <span className="font-bold">Tie at the cut-off ({tie.out[0].avg_score.toFixed(2)}%):</span>{' '}
-                                                {tie.out.map((p) => p.pcode).join(', ')} {tie.out.length === 1 ? 'has' : 'have'} the same Round 1
-                                                average as {tie.in.map((p) => p.pcode).join(', ')} but {tie.out.length === 1 ? 'is' : 'are'} not
-                                                shortlisted, because ties are broken by project code. Review this before assigning Round 2 judges.
-                                            </div>
-                                        )}
-                                        <CardContent className="p-0">
-                                            <Table>
-                                                <TableHeader>
-                                                    <TableRow className="border-b border-border/30 bg-muted/10 hover:bg-transparent">
-                                                        <TableHead className="py-2 pl-4 text-xs font-semibold">Code</TableHead>
-                                                        <TableHead className="text-xs font-semibold">Project Title</TableHead>
-                                                        <TableHead className="text-center text-xs font-semibold w-[90px]">Avg R1</TableHead>
-                                                    </TableRow>
-                                                </TableHeader>
-                                                <TableBody>
-                                                    {projects.length > 0 ? (
-                                                        projects.map((project, idx) => (
-                                                            <TableRow 
-                                                                key={project.id}
-                                                                className="border-b border-border/20 transition-colors hover:bg-muted/5 text-xs"
-                                                            >
-                                                                <TableCell className="py-2.5 pl-4 font-mono font-bold text-primary">
-                                                                    {project.pcode || '-'}
-                                                                </TableCell>
-                                                                <TableCell className="font-medium max-w-[180px] truncate" title={project.title}>
-                                                                    <div className="flex items-center gap-1.5">
-                                                                        <span className="font-bold text-muted-foreground">#{idx + 1}</span>
-                                                                        {project.title}
-                                                                    </div>
-                                                                </TableCell>
-                                                                <TableCell className="text-center font-mono font-bold text-emerald-600 dark:text-emerald-400">
-                                                                    {parseFloat(project.avg_score).toFixed(2)}%
+                            {Object.entries(shortlist).map(
+                                ([categoryId, projects]) => {
+                                    const category = categories.find(
+                                        (c) => String(c.id) === categoryId,
+                                    );
+                                    const categoryName = category
+                                        ? `${category.name} (${category.code})`
+                                        : `Category ${categoryId}`;
+                                    const categoryWildcards = wildcards.filter(
+                                        (w) =>
+                                            String(w.category_id) ===
+                                            categoryId,
+                                    );
+                                    const tie =
+                                        shortlistTies[Number(categoryId)];
+
+                                    return (
+                                        <Card
+                                            key={categoryId}
+                                            className="overflow-hidden border border-border/50 bg-card/60 shadow-md backdrop-blur-sm"
+                                        >
+                                            <CardHeader className="flex flex-row items-center justify-between border-b border-border/40 bg-primary/5 p-4">
+                                                <div>
+                                                    <CardTitle className="text-sm font-bold text-foreground">
+                                                        {categoryName}
+                                                    </CardTitle>
+                                                    <CardDescription className="text-[10px]">
+                                                        Showing Top {limit}{' '}
+                                                        ordered by average Round
+                                                        1 score
+                                                        {categoryWildcards.length >
+                                                            0 &&
+                                                            `, plus ${categoryWildcards.length} wildcard`}
+                                                    </CardDescription>
+                                                </div>
+                                                <Badge className="border-primary/20 bg-primary/10 font-mono text-[10px] text-primary hover:bg-primary/20">
+                                                    {projects.length +
+                                                        categoryWildcards.length}{' '}
+                                                    Qualified
+                                                </Badge>
+                                            </CardHeader>
+                                            {tie && (
+                                                <div className="border-b border-amber-500/30 bg-amber-500/10 px-4 py-2.5 text-[11px] text-amber-800 dark:text-amber-300">
+                                                    <span className="font-bold">
+                                                        Tie at the cut-off (
+                                                        {tie.out[0].avg_score.toFixed(
+                                                            2,
+                                                        )}
+                                                        %):
+                                                    </span>{' '}
+                                                    {tie.out
+                                                        .map((p) => p.pcode)
+                                                        .join(', ')}{' '}
+                                                    {tie.out.length === 1
+                                                        ? 'has'
+                                                        : 'have'}{' '}
+                                                    the same Round 1 average as{' '}
+                                                    {tie.in
+                                                        .map((p) => p.pcode)
+                                                        .join(', ')}{' '}
+                                                    but{' '}
+                                                    {tie.out.length === 1
+                                                        ? 'is'
+                                                        : 'are'}{' '}
+                                                    not shortlisted, because
+                                                    ties are broken by project
+                                                    code. Review this before
+                                                    assigning Round 2 judges.
+                                                </div>
+                                            )}
+                                            <CardContent className="p-0">
+                                                <Table>
+                                                    <TableHeader>
+                                                        <TableRow className="border-b border-border/30 bg-muted/10 hover:bg-transparent">
+                                                            <TableHead className="py-2 pl-4 text-xs font-semibold">
+                                                                Code
+                                                            </TableHead>
+                                                            <TableHead className="text-xs font-semibold">
+                                                                Project Title
+                                                            </TableHead>
+                                                            <TableHead className="w-[90px] text-center text-xs font-semibold">
+                                                                Avg R1
+                                                            </TableHead>
+                                                        </TableRow>
+                                                    </TableHeader>
+                                                    <TableBody>
+                                                        {projects.length > 0 ? (
+                                                            projects.map(
+                                                                (
+                                                                    project,
+                                                                    idx,
+                                                                ) => (
+                                                                    <TableRow
+                                                                        key={
+                                                                            project.id
+                                                                        }
+                                                                        className="border-b border-border/20 text-xs transition-colors hover:bg-muted/5"
+                                                                    >
+                                                                        <TableCell className="py-2.5 pl-4 font-mono font-bold text-primary">
+                                                                            {project.pcode ||
+                                                                                '-'}
+                                                                        </TableCell>
+                                                                        <TableCell
+                                                                            className="max-w-[180px] truncate font-medium"
+                                                                            title={
+                                                                                project.title
+                                                                            }
+                                                                        >
+                                                                            <div className="flex items-center gap-1.5">
+                                                                                <span className="font-bold text-muted-foreground">
+                                                                                    #
+                                                                                    {idx +
+                                                                                        1}
+                                                                                </span>
+                                                                                {
+                                                                                    project.title
+                                                                                }
+                                                                            </div>
+                                                                        </TableCell>
+                                                                        <TableCell className="text-center font-mono font-bold text-emerald-600 dark:text-emerald-400">
+                                                                            {parseFloat(
+                                                                                project.avg_score,
+                                                                            ).toFixed(
+                                                                                2,
+                                                                            )}
+                                                                            %
+                                                                        </TableCell>
+                                                                    </TableRow>
+                                                                ),
+                                                            )
+                                                        ) : (
+                                                            <TableRow>
+                                                                <TableCell
+                                                                    colSpan={3}
+                                                                    className="h-20 text-center text-xs text-muted-foreground italic"
+                                                                >
+                                                                    No projects
+                                                                    evaluated in
+                                                                    Round 1 for
+                                                                    this
+                                                                    category.
                                                                 </TableCell>
                                                             </TableRow>
-                                                        ))
-                                                    ) : (
-                                                        <TableRow>
-                                                            <TableCell colSpan={3} className="h-20 text-center text-xs text-muted-foreground italic">
-                                                                No projects evaluated in Round 1 for this category.
-                                                            </TableCell>
-                                                        </TableRow>
-                                                    )}
-                                                    {categoryWildcards.map((wildcard) => (
-                                                        <TableRow
-                                                            key={`wildcard-${wildcard.project_id}`}
-                                                            className="border-b border-border/20 bg-amber-500/5 text-xs"
-                                                        >
-                                                            <TableCell className="py-2.5 pl-4 font-mono font-bold text-primary">
-                                                                {wildcard.pcode || '-'}
-                                                            </TableCell>
-                                                            <TableCell className="font-medium max-w-[180px]">
-                                                                <div className="flex items-center gap-1.5">
-                                                                    <Badge
-                                                                        variant="outline"
-                                                                        className="shrink-0 border-amber-500/50 px-1.5 py-0 text-[10px] text-amber-700 dark:text-amber-400"
-                                                                        title={`Wildcard (Best Presenter), added by ${wildcard.added_by ?? 'an admin'}`}
-                                                                    >
-                                                                        Wildcard
-                                                                    </Badge>
-                                                                    <span className="truncate" title={wildcard.title ?? ''}>{wildcard.title}</span>
-                                                                </div>
-                                                                <div className="mt-0.5 truncate text-[10px] text-muted-foreground" title={wildcard.reason}>
-                                                                    {wildcard.reason}
-                                                                </div>
-                                                            </TableCell>
-                                                            <TableCell className="text-center">
-                                                                <div className="font-mono font-bold text-emerald-600 dark:text-emerald-400">
-                                                                    {wildcard.avg_r1 !== null ? `${wildcard.avg_r1.toFixed(2)}%` : '-'}
-                                                                </div>
-                                                                {!activeSession.r2_locked && (
-                                                                    <button
-                                                                        type="button"
-                                                                        className="text-[10px] text-destructive hover:underline"
-                                                                        onClick={() => {
-                                                                            if (window.confirm(`Take ${wildcard.pcode} out of Round 2?`)) {
-                                                                                router.post(`/dashboard/round2/wildcards/${wildcard.project_id}/remove`, {}, { preserveScroll: true });
+                                                        )}
+                                                        {categoryWildcards.map(
+                                                            (wildcard) => (
+                                                                <TableRow
+                                                                    key={`wildcard-${wildcard.project_id}`}
+                                                                    className="border-b border-border/20 bg-amber-500/5 text-xs"
+                                                                >
+                                                                    <TableCell className="py-2.5 pl-4 font-mono font-bold text-primary">
+                                                                        {wildcard.pcode ||
+                                                                            '-'}
+                                                                    </TableCell>
+                                                                    <TableCell className="max-w-[180px] font-medium">
+                                                                        <div className="flex items-center gap-1.5">
+                                                                            <Badge
+                                                                                variant="outline"
+                                                                                className="shrink-0 border-amber-500/50 px-1.5 py-0 text-[10px] text-amber-700 dark:text-amber-400"
+                                                                                title={`Wildcard (Best Presenter), added by ${wildcard.added_by ?? 'an admin'}`}
+                                                                            >
+                                                                                Wildcard
+                                                                            </Badge>
+                                                                            <span
+                                                                                className="truncate"
+                                                                                title={
+                                                                                    wildcard.title ??
+                                                                                    ''
+                                                                                }
+                                                                            >
+                                                                                {
+                                                                                    wildcard.title
+                                                                                }
+                                                                            </span>
+                                                                        </div>
+                                                                        <div
+                                                                            className="mt-0.5 truncate text-[10px] text-muted-foreground"
+                                                                            title={
+                                                                                wildcard.reason
                                                                             }
-                                                                        }}
-                                                                    >
-                                                                        Remove
-                                                                    </button>
-                                                                )}
-                                                            </TableCell>
-                                                        </TableRow>
-                                                    ))}
-                                                </TableBody>
-                                            </Table>
-                                        </CardContent>
-                                    </Card>
-                                );
-                            })}
+                                                                        >
+                                                                            {
+                                                                                wildcard.reason
+                                                                            }
+                                                                        </div>
+                                                                    </TableCell>
+                                                                    <TableCell className="text-center">
+                                                                        <div className="font-mono font-bold text-emerald-600 dark:text-emerald-400">
+                                                                            {wildcard.avg_r1 !==
+                                                                            null
+                                                                                ? `${wildcard.avg_r1.toFixed(2)}%`
+                                                                                : '-'}
+                                                                        </div>
+                                                                        {!activeSession.r2_locked && (
+                                                                            <button
+                                                                                type="button"
+                                                                                className="text-[10px] text-destructive hover:underline"
+                                                                                onClick={() => {
+                                                                                    if (
+                                                                                        window.confirm(
+                                                                                            `Take ${wildcard.pcode} out of Round 2?`,
+                                                                                        )
+                                                                                    ) {
+                                                                                        router.post(
+                                                                                            `/dashboard/round2/wildcards/${wildcard.project_id}/remove`,
+                                                                                            {},
+                                                                                            {
+                                                                                                preserveScroll: true,
+                                                                                            },
+                                                                                        );
+                                                                                    }
+                                                                                }}
+                                                                            >
+                                                                                Remove
+                                                                            </button>
+                                                                        )}
+                                                                    </TableCell>
+                                                                </TableRow>
+                                                            ),
+                                                        )}
+                                                    </TableBody>
+                                                </Table>
+                                            </CardContent>
+                                        </Card>
+                                    );
+                                },
+                            )}
                         </div>
 
                         <WildcardsPanel
@@ -307,50 +473,73 @@ export default function Round2Index({
                             wildcards={wildcards}
                             candidates={wildcardCandidates}
                             limit={wildcardLimit}
-                            scoringStartedCategoryIds={scoringStartedCategoryIds}
+                            scoringStartedCategoryIds={
+                                scoringStartedCategoryIds
+                            }
                             locked={activeSession.r2_locked}
                         />
 
                         {/* Round 2 Scores Board Card */}
-                        <Card className="border border-border/50 bg-card/40 backdrop-blur-sm shadow-md overflow-hidden">
+                        <Card className="overflow-hidden border border-border/50 bg-card/40 shadow-md backdrop-blur-sm">
                             <CardHeader className="border-b border-border/40 p-4">
-                                <CardTitle className="text-lg font-bold flex items-center gap-2">
+                                <CardTitle className="flex items-center gap-2 text-lg font-bold">
                                     <ClipboardList className="h-5 w-5 text-primary" />
                                     Round 2 Results & Evaluations
                                 </CardTitle>
-                                <CardDescription>Projects scored by judges in Round 2.</CardDescription>
+                                <CardDescription>
+                                    Projects scored by judges in Round 2.
+                                </CardDescription>
                             </CardHeader>
                             <CardContent className="p-0">
                                 <Table>
                                     <TableHeader>
                                         <TableRow className="border-b border-border/40 bg-muted/20 hover:bg-transparent">
-                                            <TableHead className="py-3 pl-4 font-semibold w-[100px]">Project Code</TableHead>
-                                            <TableHead className="font-semibold">Project Title</TableHead>
-                                            <TableHead className="font-semibold">Category</TableHead>
-                                            <TableHead className="text-center font-semibold w-[120px]">Round 2 Score</TableHead>
-                                            <TableHead className="font-semibold">Judge's Comments</TableHead>
+                                            <TableHead className="w-[100px] py-3 pl-4 font-semibold">
+                                                Project Code
+                                            </TableHead>
+                                            <TableHead className="font-semibold">
+                                                Project Title
+                                            </TableHead>
+                                            <TableHead className="font-semibold">
+                                                Category
+                                            </TableHead>
+                                            <TableHead className="w-[120px] text-center font-semibold">
+                                                Round 2 Score
+                                            </TableHead>
+                                            <TableHead className="font-semibold">
+                                                Judge's Comments
+                                            </TableHead>
                                         </TableRow>
                                     </TableHeader>
                                     <TableBody>
                                         {round2Scores.length > 0 ? (
                                             round2Scores.map((score) => (
-                                                <TableRow 
+                                                <TableRow
                                                     key={score.id}
                                                     className="border-b border-border/30 transition-colors hover:bg-muted/10"
                                                 >
                                                     <TableCell className="py-3 pl-4 font-mono font-bold text-primary">
                                                         {score.pcode || '-'}
                                                     </TableCell>
-                                                    <TableCell className="font-medium text-xs max-w-[200px] truncate" title={score.title}>
+                                                    <TableCell
+                                                        className="max-w-[200px] truncate text-xs font-medium"
+                                                        title={score.title}
+                                                    >
                                                         {score.title}
                                                     </TableCell>
                                                     <TableCell className="text-xs">
-                                                        {score.category?.name ?? 'N/A'}
+                                                        {score.category?.name ??
+                                                            'N/A'}
                                                     </TableCell>
-                                                    <TableCell className="text-center font-mono font-bold text-base text-primary">
+                                                    <TableCell className="text-center font-mono text-base font-bold text-primary">
                                                         {score.round2_total}%
                                                     </TableCell>
-                                                    <TableCell className="text-xs text-muted-foreground italic max-w-[250px] truncate" title={score.comments || ''}>
+                                                    <TableCell
+                                                        className="max-w-[250px] truncate text-xs text-muted-foreground italic"
+                                                        title={
+                                                            score.comments || ''
+                                                        }
+                                                    >
                                                         {score.comments ? (
                                                             <span className="flex items-center gap-1">
                                                                 <MessageSquare className="h-3.5 w-3.5 shrink-0" />
@@ -364,8 +553,12 @@ export default function Round2Index({
                                             ))
                                         ) : (
                                             <TableRow>
-                                                <TableCell colSpan={5} className="h-24 text-center text-xs text-muted-foreground">
-                                                    No evaluation scores submitted for Round 2 yet.
+                                                <TableCell
+                                                    colSpan={5}
+                                                    className="h-24 text-center text-xs text-muted-foreground"
+                                                >
+                                                    No evaluation scores
+                                                    submitted for Round 2 yet.
                                                 </TableCell>
                                             </TableRow>
                                         )}

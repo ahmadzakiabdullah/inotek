@@ -31,7 +31,6 @@ export type CalendarProps = DayPickerProps & {
   weekdaysClassName?: string;
   weekdayClassName?: string;
   monthClassName?: string;
-  captionClassName?: string;
   captionLabelClassName?: string;
   buttonNextClassName?: string;
   buttonPreviousClassName?: string;
@@ -95,10 +94,6 @@ function Calendar({
     props.weekdayClassName
   );
   const _monthClassName = cn("w-full", props.monthClassName);
-  const _captionClassName = cn(
-    "relative flex items-center justify-center pt-1",
-    props.captionClassName
-  );
   const _captionLabelClassName = cn("truncate text-sm font-medium", props.captionLabelClassName);
   const buttonNavClassName = buttonVariants({
     variant: "outline",
@@ -162,7 +157,6 @@ function Calendar({
         weekdays: _weekdaysClassName,
         weekday: _weekdayClassName,
         month: _monthClassName,
-        caption: _captionClassName,
         caption_label: _captionLabelClassName,
         button_next: _buttonNextClassName,
         button_previous: _buttonPreviousClassName,

@@ -2,10 +2,29 @@ import { Head } from '@inertiajs/react';
 import { Search, ShieldAlert, Monitor, Globe, Clock, User } from 'lucide-react';
 import React, { useState, useMemo } from 'react';
 import { Badge } from '@/components/ui/badge';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+    Card,
+    CardContent,
+    CardDescription,
+    CardHeader,
+    CardTitle,
+} from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from '@/components/ui/select';
+import {
+    Table,
+    TableBody,
+    TableCell,
+    TableHead,
+    TableHeader,
+    TableRow,
+} from '@/components/ui/table';
 
 interface AuditUser {
     id: number;
@@ -44,12 +63,21 @@ export default function AuditLogsIndex({ logs }: Props) {
         return logs.filter((log) => {
             const matchesSearch =
                 log.action.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                log.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                (log.user?.name && log.user.name.toLowerCase().includes(searchTerm.toLowerCase())) ||
+                log.description
+                    .toLowerCase()
+                    .includes(searchTerm.toLowerCase()) ||
+                (log.user?.name &&
+                    log.user.name
+                        .toLowerCase()
+                        .includes(searchTerm.toLowerCase())) ||
                 (log.ip_address && log.ip_address.includes(searchTerm)) ||
-                (log.user?.email && log.user.email.toLowerCase().includes(searchTerm.toLowerCase()));
+                (log.user?.email &&
+                    log.user.email
+                        .toLowerCase()
+                        .includes(searchTerm.toLowerCase()));
 
-            const matchesAction = actionFilter === 'ALL' || log.action === actionFilter;
+            const matchesAction =
+                actionFilter === 'ALL' || log.action === actionFilter;
 
             return matchesSearch && matchesAction;
         });
@@ -75,11 +103,19 @@ export default function AuditLogsIndex({ logs }: Props) {
 
     // Helper for action badge colors
     const getActionBadgeClass = (action: string) => {
-        if (action.includes('DELETE') || action.includes('REJECT') || action.includes('REMOVE')) {
+        if (
+            action.includes('DELETE') ||
+            action.includes('REJECT') ||
+            action.includes('REMOVE')
+        ) {
             return 'border-red-500/20 bg-red-500/10 text-red-500 hover:bg-red-500/15';
         }
 
-        if (action.includes('CREATE') || action.includes('APPROVE') || action.includes('ASSIGN')) {
+        if (
+            action.includes('CREATE') ||
+            action.includes('APPROVE') ||
+            action.includes('ASSIGN')
+        ) {
             return 'border-emerald-500/20 bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500/15';
         }
 
@@ -102,14 +138,15 @@ export default function AuditLogsIndex({ logs }: Props) {
                         System Audit Logs
                     </h1>
                     <p className="text-sm text-muted-foreground">
-                        Monitor system security, administrative modifications, and event logging records.
+                        Monitor system security, administrative modifications,
+                        and event logging records.
                     </p>
                 </div>
 
                 {/* Filters */}
                 <Card className="border border-border/50 bg-card/40 backdrop-blur-sm">
                     <CardHeader className="p-4 pb-2">
-                        <CardTitle className="text-sm font-semibold text-muted-foreground uppercase tracking-wider">
+                        <CardTitle className="text-sm font-semibold tracking-wider text-muted-foreground uppercase">
                             Filter Logs
                         </CardTitle>
                     </CardHeader>
@@ -120,19 +157,26 @@ export default function AuditLogsIndex({ logs }: Props) {
                                 <Input
                                     placeholder="Search by action, description, username or IP..."
                                     value={searchTerm}
-                                    onChange={(e) => setSearchTerm(e.target.value)}
-                                    className="pl-9 border-border/50 bg-background/50"
+                                    onChange={(e) =>
+                                        setSearchTerm(e.target.value)
+                                    }
+                                    className="border-border/50 bg-background/50 pl-9"
                                 />
                             </div>
                             <div className="w-full sm:w-64">
-                                <Select value={actionFilter} onValueChange={setActionFilter}>
-                                    <SelectTrigger className="bg-background/50 border-border/50">
+                                <Select
+                                    value={actionFilter}
+                                    onValueChange={setActionFilter}
+                                >
+                                    <SelectTrigger className="border-border/50 bg-background/50">
                                         <SelectValue placeholder="All Actions" />
                                     </SelectTrigger>
                                     <SelectContent>
                                         {actionTypes.map((type) => (
                                             <SelectItem key={type} value={type}>
-                                                {type === 'ALL' ? 'All Actions' : type.replace(/_/g, ' ')}
+                                                {type === 'ALL'
+                                                    ? 'All Actions'
+                                                    : type.replace(/_/g, ' ')}
                                             </SelectItem>
                                         ))}
                                     </SelectContent>
@@ -145,7 +189,7 @@ export default function AuditLogsIndex({ logs }: Props) {
                 {/* Logs Table */}
                 <Card className="overflow-hidden border border-border/50 bg-card/40 backdrop-blur-sm">
                     <CardHeader className="border-b border-border/40 p-4">
-                        <CardTitle className="text-lg font-semibold flex items-center justify-between">
+                        <CardTitle className="flex items-center justify-between text-lg font-semibold">
                             <span>Event Audit History</span>
                             <Badge variant="secondary" className="font-mono">
                                 {filteredLogs.length} events
@@ -158,14 +202,26 @@ export default function AuditLogsIndex({ logs }: Props) {
                                 <TableHeader>
                                     <TableRow className="border-b border-border/40 bg-muted/20 hover:bg-transparent">
                                         <TableHead className="w-[200px] py-3 pl-6 font-semibold">
-                                            <span className="flex items-center gap-1.5"><Clock className="h-4 w-4 text-muted-foreground" /> Timestamp</span>
+                                            <span className="flex items-center gap-1.5">
+                                                <Clock className="h-4 w-4 text-muted-foreground" />{' '}
+                                                Timestamp
+                                            </span>
                                         </TableHead>
                                         <TableHead className="w-[180px] font-semibold">
-                                            <span className="flex items-center gap-1.5"><User className="h-4 w-4 text-muted-foreground" /> Initiator</span>
+                                            <span className="flex items-center gap-1.5">
+                                                <User className="h-4 w-4 text-muted-foreground" />{' '}
+                                                Initiator
+                                            </span>
                                         </TableHead>
-                                        <TableHead className="w-[180px] font-semibold">Action</TableHead>
-                                        <TableHead className="font-semibold">Description</TableHead>
-                                        <TableHead className="w-[180px] pr-6 font-semibold">Metadata</TableHead>
+                                        <TableHead className="w-[180px] font-semibold">
+                                            Action
+                                        </TableHead>
+                                        <TableHead className="font-semibold">
+                                            Description
+                                        </TableHead>
+                                        <TableHead className="w-[180px] pr-6 font-semibold">
+                                            Metadata
+                                        </TableHead>
                                     </TableRow>
                                 </TableHeader>
                                 <TableBody>
@@ -175,8 +231,10 @@ export default function AuditLogsIndex({ logs }: Props) {
                                                 key={log.id}
                                                 className="border-b border-border/30 transition-colors hover:bg-muted/10"
                                             >
-                                                <TableCell className="py-4 pl-6 align-top text-xs font-mono text-muted-foreground">
-                                                    {formatDateTime(log.created_at)}
+                                                <TableCell className="py-4 pl-6 align-top font-mono text-xs text-muted-foreground">
+                                                    {formatDateTime(
+                                                        log.created_at,
+                                                    )}
                                                 </TableCell>
                                                 <TableCell className="py-4 align-top">
                                                     {log.user ? (
@@ -184,12 +242,12 @@ export default function AuditLogsIndex({ logs }: Props) {
                                                             <div className="text-xs font-semibold text-foreground">
                                                                 {log.user.name}
                                                             </div>
-                                                            <div className="text-[10px] text-muted-foreground truncate max-w-[170px]">
+                                                            <div className="max-w-[170px] truncate text-[10px] text-muted-foreground">
                                                                 {log.user.email}
                                                             </div>
                                                         </div>
                                                     ) : (
-                                                        <span className="text-xs text-muted-foreground/60 italic font-medium">
+                                                        <span className="text-xs font-medium text-muted-foreground/60 italic">
                                                             System / Automated
                                                         </span>
                                                     )}
@@ -197,27 +255,40 @@ export default function AuditLogsIndex({ logs }: Props) {
                                                 <TableCell className="py-4 align-top">
                                                     <Badge
                                                         variant="outline"
-                                                        className={`font-mono text-[10px] py-0 px-1.5 border uppercase tracking-wider rounded ${getActionBadgeClass(log.action)}`}
+                                                        className={`rounded border px-1.5 py-0 font-mono text-[10px] tracking-wider uppercase ${getActionBadgeClass(log.action)}`}
                                                     >
                                                         {log.action}
                                                     </Badge>
                                                 </TableCell>
-                                                <TableCell className="py-4 align-top text-xs leading-relaxed text-foreground break-words whitespace-normal max-w-md">
+                                                <TableCell className="max-w-md py-4 align-top text-xs leading-relaxed break-words whitespace-normal text-foreground">
                                                     {log.description}
                                                 </TableCell>
                                                 <TableCell className="py-4 pr-6 align-top">
-                                                    <div className="space-y-1 text-[10px] text-muted-foreground font-mono">
+                                                    <div className="space-y-1 font-mono text-[10px] text-muted-foreground">
                                                         {log.ip_address && (
                                                             <div className="flex items-center gap-1">
                                                                 <Globe className="h-3 w-3 opacity-60" />
-                                                                <span>IP: {log.ip_address}</span>
+                                                                <span>
+                                                                    IP:{' '}
+                                                                    {
+                                                                        log.ip_address
+                                                                    }
+                                                                </span>
                                                             </div>
                                                         )}
                                                         {log.user_agent && (
-                                                            <div className="flex items-start gap-1 max-w-[170px]">
-                                                                <Monitor className="h-3 w-3 opacity-60 mt-0.5 shrink-0" />
-                                                                <span className="truncate" title={log.user_agent}>
-                                                                    {log.user_agent.split(' ')[0] || 'Unknown Device'}
+                                                            <div className="flex max-w-[170px] items-start gap-1">
+                                                                <Monitor className="mt-0.5 h-3 w-3 shrink-0 opacity-60" />
+                                                                <span
+                                                                    className="truncate"
+                                                                    title={
+                                                                        log.user_agent
+                                                                    }
+                                                                >
+                                                                    {log.user_agent.split(
+                                                                        ' ',
+                                                                    )[0] ||
+                                                                        'Unknown Device'}
                                                                 </span>
                                                             </div>
                                                         )}
@@ -227,7 +298,10 @@ export default function AuditLogsIndex({ logs }: Props) {
                                         ))
                                     ) : (
                                         <TableRow>
-                                            <TableCell colSpan={5} className="py-8 text-center text-sm text-muted-foreground italic">
+                                            <TableCell
+                                                colSpan={5}
+                                                className="py-8 text-center text-sm text-muted-foreground italic"
+                                            >
                                                 No audit logs match your search.
                                             </TableCell>
                                         </TableRow>

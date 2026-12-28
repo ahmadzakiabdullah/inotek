@@ -26,8 +26,8 @@ class RubricController extends Controller
 
         $selectedSessionId = $request->integer('session_id');
         if (! $sessions->contains('id', $selectedSessionId)) {
-            $selectedSessionId = (int) ($sessions->firstWhere('is_active', true)?->id
-                ?? $sessions->first()?->id
+            $selectedSessionId = (int) ($sessions->firstWhere('is_active', true)->id
+                ?? $sessions->first()->id
                 ?? 0);
         }
 

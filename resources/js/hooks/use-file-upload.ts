@@ -1,15 +1,8 @@
 'use client';
 
-import {
-    useCallback,
-    useRef,
-    useState
-    
-    
-    
-} from 'react';
+import { useCallback, useRef, useState } from 'react';
 import type React from 'react';
-import type {ChangeEvent, DragEvent, InputHTMLAttributes} from 'react';
+import type { ChangeEvent, DragEvent, InputHTMLAttributes } from 'react';
 
 export type FileMetadata = {
     name: string;
@@ -184,8 +177,8 @@ export const useFileUpload = (
     const addFiles = useCallback(
         (newFiles: FileList | File[]) => {
             if (!newFiles || newFiles.length === 0) {
-return;
-}
+                return;
+            }
 
             const newFilesArray = Array.from(newFiles);
             const errors: string[] = [];
@@ -427,8 +420,8 @@ return;
 // Helper function to format bytes to human-readable format
 export const formatBytes = (bytes: number, decimals = 2): string => {
     if (bytes === 0) {
-return '0 Bytes';
-}
+        return '0 Bytes';
+    }
 
     const k = 1024;
     const dm = decimals < 0 ? 0 : decimals;

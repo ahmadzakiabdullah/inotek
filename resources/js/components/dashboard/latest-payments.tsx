@@ -1,15 +1,13 @@
 'use client';
 
 import {
-    
     flexRender,
     getCoreRowModel,
     useReactTable,
     getPaginationRowModel,
-    getFilteredRowModel
-    
+    getFilteredRowModel,
 } from '@tanstack/react-table';
-import type {ColumnDef, RowSelectionState} from '@tanstack/react-table';
+import type { ColumnDef, RowSelectionState } from '@tanstack/react-table';
 import {
     MoreHorizontal,
     ChevronLeft,

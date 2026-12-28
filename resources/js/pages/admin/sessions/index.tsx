@@ -64,8 +64,8 @@ interface Props {
 
 function formatDateOnly(value: string | null): string {
     if (!value) {
-return '-';
-}
+        return '-';
+    }
 
     // Session dates are serialized as plain `Y-m-d` strings (see the casts in
     // CompetitionSession). Never parse them with `new Date()`: the browser
@@ -162,8 +162,8 @@ export default function SessionsIndex({ sessions }: Props) {
         e.preventDefault();
 
         if (!selectedSession) {
-return;
-}
+            return;
+        }
 
         editForm.transform((data) => ({ ...data, _method: 'put' }));
         editForm.post(`/dashboard/sessions/${selectedSession.id}`, {
@@ -183,8 +183,8 @@ return;
         e.preventDefault();
 
         if (!selectedSession) {
-return;
-}
+            return;
+        }
 
         // POST + _method: IIS rejects real DELETE requests.
         deleteForm.transform((data) => ({ ...data, _method: 'delete' }));
@@ -368,18 +368,27 @@ return;
                                                     )}
                                                 </TableCell>
                                                 <TableCell className="text-center">
-                                                    {formatDateOnly(session.session_starts_at)}
+                                                    {formatDateOnly(
+                                                        session.session_starts_at,
+                                                    )}
                                                     {' - '}
-                                                    {formatDateOnly(session.session_ends_at)}
+                                                    {formatDateOnly(
+                                                        session.session_ends_at,
+                                                    )}
                                                 </TableCell>
                                                 <TableCell className="text-center">
                                                     {session.registration_is_open ? (
-                                                        <Badge variant="success">Open</Badge>
+                                                        <Badge variant="success">
+                                                            Open
+                                                        </Badge>
                                                     ) : (
-                                                        <Badge variant="secondary">Closed</Badge>
+                                                        <Badge variant="secondary">
+                                                            Closed
+                                                        </Badge>
                                                     )}
                                                     <div className="mt-1 text-xs text-muted-foreground">
-                                                        {session.registration_mode === 'scheduled'
+                                                        {session.registration_mode ===
+                                                        'scheduled'
                                                             ? `${formatDateOnly(session.registration_opens_at)} - ${formatDateOnly(session.registration_closes_at)}`
                                                             : `Manual ${session.registration_mode}`}
                                                     </div>
@@ -509,42 +518,136 @@ return;
                         </div>
 
                         <div className="grid gap-2">
-                            <Label htmlFor="registration_mode">Registration Control</Label>
+                            <Label htmlFor="registration_mode">
+                                Registration Control
+                            </Label>
                             <select
                                 id="registration_mode"
                                 className="h-9 rounded-md border border-input bg-background px-3 text-sm"
                                 value={createForm.data.registration_mode}
-                                onChange={(e) => createForm.setData('registration_mode', e.target.value as 'scheduled' | 'open' | 'closed')}
+                                onChange={(e) =>
+                                    createForm.setData(
+                                        'registration_mode',
+                                        e.target.value as
+                                            | 'scheduled'
+                                            | 'open'
+                                            | 'closed',
+                                    )
+                                }
                             >
-                                <option value="scheduled">Follow registration dates</option>
-                                <option value="open">Force open (within session dates)</option>
+                                <option value="scheduled">
+                                    Follow registration dates
+                                </option>
+                                <option value="open">
+                                    Force open (within session dates)
+                                </option>
                                 <option value="closed">Force closed</option>
                             </select>
-                            <InputError message={createForm.errors.registration_mode} />
+                            <InputError
+                                message={createForm.errors.registration_mode}
+                            />
                             <p className="text-xs text-muted-foreground">
-                                Scheduled registration opens only between the dates below and within the session period. The schedule is evaluated in Malaysia time.
+                                Scheduled registration opens only between the
+                                dates below and within the session period. The
+                                schedule is evaluated in Malaysia time.
                             </p>
                         </div>
                         <div className="grid grid-cols-2 gap-3">
                             <div className="grid gap-2">
-                                <Label htmlFor="session_starts_at">Session Starts</Label>
-                                <Input id="session_starts_at" type="date" required value={createForm.data.session_starts_at} onChange={(e) => createForm.setData('session_starts_at', e.target.value)} />
-                                <InputError message={createForm.errors.session_starts_at} />
+                                <Label htmlFor="session_starts_at">
+                                    Session Starts
+                                </Label>
+                                <Input
+                                    id="session_starts_at"
+                                    type="date"
+                                    required
+                                    value={createForm.data.session_starts_at}
+                                    onChange={(e) =>
+                                        createForm.setData(
+                                            'session_starts_at',
+                                            e.target.value,
+                                        )
+                                    }
+                                />
+                                <InputError
+                                    message={
+                                        createForm.errors.session_starts_at
+                                    }
+                                />
                             </div>
                             <div className="grid gap-2">
-                                <Label htmlFor="session_ends_at">Session Ends</Label>
-                                <Input id="session_ends_at" type="date" required value={createForm.data.session_ends_at} onChange={(e) => createForm.setData('session_ends_at', e.target.value)} />
-                                <InputError message={createForm.errors.session_ends_at} />
+                                <Label htmlFor="session_ends_at">
+                                    Session Ends
+                                </Label>
+                                <Input
+                                    id="session_ends_at"
+                                    type="date"
+                                    required
+                                    value={createForm.data.session_ends_at}
+                                    onChange={(e) =>
+                                        createForm.setData(
+                                            'session_ends_at',
+                                            e.target.value,
+                                        )
+                                    }
+                                />
+                                <InputError
+                                    message={createForm.errors.session_ends_at}
+                                />
                             </div>
                             <div className="grid gap-2">
-                                <Label htmlFor="registration_opens_at">Registration Opens</Label>
-                                <Input id="registration_opens_at" type="date" required={createForm.data.registration_mode === 'scheduled'} value={createForm.data.registration_opens_at} onChange={(e) => createForm.setData('registration_opens_at', e.target.value)} />
-                                <InputError message={createForm.errors.registration_opens_at} />
+                                <Label htmlFor="registration_opens_at">
+                                    Registration Opens
+                                </Label>
+                                <Input
+                                    id="registration_opens_at"
+                                    type="date"
+                                    required={
+                                        createForm.data.registration_mode ===
+                                        'scheduled'
+                                    }
+                                    value={
+                                        createForm.data.registration_opens_at
+                                    }
+                                    onChange={(e) =>
+                                        createForm.setData(
+                                            'registration_opens_at',
+                                            e.target.value,
+                                        )
+                                    }
+                                />
+                                <InputError
+                                    message={
+                                        createForm.errors.registration_opens_at
+                                    }
+                                />
                             </div>
                             <div className="grid gap-2">
-                                <Label htmlFor="registration_closes_at">Registration Closes</Label>
-                                <Input id="registration_closes_at" type="date" required={createForm.data.registration_mode === 'scheduled'} value={createForm.data.registration_closes_at} onChange={(e) => createForm.setData('registration_closes_at', e.target.value)} />
-                                <InputError message={createForm.errors.registration_closes_at} />
+                                <Label htmlFor="registration_closes_at">
+                                    Registration Closes
+                                </Label>
+                                <Input
+                                    id="registration_closes_at"
+                                    type="date"
+                                    required={
+                                        createForm.data.registration_mode ===
+                                        'scheduled'
+                                    }
+                                    value={
+                                        createForm.data.registration_closes_at
+                                    }
+                                    onChange={(e) =>
+                                        createForm.setData(
+                                            'registration_closes_at',
+                                            e.target.value,
+                                        )
+                                    }
+                                />
+                                <InputError
+                                    message={
+                                        createForm.errors.registration_closes_at
+                                    }
+                                />
                             </div>
                         </div>
 
@@ -619,42 +722,141 @@ return;
                             </div>
 
                             <div className="grid gap-2">
-                                <Label htmlFor="edit-registration_mode">Registration Control</Label>
+                                <Label htmlFor="edit-registration_mode">
+                                    Registration Control
+                                </Label>
                                 <select
                                     id="edit-registration_mode"
                                     className="h-9 rounded-md border border-input bg-background px-3 text-sm"
                                     value={editForm.data.registration_mode}
-                                    onChange={(e) => editForm.setData('registration_mode', e.target.value as 'scheduled' | 'open' | 'closed')}
+                                    onChange={(e) =>
+                                        editForm.setData(
+                                            'registration_mode',
+                                            e.target.value as
+                                                | 'scheduled'
+                                                | 'open'
+                                                | 'closed',
+                                        )
+                                    }
                                 >
-                                    <option value="scheduled">Follow registration dates</option>
-                                    <option value="open">Force open (within session dates)</option>
+                                    <option value="scheduled">
+                                        Follow registration dates
+                                    </option>
+                                    <option value="open">
+                                        Force open (within session dates)
+                                    </option>
                                     <option value="closed">Force closed</option>
                                 </select>
-                                <InputError message={editForm.errors.registration_mode} />
+                                <InputError
+                                    message={editForm.errors.registration_mode}
+                                />
                                 <p className="text-xs text-muted-foreground">
-                                    Scheduled registration opens only between the dates below and within the session period. The schedule is evaluated in Malaysia time.
+                                    Scheduled registration opens only between
+                                    the dates below and within the session
+                                    period. The schedule is evaluated in
+                                    Malaysia time.
                                 </p>
                             </div>
                             <div className="grid grid-cols-2 gap-3">
                                 <div className="grid gap-2">
-                                    <Label htmlFor="edit-session_starts_at">Session Starts</Label>
-                                    <Input id="edit-session_starts_at" type="date" required value={editForm.data.session_starts_at} onChange={(e) => editForm.setData('session_starts_at', e.target.value)} />
-                                    <InputError message={editForm.errors.session_starts_at} />
+                                    <Label htmlFor="edit-session_starts_at">
+                                        Session Starts
+                                    </Label>
+                                    <Input
+                                        id="edit-session_starts_at"
+                                        type="date"
+                                        required
+                                        value={editForm.data.session_starts_at}
+                                        onChange={(e) =>
+                                            editForm.setData(
+                                                'session_starts_at',
+                                                e.target.value,
+                                            )
+                                        }
+                                    />
+                                    <InputError
+                                        message={
+                                            editForm.errors.session_starts_at
+                                        }
+                                    />
                                 </div>
                                 <div className="grid gap-2">
-                                    <Label htmlFor="edit-session_ends_at">Session Ends</Label>
-                                    <Input id="edit-session_ends_at" type="date" required value={editForm.data.session_ends_at} onChange={(e) => editForm.setData('session_ends_at', e.target.value)} />
-                                    <InputError message={editForm.errors.session_ends_at} />
+                                    <Label htmlFor="edit-session_ends_at">
+                                        Session Ends
+                                    </Label>
+                                    <Input
+                                        id="edit-session_ends_at"
+                                        type="date"
+                                        required
+                                        value={editForm.data.session_ends_at}
+                                        onChange={(e) =>
+                                            editForm.setData(
+                                                'session_ends_at',
+                                                e.target.value,
+                                            )
+                                        }
+                                    />
+                                    <InputError
+                                        message={
+                                            editForm.errors.session_ends_at
+                                        }
+                                    />
                                 </div>
                                 <div className="grid gap-2">
-                                    <Label htmlFor="edit-registration_opens_at">Registration Opens</Label>
-                                    <Input id="edit-registration_opens_at" type="date" required={editForm.data.registration_mode === 'scheduled'} value={editForm.data.registration_opens_at} onChange={(e) => editForm.setData('registration_opens_at', e.target.value)} />
-                                    <InputError message={editForm.errors.registration_opens_at} />
+                                    <Label htmlFor="edit-registration_opens_at">
+                                        Registration Opens
+                                    </Label>
+                                    <Input
+                                        id="edit-registration_opens_at"
+                                        type="date"
+                                        required={
+                                            editForm.data.registration_mode ===
+                                            'scheduled'
+                                        }
+                                        value={
+                                            editForm.data.registration_opens_at
+                                        }
+                                        onChange={(e) =>
+                                            editForm.setData(
+                                                'registration_opens_at',
+                                                e.target.value,
+                                            )
+                                        }
+                                    />
+                                    <InputError
+                                        message={
+                                            editForm.errors
+                                                .registration_opens_at
+                                        }
+                                    />
                                 </div>
                                 <div className="grid gap-2">
-                                    <Label htmlFor="edit-registration_closes_at">Registration Closes</Label>
-                                    <Input id="edit-registration_closes_at" type="date" required={editForm.data.registration_mode === 'scheduled'} value={editForm.data.registration_closes_at} onChange={(e) => editForm.setData('registration_closes_at', e.target.value)} />
-                                    <InputError message={editForm.errors.registration_closes_at} />
+                                    <Label htmlFor="edit-registration_closes_at">
+                                        Registration Closes
+                                    </Label>
+                                    <Input
+                                        id="edit-registration_closes_at"
+                                        type="date"
+                                        required={
+                                            editForm.data.registration_mode ===
+                                            'scheduled'
+                                        }
+                                        value={
+                                            editForm.data.registration_closes_at
+                                        }
+                                        onChange={(e) =>
+                                            editForm.setData(
+                                                'registration_closes_at',
+                                                e.target.value,
+                                            )
+                                        }
+                                    />
+                                    <InputError
+                                        message={
+                                            editForm.errors
+                                                .registration_closes_at
+                                        }
+                                    />
                                 </div>
                             </div>
 

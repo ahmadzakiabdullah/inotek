@@ -1,12 +1,5 @@
 import { Head, useForm } from '@inertiajs/react';
-import {
-    Tag,
-    Plus,
-    Search,
-    Edit2,
-    Trash2,
-    AlertTriangle,
-} from 'lucide-react';
+import { Tag, Plus, Search, Edit2, Trash2, AlertTriangle } from 'lucide-react';
 import React, { useState, useMemo } from 'react';
 import InputError from '@/components/input-error';
 import { Badge } from '@/components/ui/badge';
@@ -84,9 +77,7 @@ export default function CategoriesIndex({ categories }: Props) {
                 category.name
                     .toLowerCase()
                     .includes(searchTerm.toLowerCase()) ||
-                category.code
-                    .toLowerCase()
-                    .includes(searchTerm.toLowerCase()),
+                category.code.toLowerCase().includes(searchTerm.toLowerCase()),
         );
     }, [categories, searchTerm]);
 
@@ -125,8 +116,8 @@ export default function CategoriesIndex({ categories }: Props) {
         e.preventDefault();
 
         if (!selectedCategory) {
-return;
-}
+            return;
+        }
 
         editForm.post(`/dashboard/categories/${selectedCategory.id}`, {
             onSuccess: () => {
@@ -145,8 +136,8 @@ return;
         e.preventDefault();
 
         if (!selectedCategory) {
-return;
-}
+            return;
+        }
 
         // POST + _method: IIS rejects real DELETE requests.
         deleteForm.transform((data) => ({ ...data, _method: 'delete' }));
@@ -171,7 +162,8 @@ return;
                             Categories Management
                         </h1>
                         <p className="mt-1 text-sm text-muted-foreground">
-                            Configure shared evaluation categories used across all competition sessions.
+                            Configure shared evaluation categories used across
+                            all competition sessions.
                         </p>
                     </div>
                     <div>

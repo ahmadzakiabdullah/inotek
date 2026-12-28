@@ -18,7 +18,6 @@ import React, { useState, useMemo, useEffect } from 'react';
 import InputError from '@/components/input-error';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Checkbox } from '@/components/ui/checkbox';
 import {
     Card,
     CardContent,
@@ -26,6 +25,7 @@ import {
     CardHeader,
     CardTitle,
 } from '@/components/ui/card';
+import { Checkbox } from '@/components/ui/checkbox';
 import {
     Dialog,
     DialogContent,
@@ -90,7 +90,9 @@ function AssignJudgesField({
     checked: boolean;
     onChange: (checked: boolean) => void;
 }) {
-    const isLecturer = roles.find((role) => role.id.toString() === roleId)?.name === 'lecturer';
+    const isLecturer =
+        roles.find((role) => role.id.toString() === roleId)?.name ===
+        'lecturer';
 
     if (!isLecturer) {
         return null;
@@ -162,13 +164,16 @@ export default function UsersIndex({ users, roles }: Props) {
 
             const matchesRole =
                 roleFilter === 'all' ||
-                (roleFilter === 'none' ? user.role_id === null : user.role_id?.toString() === roleFilter);
+                (roleFilter === 'none'
+                    ? user.role_id === null
+                    : user.role_id?.toString() === roleFilter);
 
-            return matchesRole && (
-                user.name.toLowerCase().includes(term) ||
-                user.username.toLowerCase().includes(term) ||
-                user.email.toLowerCase().includes(term) ||
-                roleLabel.toLowerCase().includes(term)
+            return (
+                matchesRole &&
+                (user.name.toLowerCase().includes(term) ||
+                    user.username.toLowerCase().includes(term) ||
+                    user.email.toLowerCase().includes(term) ||
+                    roleLabel.toLowerCase().includes(term))
             );
         });
     }, [users, searchTerm, roleFilter]);
@@ -176,8 +181,8 @@ export default function UsersIndex({ users, roles }: Props) {
     // Client-side Datatable processing: Sorting
     const sortedUsers = useMemo(() => {
         if (!sortBy) {
-return filteredUsers;
-}
+            return filteredUsers;
+        }
 
         return [...filteredUsers].sort((a, b) => {
             let valA = '';
@@ -223,9 +228,13 @@ return filteredUsers;
     const stats = useMemo(() => {
         const total = users.length;
         const admins = users.filter((u) => u.role?.name === 'admin').length;
-        const lecturers = users.filter((u) => u.role?.name === 'lecturer').length;
+        const lecturers = users.filter(
+            (u) => u.role?.name === 'lecturer',
+        ).length;
         const judges = users.filter((u) => u.role?.name === 'judge').length;
-        const standardUsers = users.filter((u) => u.role?.name === 'user').length;
+        const standardUsers = users.filter(
+            (u) => u.role?.name === 'user',
+        ).length;
 
         return { total, admins, lecturers, judges, standardUsers };
     }, [users]);
@@ -286,8 +295,8 @@ return filteredUsers;
         e.preventDefault();
 
         if (!selectedUser) {
-return;
-}
+            return;
+        }
 
         editForm.transform((data) => ({ ...data, _method: 'put' }));
         editForm.post(`/dashboard/users/${selectedUser.id}`, {
@@ -307,8 +316,8 @@ return;
         e.preventDefault();
 
         if (!selectedUser) {
-return;
-}
+            return;
+        }
 
         // POST + _method: IIS rejects real DELETE requests.
         deleteForm.transform((data) => ({ ...data, _method: 'delete' }));
@@ -459,14 +468,23 @@ return;
                                 </div>
                                 <NativeSelect
                                     value={roleFilter}
-                                    onChange={(e) => setRoleFilter(e.target.value)}
+                                    onChange={(e) =>
+                                        setRoleFilter(e.target.value)
+                                    }
                                     className="w-full sm:w-40"
                                     aria-label="Filter users by role"
                                 >
-                                    <NativeSelectOption value="all">All roles</NativeSelectOption>
-                                    <NativeSelectOption value="none">No role</NativeSelectOption>
+                                    <NativeSelectOption value="all">
+                                        All roles
+                                    </NativeSelectOption>
+                                    <NativeSelectOption value="none">
+                                        No role
+                                    </NativeSelectOption>
                                     {roles.map((role) => (
-                                        <NativeSelectOption key={role.id} value={role.id.toString()}>
+                                        <NativeSelectOption
+                                            key={role.id}
+                                            value={role.id.toString()}
+                                        >
                                             {role.label}
                                         </NativeSelectOption>
                                     ))}
@@ -603,11 +621,16 @@ return;
                                                         {user.role?.label ||
                                                             'No Role'}
                                                     </Badge>
-                                                    {user.role?.name === 'lecturer' && user.can_assign_judges && (
-                                                        <Badge variant="outline" className="ml-1.5">
-                                                            Assigns judges
-                                                        </Badge>
-                                                    )}
+                                                    {user.role?.name ===
+                                                        'lecturer' &&
+                                                        user.can_assign_judges && (
+                                                            <Badge
+                                                                variant="outline"
+                                                                className="ml-1.5"
+                                                            >
+                                                                Assigns judges
+                                                            </Badge>
+                                                        )}
                                                 </TableCell>
                                                 <TableCell className="pr-6 text-right">
                                                     <div className="flex items-center justify-end gap-2">
@@ -857,7 +880,9 @@ return;
                             roles={roles}
                             roleId={createForm.data.role_id}
                             checked={createForm.data.can_assign_judges}
-                            onChange={(value) => createForm.setData('can_assign_judges', value)}
+                            onChange={(value) =>
+                                createForm.setData('can_assign_judges', value)
+                            }
                         />
                         <DialogFooter className="pt-4">
                             <Button
@@ -1012,7 +1037,9 @@ return;
                                 roles={roles}
                                 roleId={editForm.data.role_id}
                                 checked={editForm.data.can_assign_judges}
-                                onChange={(value) => editForm.setData('can_assign_judges', value)}
+                                onChange={(value) =>
+                                    editForm.setData('can_assign_judges', value)
+                                }
                             />
                             <DialogFooter className="pt-4">
                                 <Button

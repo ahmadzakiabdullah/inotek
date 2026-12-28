@@ -5,7 +5,13 @@ import { toast } from 'sonner';
 import EmailTabs from '@/components/email-tabs';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+    Card,
+    CardContent,
+    CardDescription,
+    CardHeader,
+    CardTitle,
+} from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 
@@ -35,7 +41,13 @@ type Field = 'subject' | 'body';
 
 const PREVIEW_DELAY_MS = 400;
 
-export default function TemplateEdit({ event, template, defaults, placeholders, limits }: Props) {
+export default function TemplateEdit({
+    event,
+    template,
+    defaults,
+    placeholders,
+    limits,
+}: Props) {
     const form = useForm({ subject: template.subject, body: template.body });
     const subjectRef = useRef<HTMLInputElement>(null);
     const bodyRef = useRef<HTMLTextAreaElement>(null);
@@ -60,7 +72,10 @@ export default function TemplateEdit({ event, template, defaults, placeholders, 
                     'X-Requested-With': 'XMLHttpRequest',
                     'X-XSRF-TOKEN': xsrfToken(),
                 },
-                body: JSON.stringify({ subject: form.data.subject, body: form.data.body }),
+                body: JSON.stringify({
+                    subject: form.data.subject,
+                    body: form.data.body,
+                }),
             })
                 .then((response) => {
                     if (!response.ok) {
@@ -74,7 +89,12 @@ export default function TemplateEdit({ event, template, defaults, placeholders, 
                     setPreviewFailed(false);
                 })
                 .catch((error: unknown) => {
-                    if (!(error instanceof DOMException && error.name === 'AbortError')) {
+                    if (
+                        !(
+                            error instanceof DOMException &&
+                            error.name === 'AbortError'
+                        )
+                    ) {
                         setPreviewFailed(true);
                     }
                 });
@@ -87,21 +107,31 @@ export default function TemplateEdit({ event, template, defaults, placeholders, 
     }, [baseUrl, form.data.subject, form.data.body]);
 
     const sampleSubject = useMemo(() => {
-        return placeholders.reduce((text, p) => text.split(`{${p.key}}`).join(p.sample), form.data.subject);
+        return placeholders.reduce(
+            (text, p) => text.split(`{${p.key}}`).join(p.sample),
+            form.data.subject,
+        );
     }, [form.data.subject, placeholders]);
 
     const insertPlaceholder = (key: string) => {
         const token = `{${key}}`;
-        const element = lastField === 'subject' ? subjectRef.current : bodyRef.current;
+        const element =
+            lastField === 'subject' ? subjectRef.current : bodyRef.current;
         const current = form.data[lastField];
         const start = element?.selectionStart ?? current.length;
         const end = element?.selectionEnd ?? current.length;
 
-        form.setData(lastField, current.slice(0, start) + token + current.slice(end));
+        form.setData(
+            lastField,
+            current.slice(0, start) + token + current.slice(end),
+        );
 
         window.requestAnimationFrame(() => {
             element?.focus();
-            element?.setSelectionRange(start + token.length, start + token.length);
+            element?.setSelectionRange(
+                start + token.length,
+                start + token.length,
+            );
         });
     };
 
@@ -111,23 +141,40 @@ export default function TemplateEdit({ event, template, defaults, placeholders, 
         form.post(baseUrl, {
             preserveScroll: true,
             onSuccess: () => form.setDefaults(),
-            onError: () => toast.error('The template was not saved. Check the highlighted fields.'),
+            onError: () =>
+                toast.error(
+                    'The template was not saved. Check the highlighted fields.',
+                ),
         });
     };
 
     const handleReset = () => {
-        if (!window.confirm('Replace this template with the default subject and message?')) {
+        if (
+            !window.confirm(
+                'Replace this template with the default subject and message?',
+            )
+        ) {
             return;
         }
 
-        router.post(`${baseUrl}/reset`, {}, {
-            preserveScroll: true,
-            onSuccess: () => {
-                form.setData({ subject: defaults.subject, body: defaults.body });
-                form.setDefaults({ subject: defaults.subject, body: defaults.body });
-                form.clearErrors();
+        router.post(
+            `${baseUrl}/reset`,
+            {},
+            {
+                preserveScroll: true,
+                onSuccess: () => {
+                    form.setData({
+                        subject: defaults.subject,
+                        body: defaults.body,
+                    });
+                    form.setDefaults({
+                        subject: defaults.subject,
+                        body: defaults.body,
+                    });
+                    form.clearErrors();
+                },
             },
-        });
+        );
     };
 
     return (
@@ -153,17 +200,27 @@ export default function TemplateEdit({ event, template, defaults, placeholders, 
                             <ArrowLeft className="h-3.5 w-3.5" /> All templates
                         </Link>
                         <div className="flex flex-wrap items-center gap-2">
-                            <h2 className="text-lg font-semibold">{event.label}</h2>
-                            <Badge variant="secondary" className="text-[11px] font-normal">
+                            <h2 className="text-lg font-semibold">
+                                {event.label}
+                            </h2>
+                            <Badge
+                                variant="secondary"
+                                className="text-[11px] font-normal"
+                            >
                                 To: {event.recipient}
                             </Badge>
                             {!event.enabled && (
-                                <Badge variant="outline" className="text-[11px] font-normal text-muted-foreground">
+                                <Badge
+                                    variant="outline"
+                                    className="text-[11px] font-normal text-muted-foreground"
+                                >
                                     Email off for this event
                                 </Badge>
                             )}
                         </div>
-                        <p className="text-xs text-muted-foreground">{event.description}</p>
+                        <p className="text-xs text-muted-foreground">
+                            {event.description}
+                        </p>
                     </div>
                 </div>
 
@@ -172,15 +229,22 @@ export default function TemplateEdit({ event, template, defaults, placeholders, 
                     <form onSubmit={handleSubmit} className="space-y-6">
                         <Card className="border border-border/50 bg-card/60 shadow-md backdrop-blur-sm">
                             <CardHeader className="pb-3">
-                                <CardTitle className="text-base font-semibold">Content</CardTitle>
+                                <CardTitle className="text-base font-semibold">
+                                    Content
+                                </CardTitle>
                                 <CardDescription>
-                                    Leave a blank line between paragraphs. &ldquo;Hello {'{name}'},&rdquo;, the &ldquo;Open&rdquo; button
-                                    (to {event.button}) and the signature are added automatically.
+                                    Leave a blank line between paragraphs.
+                                    &ldquo;Hello {'{name}'},&rdquo;, the
+                                    &ldquo;Open&rdquo; button (to {event.button}
+                                    ) and the signature are added automatically.
                                 </CardDescription>
                             </CardHeader>
                             <CardContent className="space-y-4">
                                 <div className="space-y-1.5">
-                                    <label htmlFor="subject" className="text-sm font-semibold text-foreground">
+                                    <label
+                                        htmlFor="subject"
+                                        className="text-sm font-semibold text-foreground"
+                                    >
                                         Subject
                                     </label>
                                     <Input
@@ -189,15 +253,35 @@ export default function TemplateEdit({ event, template, defaults, placeholders, 
                                         value={form.data.subject}
                                         maxLength={limits.subject}
                                         onFocus={() => setLastField('subject')}
-                                        onChange={(e) => form.setData('subject', e.target.value)}
-                                        aria-invalid={form.errors.subject ? true : undefined}
-                                        className={form.errors.subject ? 'border-destructive' : ''}
+                                        onChange={(e) =>
+                                            form.setData(
+                                                'subject',
+                                                e.target.value,
+                                            )
+                                        }
+                                        aria-invalid={
+                                            form.errors.subject
+                                                ? true
+                                                : undefined
+                                        }
+                                        className={
+                                            form.errors.subject
+                                                ? 'border-destructive'
+                                                : ''
+                                        }
                                     />
-                                    {form.errors.subject && <p className="text-xs text-destructive">{form.errors.subject}</p>}
+                                    {form.errors.subject && (
+                                        <p className="text-xs text-destructive">
+                                            {form.errors.subject}
+                                        </p>
+                                    )}
                                 </div>
 
                                 <div className="space-y-1.5">
-                                    <label htmlFor="body" className="text-sm font-semibold text-foreground">
+                                    <label
+                                        htmlFor="body"
+                                        className="text-sm font-semibold text-foreground"
+                                    >
                                         Message
                                     </label>
                                     <Textarea
@@ -207,14 +291,25 @@ export default function TemplateEdit({ event, template, defaults, placeholders, 
                                         value={form.data.body}
                                         maxLength={limits.body}
                                         onFocus={() => setLastField('body')}
-                                        onChange={(e) => form.setData('body', e.target.value)}
-                                        aria-invalid={form.errors.body ? true : undefined}
+                                        onChange={(e) =>
+                                            form.setData('body', e.target.value)
+                                        }
+                                        aria-invalid={
+                                            form.errors.body ? true : undefined
+                                        }
                                         className={`font-mono text-sm ${form.errors.body ? 'border-destructive' : ''}`}
                                     />
                                     <div className="flex justify-between gap-2">
-                                        {form.errors.body ? <p className="text-xs text-destructive">{form.errors.body}</p> : <span />}
+                                        {form.errors.body ? (
+                                            <p className="text-xs text-destructive">
+                                                {form.errors.body}
+                                            </p>
+                                        ) : (
+                                            <span />
+                                        )}
                                         <span className="text-xs text-muted-foreground">
-                                            {form.data.body.length} / {limits.body}
+                                            {form.data.body.length} /{' '}
+                                            {limits.body}
                                         </span>
                                     </div>
                                 </div>
@@ -225,46 +320,79 @@ export default function TemplateEdit({ event, template, defaults, placeholders, 
                             <CardHeader className="flex flex-row items-center gap-3 space-y-0 pb-3">
                                 <Braces className="h-5 w-5 text-primary" />
                                 <div>
-                                    <CardTitle className="text-base font-semibold">Placeholders</CardTitle>
-                                    <CardDescription>Click to insert into the {lastField === 'subject' ? 'subject' : 'message'}.</CardDescription>
+                                    <CardTitle className="text-base font-semibold">
+                                        Placeholders
+                                    </CardTitle>
+                                    <CardDescription>
+                                        Click to insert into the{' '}
+                                        {lastField === 'subject'
+                                            ? 'subject'
+                                            : 'message'}
+                                        .
+                                    </CardDescription>
                                 </div>
                             </CardHeader>
                             <CardContent className="divide-y divide-border/60">
                                 {placeholders.map((p) => (
-                                    <div key={p.key} className="flex items-start justify-between gap-3 py-2 first:pt-0 last:pb-0">
+                                    <div
+                                        key={p.key}
+                                        className="flex items-start justify-between gap-3 py-2 first:pt-0 last:pb-0"
+                                    >
                                         <div className="min-w-0">
                                             <button
                                                 type="button"
-                                                onClick={() => insertPlaceholder(p.key)}
+                                                onClick={() =>
+                                                    insertPlaceholder(p.key)
+                                                }
                                                 className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground hover:bg-primary/10"
                                             >
                                                 {`{${p.key}}`}
                                             </button>
-                                            <p className="mt-1 text-xs text-muted-foreground">{p.description}</p>
+                                            <p className="mt-1 text-xs text-muted-foreground">
+                                                {p.description}
+                                            </p>
                                         </div>
-                                        <span className="shrink-0 text-right text-xs text-muted-foreground">e.g. {p.sample}</span>
+                                        <span className="shrink-0 text-right text-xs text-muted-foreground">
+                                            e.g. {p.sample}
+                                        </span>
                                     </div>
                                 ))}
                             </CardContent>
                         </Card>
 
                         <div className="flex flex-col gap-2 sm:flex-row">
-                            <Button type="submit" disabled={form.processing || !form.isDirty} className="flex-1">
+                            <Button
+                                type="submit"
+                                disabled={form.processing || !form.isDirty}
+                                className="flex-1"
+                            >
                                 <Save className="h-4 w-4" />
-                                {form.processing ? 'Saving...' : 'Save Template'}
+                                {form.processing
+                                    ? 'Saving...'
+                                    : 'Save Template'}
                             </Button>
                             <Button
                                 type="button"
                                 variant="outline"
                                 onClick={handleReset}
-                                disabled={form.processing || !template.customized}
-                                title={template.customized ? undefined : 'This template already uses the default text.'}
+                                disabled={
+                                    form.processing || !template.customized
+                                }
+                                title={
+                                    template.customized
+                                        ? undefined
+                                        : 'This template already uses the default text.'
+                                }
                             >
                                 <RotateCcw className="h-4 w-4" />
                                 Reset to Default
                             </Button>
                         </div>
-                        {form.isDirty && <p className="text-xs text-amber-700 dark:text-amber-400">You have unsaved changes.</p>}
+                        {form.isDirty && (
+                            <p className="text-xs text-amber-700 dark:text-amber-400">
+                                You have unsaved changes.
+                            </p>
+                        )}
                     </form>
 
                     {/* Preview */}
@@ -272,17 +400,28 @@ export default function TemplateEdit({ event, template, defaults, placeholders, 
                         <CardHeader className="flex flex-row items-center gap-3 space-y-0 pb-3">
                             <Eye className="h-5 w-5 text-primary" />
                             <div className="min-w-0">
-                                <CardTitle className="text-base font-semibold">Preview</CardTitle>
-                                <CardDescription>With sample values. Not sent to anyone.</CardDescription>
+                                <CardTitle className="text-base font-semibold">
+                                    Preview
+                                </CardTitle>
+                                <CardDescription>
+                                    With sample values. Not sent to anyone.
+                                </CardDescription>
                             </div>
                         </CardHeader>
                         <CardContent className="space-y-2">
                             <div className="rounded-md border border-border/60 bg-muted/40 px-3 py-2 text-sm">
-                                <span className="text-muted-foreground">Subject: </span>
-                                <span className="font-medium break-words">{sampleSubject}</span>
+                                <span className="text-muted-foreground">
+                                    Subject:{' '}
+                                </span>
+                                <span className="font-medium break-words">
+                                    {sampleSubject}
+                                </span>
                             </div>
                             {previewFailed && (
-                                <p className="text-xs text-destructive">The preview could not be loaded. Reload the page and try again.</p>
+                                <p className="text-xs text-destructive">
+                                    The preview could not be loaded. Reload the
+                                    page and try again.
+                                </p>
                             )}
                             <iframe
                                 title="Email preview"

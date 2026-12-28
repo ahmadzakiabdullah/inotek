@@ -125,4 +125,18 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | First Production Admin
+    |--------------------------------------------------------------------------
+    |
+    | Used once by DatabaseSeeder to create the first admin in production.
+    |
+    */
+
+    'bootstrap_admin' => [
+        'email' => env('INOTEK_BOOTSTRAP_ADMIN_EMAIL'),
+        'password' => env('INOTEK_BOOTSTRAP_ADMIN_PASSWORD'),
+    ],
+
 ];

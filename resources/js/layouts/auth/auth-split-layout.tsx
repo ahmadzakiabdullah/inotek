@@ -17,7 +17,11 @@ export default function AuthSplitLayout({
                     href={home()}
                     className="relative z-20 flex items-center text-lg font-medium"
                 >
-                    <img src="/logo.svg" alt="Logo UTeM" className="mr-3 h-10 w-auto" />
+                    <img
+                        src="/logo.svg"
+                        alt="Logo UTeM"
+                        className="mr-3 h-10 w-auto"
+                    />
                     {name}
                 </Link>
             </div>
@@ -27,7 +31,11 @@ export default function AuthSplitLayout({
                         href={home()}
                         className="relative z-20 flex items-center justify-center lg:hidden"
                     >
-                        <img src="/logo.svg" alt="Logo UTeM" className="h-12 w-auto" />
+                        <img
+                            src="/logo.svg"
+                            alt="Logo UTeM"
+                            className="h-12 w-auto"
+                        />
                     </Link>
                     <div className="flex flex-col items-start gap-2 text-left sm:items-center sm:text-center">
                         <h1 className="text-xl font-medium">{title}</h1>

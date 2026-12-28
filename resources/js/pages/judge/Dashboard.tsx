@@ -249,7 +249,7 @@ export default function JudgeDashboard({ assignments, activeSession, error }: Pr
                                                 <TableCell className="py-4 pl-6 font-mono font-semibold text-primary">
                                                     {assignment.pcode || 'PENDING_CODE'}
                                                 </TableCell>
-                                                <TableCell className="font-medium">
+                                                <TableCell className="min-w-[280px] whitespace-normal break-words font-medium">
                                                     {assignment.title}
                                                 </TableCell>
                                                 <TableCell>

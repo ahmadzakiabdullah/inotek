@@ -40,8 +40,8 @@ jobs:
           DB_DATABASE: inotek_test
           DB_USERNAME: root
           DB_PASSWORD: root
-      # Generated files are not in git, but lint and types need them.
-      - run: php artisan wayfinder:generate --with-form
+      # Lint, types and tests need the built files, which are not in git.
+      - run: npm run build
       - run: npm run lint:check
       - run: npm run format:check
       - run: npm run types:check

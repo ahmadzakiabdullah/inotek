@@ -883,7 +883,7 @@ export default function AssignmentsIndex({
                                                 {project.pcode ?? '—'}
                                             </TableCell>
                                             <TableCell className="align-top">
-                                                <div className="max-w-xs leading-snug font-medium">
+                                                <div className="max-w-xl min-w-[280px] leading-snug font-medium break-words whitespace-normal">
                                                     {project.title}
                                                 </div>
                                                 <div className="text-xs text-muted-foreground">

@@ -325,7 +325,7 @@ export default function JudgeDashboard({
                                                         {assignment.pcode ||
                                                             'PENDING_CODE'}
                                                     </TableCell>
-                                                    <TableCell className="font-medium">
+                                                    <TableCell className="min-w-[280px] font-medium break-words whitespace-normal">
                                                         {assignment.title}
                                                     </TableCell>
                                                     <TableCell>

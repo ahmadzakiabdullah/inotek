@@ -1,10 +1,5 @@
 import { Head, Link } from '@inertiajs/react';
-import {
-    Trophy,
-    AlertCircle,
-    RefreshCw,
-    BarChart3,
-} from 'lucide-react';
+import { Trophy, AlertCircle, RefreshCw, BarChart3 } from 'lucide-react';
 import React, { useState, useEffect } from 'react';
 import { AwardBadge } from '@/components/leaderboard/award-badge';
 import { Badge } from '@/components/ui/badge';
@@ -16,7 +11,13 @@ import {
     CardHeader,
     CardTitle,
 } from '@/components/ui/card';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from '@/components/ui/select';
 import {
     Table,
     TableBody,
@@ -46,7 +47,13 @@ interface LeaderboardProject {
     avg_r2?: number;
     judges_r2?: number;
     final_score?: number;
-    judges?: { name: string; round: number; score: number; comments: string | null; submitted_at: string }[];
+    judges?: {
+        name: string;
+        round: number;
+        score: number;
+        comments: string | null;
+        submitted_at: string;
+    }[];
     best_presenter?: { name: string; votes: number } | null;
 }
 
@@ -141,7 +148,6 @@ export default function LeaderboardIndex({
         );
     }
 
-
     return (
         <>
             <Head title="Live Scoring Leaderboard" />
@@ -150,51 +156,59 @@ export default function LeaderboardIndex({
                 <div className="mx-auto w-full max-w-7xl space-y-8">
                     {/* Header Banner */}
                     <div className="rounded-xl border border-border/60 bg-card/60 p-6 shadow-sm">
-                    <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                        <div className="space-y-1">
-                            <div className="flex items-center gap-2">
-                                <span className="flex h-2 w-2 animate-pulse rounded-full bg-emerald-500" />
-                                <span className="text-xs font-semibold tracking-widest text-emerald-600 uppercase dark:text-emerald-400">
-                                    Live Standings
-                                </span>
+                        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                            <div className="space-y-1">
+                                <div className="flex items-center gap-2">
+                                    <span className="flex h-2 w-2 animate-pulse rounded-full bg-emerald-500" />
+                                    <span className="text-xs font-semibold tracking-widest text-emerald-600 uppercase dark:text-emerald-400">
+                                        Live Standings
+                                    </span>
+                                </div>
+                                <h1 className="flex items-center gap-2 text-3xl font-extrabold tracking-tight lg:text-4xl">
+                                    <Trophy className="h-8 w-8 text-primary" />
+                                    INOTEK Leaderboard
+                                </h1>
+                                <p className="text-sm text-muted-foreground">
+                                    Real-time competition standings for{' '}
+                                    <span className="font-semibold text-foreground">
+                                        {activeSession.name}
+                                    </span>
+                                </p>
                             </div>
-                            <h1 className="flex items-center gap-2 text-3xl font-extrabold tracking-tight lg:text-4xl">
-                                <Trophy className="h-8 w-8 text-primary" />
-                                INOTEK Leaderboard
-                            </h1>
-                            <p className="text-sm text-muted-foreground">
-                                Real-time competition standings for{' '}
-                                <span className="font-semibold text-foreground">
-                                    {activeSession.name}
-                                </span>
-                            </p>
+                            <div className="flex items-center gap-3">
+                                <Button
+                                    onClick={fetchRankings}
+                                    variant="outline"
+                                    size="sm"
+                                    disabled={isRefreshing}
+                                    className="h-9"
+                                >
+                                    <RefreshCw
+                                        className={`mr-2 h-4 w-4 ${isRefreshing ? 'animate-spin' : ''}`}
+                                    />
+                                    Refresh
+                                </Button>
+                                <Button
+                                    asChild
+                                    size="sm"
+                                    variant="default"
+                                    className="h-9 bg-primary text-primary-foreground"
+                                >
+                                    <Link href="/dashboard">Dashboard</Link>
+                                </Button>
+                            </div>
                         </div>
-                        <div className="flex items-center gap-3">
-                            <Button
-                                onClick={fetchRankings}
-                                variant="outline"
-                                size="sm"
-                                disabled={isRefreshing}
-                                className="h-9"
-                            >
-                                <RefreshCw
-                                    className={`mr-2 h-4 w-4 ${isRefreshing ? 'animate-spin' : ''}`}
-                                />
-                                Refresh
-                            </Button>
-                            <Button
-                                asChild
-                                size="sm"
-                                variant="default"
-                                className="h-9 bg-primary text-primary-foreground"
-                            >
-                                <Link href="/dashboard">Dashboard</Link>
-                            </Button>
-                        </div>
-                    </div>
                         <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-border/60 pt-3 text-xs text-muted-foreground">
-                            <span>{showResults ? 'Results are final. Categories are ranked by their published score.' : 'Judging is in progress. Project standings will be finalized after judging closes.'}</span>
-                            <span aria-live="polite">{lastUpdated ? `Updated ${lastUpdated.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}` : 'Updating automatically every 15 seconds'}</span>
+                            <span>
+                                {showResults
+                                    ? 'Results are final. Categories are ranked by their published score.'
+                                    : 'Judging is in progress. Project standings will be finalized after judging closes.'}
+                            </span>
+                            <span aria-live="polite">
+                                {lastUpdated
+                                    ? `Updated ${lastUpdated.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`
+                                    : 'Updating automatically every 15 seconds'}
+                            </span>
                         </div>
                     </div>
 
@@ -205,10 +219,22 @@ export default function LeaderboardIndex({
                             className="w-full space-y-6"
                         >
                             <div className="md:hidden">
-                                <Select value={activeCategoryTab} onValueChange={setActiveCategoryTab}>
-                                    <SelectTrigger aria-label="Choose a competition category"><SelectValue placeholder="Choose a category" /></SelectTrigger>
+                                <Select
+                                    value={activeCategoryTab}
+                                    onValueChange={setActiveCategoryTab}
+                                >
+                                    <SelectTrigger aria-label="Choose a competition category">
+                                        <SelectValue placeholder="Choose a category" />
+                                    </SelectTrigger>
                                     <SelectContent>
-                                        {categories.map((cat) => <SelectItem key={cat.id} value={cat.id.toString()}>[{cat.code}] {cat.name}</SelectItem>)}
+                                        {categories.map((cat) => (
+                                            <SelectItem
+                                                key={cat.id}
+                                                value={cat.id.toString()}
+                                            >
+                                                [{cat.code}] {cat.name}
+                                            </SelectItem>
+                                        ))}
                                     </SelectContent>
                                 </Select>
                             </div>
@@ -260,7 +286,9 @@ export default function LeaderboardIndex({
                                                 </div>
                                             </CardHeader>
                                             <div className="border-b border-border/60 bg-muted/10 px-6 py-3 text-xs text-muted-foreground">
-                                                {showResults ? 'Rankings use the finalized published score for this category.' : 'Rankings are not final while judging is underway; scores are hidden until results are published.'}
+                                                {showResults
+                                                    ? 'Rankings use the finalized published score for this category.'
+                                                    : 'Rankings are not final while judging is underway; scores are hidden until results are published.'}
                                             </div>
                                             <CardContent className="p-0">
                                                 <div className="overflow-x-auto">
@@ -354,7 +382,11 @@ export default function LeaderboardIndex({
                                                                                     </div>
                                                                                 </TableCell>
                                                                                 <TableCell className="py-4 pr-6 text-right align-middle">
-                                                                                    <AwardBadge award={proj.award_level} />
+                                                                                    <AwardBadge
+                                                                                        award={
+                                                                                            proj.award_level
+                                                                                        }
+                                                                                    />
                                                                                 </TableCell>
                                                                             </TableRow>
                                                                         );
@@ -363,10 +395,19 @@ export default function LeaderboardIndex({
                                                             ) : (
                                                                 <TableRow>
                                                                     <TableCell
-                                                                            colSpan={4}
+                                                                        colSpan={
+                                                                            4
+                                                                        }
                                                                         className="py-12 text-center text-sm text-muted-foreground italic"
                                                                     >
-                                                                        No approved projects are listed in this category yet.
+                                                                        No
+                                                                        approved
+                                                                        projects
+                                                                        are
+                                                                        listed
+                                                                        in this
+                                                                        category
+                                                                        yet.
                                                                     </TableCell>
                                                                 </TableRow>
                                                             )}
@@ -381,7 +422,8 @@ export default function LeaderboardIndex({
                         </Tabs>
                     ) : (
                         <div className="rounded-xl border border-dashed border-border bg-muted/20 p-8 text-center text-muted-foreground">
-                            No categories have projects in this active session yet.
+                            No categories have projects in this active session
+                            yet.
                         </div>
                     )}
                 </div>

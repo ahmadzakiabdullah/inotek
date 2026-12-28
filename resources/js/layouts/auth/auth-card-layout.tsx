@@ -26,7 +26,11 @@ export default function AuthCardLayout({
                     className="flex items-center gap-2 self-center font-medium"
                 >
                     <div className="flex items-center justify-center">
-                        <img src="/logo.svg" alt="Logo UTeM" className="h-12 w-auto" />
+                        <img
+                            src="/logo.svg"
+                            alt="Logo UTeM"
+                            className="h-12 w-auto"
+                        />
                     </div>
                 </Link>
 

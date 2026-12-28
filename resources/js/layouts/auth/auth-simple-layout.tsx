@@ -17,7 +17,11 @@ export default function AuthSimpleLayout({
                             className="flex flex-col items-center gap-2 font-medium"
                         >
                             <div className="mb-1 flex items-center justify-center">
-                                <img src="/logo.svg" alt="Logo UTeM" className="h-12 w-auto" />
+                                <img
+                                    src="/logo.svg"
+                                    alt="Logo UTeM"
+                                    className="h-12 w-auto"
+                                />
                             </div>
                             <span className="sr-only">{title}</span>
                         </Link>

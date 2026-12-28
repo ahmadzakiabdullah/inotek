@@ -85,7 +85,12 @@ interface Props {
     selectedSessionId: number;
 }
 
-export default function RubricsIndex({ rubrics, categories, sessions, selectedSessionId }: Props) {
+export default function RubricsIndex({
+    rubrics,
+    categories,
+    sessions,
+    selectedSessionId,
+}: Props) {
     const [searchTerm, setSearchTerm] = useState('');
     const [isCreateOpen, setIsCreateOpen] = useState(false);
     const [isEditOpen, setIsEditOpen] = useState(false);
@@ -94,8 +99,12 @@ export default function RubricsIndex({ rubrics, categories, sessions, selectedSe
 
     // Modal state for editing detailed criteria
     const [isCriteriaEditOpen, setIsCriteriaEditOpen] = useState(false);
-    const [editingCriteriaIndex, setEditingCriteriaIndex] = useState<number | null>(null);
-    const [editingCriteriaForm, setEditingCriteriaForm] = useState<'create' | 'edit' | null>(null);
+    const [editingCriteriaIndex, setEditingCriteriaIndex] = useState<
+        number | null
+    >(null);
+    const [editingCriteriaForm, setEditingCriteriaForm] = useState<
+        'create' | 'edit' | null
+    >(null);
     const [criteriaEditData, setCriteriaEditData] = useState<{
         section: string;
         code: string;
@@ -185,13 +194,21 @@ export default function RubricsIndex({ rubrics, categories, sessions, selectedSe
                     },
                 },
                 {
-                    criteria_name: 'Sustainability, Social and Environmental Impact',
+                    criteria_name:
+                        'Sustainability, Social and Environmental Impact',
                     weight: 0.1,
                     max_points: 5,
                     section: 'A',
                     code: 'A3',
                     description: 'Grading Scale: [LO6, PO7] EA4',
-                    scale_descriptions: { 0: '', 1: '', 2: '', 3: '', 4: '', 5: '' },
+                    scale_descriptions: {
+                        0: '',
+                        1: '',
+                        2: '',
+                        3: '',
+                        4: '',
+                        5: '',
+                    },
                 },
                 {
                     criteria_name: 'Ability to Address Social Design Criteria',
@@ -200,7 +217,14 @@ export default function RubricsIndex({ rubrics, categories, sessions, selectedSe
                     section: 'A',
                     code: 'A4',
                     description: 'Grading Scale: [LO5, PO6]',
-                    scale_descriptions: { 0: '', 1: '', 2: '', 3: '', 4: '', 5: '' },
+                    scale_descriptions: {
+                        0: '',
+                        1: '',
+                        2: '',
+                        3: '',
+                        4: '',
+                        5: '',
+                    },
                 },
                 {
                     criteria_name: 'Potential Application',
@@ -209,7 +233,14 @@ export default function RubricsIndex({ rubrics, categories, sessions, selectedSe
                     section: 'A',
                     code: 'A5',
                     description: 'Grading Scale: [LO6, PO7]',
-                    scale_descriptions: { 0: '', 1: '', 2: '', 3: '', 4: '', 5: '' },
+                    scale_descriptions: {
+                        0: '',
+                        1: '',
+                        2: '',
+                        3: '',
+                        4: '',
+                        5: '',
+                    },
                 },
                 {
                     criteria_name: 'Pitching Skill',
@@ -218,7 +249,14 @@ export default function RubricsIndex({ rubrics, categories, sessions, selectedSe
                     section: 'B',
                     code: 'B1',
                     description: 'Presenter Appearance & Professionalism',
-                    scale_descriptions: { 0: '', 1: '', 2: '', 3: '', 4: '', 5: '' },
+                    scale_descriptions: {
+                        0: '',
+                        1: '',
+                        2: '',
+                        3: '',
+                        4: '',
+                        5: '',
+                    },
                 },
                 {
                     criteria_name: 'Project Poster / Material',
@@ -226,8 +264,16 @@ export default function RubricsIndex({ rubrics, categories, sessions, selectedSe
                     max_points: 5,
                     section: 'B',
                     code: 'B2',
-                    description: 'Evaluate the quality and clarity of the project poster/materials.',
-                    scale_descriptions: { 0: '', 1: '', 2: '', 3: '', 4: '', 5: '' },
+                    description:
+                        'Evaluate the quality and clarity of the project poster/materials.',
+                    scale_descriptions: {
+                        0: '',
+                        1: '',
+                        2: '',
+                        3: '',
+                        4: '',
+                        5: '',
+                    },
                 },
                 {
                     criteria_name: 'Bonus',
@@ -236,7 +282,14 @@ export default function RubricsIndex({ rubrics, categories, sessions, selectedSe
                     section: 'C',
                     code: 'C1',
                     description: 'Marketability or Ready to Be Commercialized',
-                    scale_descriptions: { 0: '', 1: '', 2: '', 3: '', 4: '', 5: '' },
+                    scale_descriptions: {
+                        0: '',
+                        1: '',
+                        2: '',
+                        3: '',
+                        4: '',
+                        5: '',
+                    },
                 },
             ],
             category_ids: [],
@@ -278,7 +331,14 @@ export default function RubricsIndex({ rubrics, categories, sessions, selectedSe
                 section: item.section || '',
                 code: item.code || '',
                 description: item.description || '',
-                scale_descriptions: item.scale_descriptions || { 0: '', 1: '', 2: '', 3: '', 4: '', 5: '' },
+                scale_descriptions: item.scale_descriptions || {
+                    0: '',
+                    1: '',
+                    2: '',
+                    3: '',
+                    4: '',
+                    5: '',
+                },
             })),
             category_ids: rubric.categories.map((c) => c.id),
             session_id: selectedSessionId,
@@ -291,8 +351,8 @@ export default function RubricsIndex({ rubrics, categories, sessions, selectedSe
         e.preventDefault();
 
         if (!selectedRubric) {
-return;
-}
+            return;
+        }
 
         const formattedItems = editForm.data.items.map((item) => ({
             ...item,
@@ -321,8 +381,8 @@ return;
         e.preventDefault();
 
         if (!selectedRubric) {
-return;
-}
+            return;
+        }
 
         deleteForm.post(`/dashboard/rubrics/${selectedRubric.id}/delete`, {
             onSuccess: () => {
@@ -351,16 +411,19 @@ return;
     );
 
     // Opening criteria detail modal helper
-    const handleOpenCriteriaEdit = (index: number, formType: 'create' | 'edit') => {
+    const handleOpenCriteriaEdit = (
+        index: number,
+        formType: 'create' | 'edit',
+    ) => {
         setEditingCriteriaIndex(index);
         setEditingCriteriaForm(formType);
-        
+
         const form = formType === 'create' ? createForm : editForm;
         const item = form.data.items[index];
-        
+
         // Weight is decimal in form (e.g. 0.30), show as percentage in modal (e.g. 30)
         const displayWeight = parseFloat((item.weight || 0).toString()) * 100;
-        
+
         setCriteriaEditData({
             section: item.section || '',
             code: item.code || '',
@@ -375,9 +438,9 @@ return;
                 3: item.scale_descriptions?.[3] || '',
                 4: item.scale_descriptions?.[4] || '',
                 5: item.scale_descriptions?.[5] || '',
-            }
+            },
         });
-        
+
         setIsCriteriaEditOpen(true);
     };
 
@@ -385,14 +448,15 @@ return;
         e.preventDefault();
 
         if (editingCriteriaIndex === null || !editingCriteriaForm) {
-return;
-}
+            return;
+        }
 
         const form = editingCriteriaForm === 'create' ? createForm : editForm;
         const currentItems = [...form.data.items];
-        
+
         // Convert weight back to decimal (e.g. 30 -> 0.30)
-        const decimalWeight = parseFloat(criteriaEditData.weight.toString()) / 100;
+        const decimalWeight =
+            parseFloat(criteriaEditData.weight.toString()) / 100;
 
         currentItems[editingCriteriaIndex] = {
             ...currentItems[editingCriteriaIndex],
@@ -419,10 +483,10 @@ return;
             section: '',
             code: '',
             description: '',
-            scale_descriptions: { 0: '', 1: '', 2: '', 3: '', 4: '', 5: '' }
+            scale_descriptions: { 0: '', 1: '', 2: '', 3: '', 4: '', 5: '' },
         });
         (form as any).setData('items', currentItems);
-        
+
         // Open the criteria modal immediately for the newly added item
         const formType = form === createForm ? 'create' : 'edit';
         handleOpenCriteriaEdit(currentItems.length - 1, formType);
@@ -450,8 +514,8 @@ return;
             const idx = currentIds.indexOf(categoryId);
 
             if (idx > -1) {
-currentIds.splice(idx, 1);
-}
+                currentIds.splice(idx, 1);
+            }
         }
 
         (form as any).setData('category_ids', currentIds);
@@ -470,22 +534,44 @@ currentIds.splice(idx, 1);
                             Rubrics Management
                         </h1>
                         <p className="mt-1 text-sm text-muted-foreground">
-                            Configure evaluation criteria and assign rubrics separately for each competition session.
+                            Configure evaluation criteria and assign rubrics
+                            separately for each competition session.
                         </p>
                     </div>
                     <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-                        <label htmlFor="rubric-session" className="text-sm font-medium">Session</label>
+                        <label
+                            htmlFor="rubric-session"
+                            className="text-sm font-medium"
+                        >
+                            Session
+                        </label>
                         <select
                             id="rubric-session"
                             className="h-10 rounded-md border border-input bg-background px-3 text-sm"
                             value={selectedSessionId || ''}
-                            onChange={(event) => router.get('/dashboard/rubrics', { session_id: Number(event.target.value) }, { preserveState: false, preserveScroll: false })}
+                            onChange={(event) =>
+                                router.get(
+                                    '/dashboard/rubrics',
+                                    { session_id: Number(event.target.value) },
+                                    {
+                                        preserveState: false,
+                                        preserveScroll: false,
+                                    },
+                                )
+                            }
                         >
                             {sessions.map((session) => (
-                                <option key={session.id} value={session.id}>{session.name}{session.is_active ? ' (Active)' : ''}</option>
+                                <option key={session.id} value={session.id}>
+                                    {session.name}
+                                    {session.is_active ? ' (Active)' : ''}
+                                </option>
                             ))}
                         </select>
-                        <Button onClick={handleOpenCreate} className="w-full sm:w-auto" disabled={!selectedSessionId}>
+                        <Button
+                            onClick={handleOpenCreate}
+                            className="w-full sm:w-auto"
+                            disabled={!selectedSessionId}
+                        >
                             <Plus className="mr-2 h-4 w-4" />
                             Create Rubric
                         </Button>
@@ -543,11 +629,11 @@ currentIds.splice(idx, 1);
                                                 key={rubric.id}
                                                 className="border-b border-border/30 transition-colors hover:bg-muted/10"
                                             >
-                                                <TableCell className="py-4 pl-6 align-top w-[250px] max-w-[250px]">
+                                                <TableCell className="w-[250px] max-w-[250px] py-4 pl-6 align-top">
                                                     <div className="text-base font-semibold break-words whitespace-normal">
                                                         {rubric.name}
                                                     </div>
-                                                    <div className="mt-1 text-xs text-muted-foreground break-words whitespace-pre-wrap leading-relaxed">
+                                                    <div className="mt-1 text-xs leading-relaxed break-words whitespace-pre-wrap text-muted-foreground">
                                                         {rubric.description || (
                                                             <span className="italic opacity-60">
                                                                 No description
@@ -564,18 +650,26 @@ currentIds.splice(idx, 1);
                                                                     className="flex flex-col gap-1 border-b border-border/30 pb-2 last:border-0 last:pb-0"
                                                                 >
                                                                     <div className="flex items-start justify-between gap-4 text-xs">
-                                                                        <span className="font-semibold text-foreground break-words whitespace-normal flex items-center gap-1.5">
-                                                                            {item.section && item.code ? (
+                                                                        <span className="flex items-center gap-1.5 font-semibold break-words whitespace-normal text-foreground">
+                                                                            {item.section &&
+                                                                            item.code ? (
                                                                                 <Badge
                                                                                     variant="outline"
-                                                                                    className="px-1 py-0 h-4 font-mono text-[9px] bg-muted/65 text-muted-foreground border-border/40"
+                                                                                    className="h-4 border-border/40 bg-muted/65 px-1 py-0 font-mono text-[9px] text-muted-foreground"
                                                                                 >
-                                                                                    {item.section}{item.code}
+                                                                                    {
+                                                                                        item.section
+                                                                                    }
+                                                                                    {
+                                                                                        item.code
+                                                                                    }
                                                                                 </Badge>
                                                                             ) : null}
-                                                                            {item.criteria_name}
+                                                                            {
+                                                                                item.criteria_name
+                                                                            }
                                                                         </span>
-                                                                        <span className="flex items-center gap-2 font-mono text-muted-foreground shrink-0 mt-0.5">
+                                                                        <span className="mt-0.5 flex shrink-0 items-center gap-2 font-mono text-muted-foreground">
                                                                             <span>
                                                                                 Max:{' '}
                                                                                 {
@@ -595,13 +689,16 @@ currentIds.splice(idx, 1);
                                                                                 ).toFixed(
                                                                                     0,
                                                                                 )}
+
                                                                                 %
                                                                             </Badge>
                                                                         </span>
                                                                     </div>
                                                                     {item.description && (
-                                                                        <div className="text-[10px] text-muted-foreground italic pl-1 leading-relaxed">
-                                                                            {item.description}
+                                                                        <div className="pl-1 text-[10px] leading-relaxed text-muted-foreground italic">
+                                                                            {
+                                                                                item.description
+                                                                            }
                                                                         </div>
                                                                     )}
                                                                 </div>
@@ -702,10 +799,15 @@ currentIds.splice(idx, 1);
                         className="space-y-4 py-2"
                     >
                         {createWeightsSum !== 1.0 && (
-                            <div className="flex items-start gap-2.5 rounded-lg border border-amber-500/30 bg-amber-500/5 p-3 text-amber-700 text-xs">
-                                <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5 text-amber-500" />
+                            <div className="flex items-start gap-2.5 rounded-lg border border-amber-500/30 bg-amber-500/5 p-3 text-xs text-amber-700">
+                                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
                                 <div>
-                                        <span className="font-semibold">Weight Notice:</span> Total rubric weight is {(createWeightsSum * 100).toFixed(2)}%. Scores are normalized to a maximum of 100%.
+                                    <span className="font-semibold">
+                                        Weight Notice:
+                                    </span>{' '}
+                                    Total rubric weight is{' '}
+                                    {(createWeightsSum * 100).toFixed(2)}%.
+                                    Scores are normalized to a maximum of 100%.
                                 </div>
                             </div>
                         )}
@@ -766,70 +868,122 @@ currentIds.splice(idx, 1);
                                 <Table>
                                     <TableHeader className="bg-muted/30">
                                         <TableRow className="hover:bg-transparent">
-                                            <TableHead className="w-[60px] py-2">Sec</TableHead>
-                                            <TableHead className="w-[80px] py-2">Code</TableHead>
-                                            <TableHead className="py-2">Label / Criteria</TableHead>
-                                            <TableHead className="w-[90px] py-2 font-mono">Weight</TableHead>
-                                            <TableHead className="w-[90px] py-2 text-right">Actions</TableHead>
+                                            <TableHead className="w-[60px] py-2">
+                                                Sec
+                                            </TableHead>
+                                            <TableHead className="w-[80px] py-2">
+                                                Code
+                                            </TableHead>
+                                            <TableHead className="py-2">
+                                                Label / Criteria
+                                            </TableHead>
+                                            <TableHead className="w-[90px] py-2 font-mono">
+                                                Weight
+                                            </TableHead>
+                                            <TableHead className="w-[90px] py-2 text-right">
+                                                Actions
+                                            </TableHead>
                                         </TableRow>
                                     </TableHeader>
                                     <TableBody>
                                         {createForm.data.items.length > 0 ? (
-                                            createForm.data.items.map((item, idx) => (
-                                                <TableRow
-                                                    key={idx}
-                                                    className="hover:bg-transparent border-b border-border/20 last:border-0"
-                                                >
-                                                    <TableCell className="py-2 font-semibold font-mono text-xs text-muted-foreground">
-                                                        {item.section || <span className="opacity-30">-</span>}
-                                                    </TableCell>
-                                                    <TableCell className="py-2 font-semibold font-mono text-xs">
-                                                        {item.code || <span className="opacity-30">-</span>}
-                                                    </TableCell>
-                                                    <TableCell className="py-2">
-                                                        <div className="text-xs font-semibold break-all leading-snug">
-                                                            {item.criteria_name || (
-                                                                <span className="italic text-muted-foreground/50">Unnamed criteria</span>
+                                            createForm.data.items.map(
+                                                (item, idx) => (
+                                                    <TableRow
+                                                        key={idx}
+                                                        className="border-b border-border/20 last:border-0 hover:bg-transparent"
+                                                    >
+                                                        <TableCell className="py-2 font-mono text-xs font-semibold text-muted-foreground">
+                                                            {item.section || (
+                                                                <span className="opacity-30">
+                                                                    -
+                                                                </span>
                                                             )}
-                                                        </div>
-                                                        {item.description && (
-                                                            <div className="text-[10px] text-muted-foreground truncate max-w-[220px]">
-                                                                {item.description}
+                                                        </TableCell>
+                                                        <TableCell className="py-2 font-mono text-xs font-semibold">
+                                                            {item.code || (
+                                                                <span className="opacity-30">
+                                                                    -
+                                                                </span>
+                                                            )}
+                                                        </TableCell>
+                                                        <TableCell className="py-2">
+                                                            <div className="text-xs leading-snug font-semibold break-all">
+                                                                {item.criteria_name || (
+                                                                    <span className="text-muted-foreground/50 italic">
+                                                                        Unnamed
+                                                                        criteria
+                                                                    </span>
+                                                                )}
                                                             </div>
-                                                        )}
-                                                    </TableCell>
-                                                    <TableCell className="py-2 font-mono text-xs">
-                                                        {(parseFloat((item.weight || 0).toString()) * 100).toFixed(0)}%
-                                                    </TableCell>
-                                                    <TableCell className="py-2 text-right">
-                                                        <div className="flex items-center justify-end gap-1">
-                                                            <Button
-                                                                type="button"
-                                                                variant="ghost"
-                                                                size="icon"
-                                                                onClick={() => handleOpenCriteriaEdit(idx, 'create')}
-                                                                className="h-8 w-8 text-primary hover:bg-primary/10 hover:text-primary"
-                                                                title="Edit details"
-                                                            >
-                                                                <Edit2 className="h-4 w-4" />
-                                                            </Button>
-                                                            <Button
-                                                                type="button"
-                                                                variant="ghost"
-                                                                size="icon"
-                                                                onClick={() => removeFormItem(createForm, idx)}
-                                                                className="h-8 w-8 text-destructive hover:bg-destructive/10 hover:text-destructive"
-                                                                disabled={createForm.data.items.length <= 1}
-                                                            >
-                                                                <Trash className="h-4 w-4" />
-                                                            </Button>
-                                                        </div>
-                                                    </TableCell>
-                                                </TableRow>
-                                            ))
+                                                            {item.description && (
+                                                                <div className="max-w-[220px] truncate text-[10px] text-muted-foreground">
+                                                                    {
+                                                                        item.description
+                                                                    }
+                                                                </div>
+                                                            )}
+                                                        </TableCell>
+                                                        <TableCell className="py-2 font-mono text-xs">
+                                                            {(
+                                                                parseFloat(
+                                                                    (
+                                                                        item.weight ||
+                                                                        0
+                                                                    ).toString(),
+                                                                ) * 100
+                                                            ).toFixed(0)}
+                                                            %
+                                                        </TableCell>
+                                                        <TableCell className="py-2 text-right">
+                                                            <div className="flex items-center justify-end gap-1">
+                                                                <Button
+                                                                    type="button"
+                                                                    variant="ghost"
+                                                                    size="icon"
+                                                                    onClick={() =>
+                                                                        handleOpenCriteriaEdit(
+                                                                            idx,
+                                                                            'create',
+                                                                        )
+                                                                    }
+                                                                    className="h-8 w-8 text-primary hover:bg-primary/10 hover:text-primary"
+                                                                    title="Edit details"
+                                                                >
+                                                                    <Edit2 className="h-4 w-4" />
+                                                                </Button>
+                                                                <Button
+                                                                    type="button"
+                                                                    variant="ghost"
+                                                                    size="icon"
+                                                                    onClick={() =>
+                                                                        removeFormItem(
+                                                                            createForm,
+                                                                            idx,
+                                                                        )
+                                                                    }
+                                                                    className="h-8 w-8 text-destructive hover:bg-destructive/10 hover:text-destructive"
+                                                                    disabled={
+                                                                        createForm
+                                                                            .data
+                                                                            .items
+                                                                            .length <=
+                                                                        1
+                                                                    }
+                                                                >
+                                                                    <Trash className="h-4 w-4" />
+                                                                </Button>
+                                                            </div>
+                                                        </TableCell>
+                                                    </TableRow>
+                                                ),
+                                            )
                                         ) : (
                                             <TableRow>
-                                                <TableCell colSpan={5} className="text-center py-4 text-xs text-muted-foreground">
+                                                <TableCell
+                                                    colSpan={5}
+                                                    className="py-4 text-center text-xs text-muted-foreground"
+                                                >
                                                     No criteria added yet.
                                                 </TableCell>
                                             </TableRow>
@@ -844,21 +998,27 @@ currentIds.splice(idx, 1);
                                     </span>
                                     <div className="flex items-center gap-2">
                                         <span className="font-mono text-sm font-bold">
-                                            {(createWeightsSum * 100).toFixed(2)}%
+                                            {(createWeightsSum * 100).toFixed(
+                                                2,
+                                            )}
+                                            %
                                         </span>
-                                        {Math.abs(createWeightsSum - 1.0) < 0.0001 ? (
+                                        {Math.abs(createWeightsSum - 1.0) <
+                                        0.0001 ? (
                                             <Badge
                                                 variant="success"
                                                 className="h-5 border-emerald-500/20 bg-emerald-500/10 px-1 text-[10px] text-emerald-500"
                                             >
-                                                <Check className="mr-0.5 h-3 w-3" /> Ready
+                                                <Check className="mr-0.5 h-3 w-3" />{' '}
+                                                Ready
                                             </Badge>
                                         ) : (
                                             <Badge
                                                 variant="outline"
                                                 className="h-5 border-amber-500/20 bg-amber-500/10 px-1 text-[10px] text-amber-600"
                                             >
-                                                <AlertCircle className="mr-0.5 h-3 w-3" /> Not 100%
+                                                <AlertCircle className="mr-0.5 h-3 w-3" />{' '}
+                                                Not 100%
                                             </Badge>
                                         )}
                                     </div>
@@ -951,10 +1111,16 @@ currentIds.splice(idx, 1);
                             className="space-y-4 py-2"
                         >
                             {editWeightsSum !== 1.0 && (
-                                <div className="flex items-start gap-2.5 rounded-lg border border-amber-500/30 bg-amber-500/5 p-3 text-amber-700 text-xs">
-                                    <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5 text-amber-500" />
+                                <div className="flex items-start gap-2.5 rounded-lg border border-amber-500/30 bg-amber-500/5 p-3 text-xs text-amber-700">
+                                    <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
                                     <div>
-                                        <span className="font-semibold">Weight Notice:</span> Total rubric weight is {(editWeightsSum * 100).toFixed(2)}%. Scores are normalized to a maximum of 100%.
+                                        <span className="font-semibold">
+                                            Weight Notice:
+                                        </span>{' '}
+                                        Total rubric weight is{' '}
+                                        {(editWeightsSum * 100).toFixed(2)}%.
+                                        Scores are normalized to a maximum of
+                                        100%.
                                     </div>
                                 </div>
                             )}
@@ -1017,70 +1183,122 @@ currentIds.splice(idx, 1);
                                     <Table>
                                         <TableHeader className="bg-muted/30">
                                             <TableRow className="hover:bg-transparent">
-                                                <TableHead className="w-[60px] py-2">Sec</TableHead>
-                                                <TableHead className="w-[80px] py-2">Code</TableHead>
-                                                <TableHead className="py-2">Label / Criteria</TableHead>
-                                                <TableHead className="w-[90px] py-2 font-mono">Weight</TableHead>
-                                                <TableHead className="w-[90px] py-2 text-right">Actions</TableHead>
+                                                <TableHead className="w-[60px] py-2">
+                                                    Sec
+                                                </TableHead>
+                                                <TableHead className="w-[80px] py-2">
+                                                    Code
+                                                </TableHead>
+                                                <TableHead className="py-2">
+                                                    Label / Criteria
+                                                </TableHead>
+                                                <TableHead className="w-[90px] py-2 font-mono">
+                                                    Weight
+                                                </TableHead>
+                                                <TableHead className="w-[90px] py-2 text-right">
+                                                    Actions
+                                                </TableHead>
                                             </TableRow>
                                         </TableHeader>
                                         <TableBody>
                                             {editForm.data.items.length > 0 ? (
-                                                editForm.data.items.map((item, idx) => (
-                                                    <TableRow
-                                                        key={idx}
-                                                        className="hover:bg-transparent border-b border-border/20 last:border-0"
-                                                    >
-                                                        <TableCell className="py-2 font-semibold font-mono text-xs text-muted-foreground">
-                                                            {item.section || <span className="opacity-30">-</span>}
-                                                        </TableCell>
-                                                        <TableCell className="py-2 font-semibold font-mono text-xs">
-                                                            {item.code || <span className="opacity-30">-</span>}
-                                                        </TableCell>
-                                                        <TableCell className="py-2">
-                                                            <div className="text-xs font-semibold break-all leading-snug">
-                                                                {item.criteria_name || (
-                                                                    <span className="italic text-muted-foreground/50">Unnamed criteria</span>
+                                                editForm.data.items.map(
+                                                    (item, idx) => (
+                                                        <TableRow
+                                                            key={idx}
+                                                            className="border-b border-border/20 last:border-0 hover:bg-transparent"
+                                                        >
+                                                            <TableCell className="py-2 font-mono text-xs font-semibold text-muted-foreground">
+                                                                {item.section || (
+                                                                    <span className="opacity-30">
+                                                                        -
+                                                                    </span>
                                                                 )}
-                                                            </div>
-                                                            {item.description && (
-                                                                <div className="text-[10px] text-muted-foreground truncate max-w-[220px]">
-                                                                    {item.description}
+                                                            </TableCell>
+                                                            <TableCell className="py-2 font-mono text-xs font-semibold">
+                                                                {item.code || (
+                                                                    <span className="opacity-30">
+                                                                        -
+                                                                    </span>
+                                                                )}
+                                                            </TableCell>
+                                                            <TableCell className="py-2">
+                                                                <div className="text-xs leading-snug font-semibold break-all">
+                                                                    {item.criteria_name || (
+                                                                        <span className="text-muted-foreground/50 italic">
+                                                                            Unnamed
+                                                                            criteria
+                                                                        </span>
+                                                                    )}
                                                                 </div>
-                                                            )}
-                                                        </TableCell>
-                                                        <TableCell className="py-2 font-mono text-xs">
-                                                            {(parseFloat((item.weight || 0).toString()) * 100).toFixed(0)}%
-                                                        </TableCell>
-                                                        <TableCell className="py-2 text-right">
-                                                            <div className="flex items-center justify-end gap-1">
-                                                                <Button
-                                                                    type="button"
-                                                                    variant="ghost"
-                                                                    size="icon"
-                                                                    onClick={() => handleOpenCriteriaEdit(idx, 'edit')}
-                                                                    className="h-8 w-8 text-primary hover:bg-primary/10 hover:text-primary"
-                                                                    title="Edit details"
-                                                                >
-                                                                    <Edit2 className="h-4 w-4" />
-                                                                </Button>
-                                                                <Button
-                                                                    type="button"
-                                                                    variant="ghost"
-                                                                    size="icon"
-                                                                    onClick={() => removeFormItem(editForm, idx)}
-                                                                    className="h-8 w-8 text-destructive hover:bg-destructive/10 hover:text-destructive"
-                                                                    disabled={editForm.data.items.length <= 1}
-                                                                >
-                                                                    <Trash className="h-4 w-4" />
-                                                                </Button>
-                                                            </div>
-                                                        </TableCell>
-                                                    </TableRow>
-                                                ))
+                                                                {item.description && (
+                                                                    <div className="max-w-[220px] truncate text-[10px] text-muted-foreground">
+                                                                        {
+                                                                            item.description
+                                                                        }
+                                                                    </div>
+                                                                )}
+                                                            </TableCell>
+                                                            <TableCell className="py-2 font-mono text-xs">
+                                                                {(
+                                                                    parseFloat(
+                                                                        (
+                                                                            item.weight ||
+                                                                            0
+                                                                        ).toString(),
+                                                                    ) * 100
+                                                                ).toFixed(0)}
+                                                                %
+                                                            </TableCell>
+                                                            <TableCell className="py-2 text-right">
+                                                                <div className="flex items-center justify-end gap-1">
+                                                                    <Button
+                                                                        type="button"
+                                                                        variant="ghost"
+                                                                        size="icon"
+                                                                        onClick={() =>
+                                                                            handleOpenCriteriaEdit(
+                                                                                idx,
+                                                                                'edit',
+                                                                            )
+                                                                        }
+                                                                        className="h-8 w-8 text-primary hover:bg-primary/10 hover:text-primary"
+                                                                        title="Edit details"
+                                                                    >
+                                                                        <Edit2 className="h-4 w-4" />
+                                                                    </Button>
+                                                                    <Button
+                                                                        type="button"
+                                                                        variant="ghost"
+                                                                        size="icon"
+                                                                        onClick={() =>
+                                                                            removeFormItem(
+                                                                                editForm,
+                                                                                idx,
+                                                                            )
+                                                                        }
+                                                                        className="h-8 w-8 text-destructive hover:bg-destructive/10 hover:text-destructive"
+                                                                        disabled={
+                                                                            editForm
+                                                                                .data
+                                                                                .items
+                                                                                .length <=
+                                                                            1
+                                                                        }
+                                                                    >
+                                                                        <Trash className="h-4 w-4" />
+                                                                    </Button>
+                                                                </div>
+                                                            </TableCell>
+                                                        </TableRow>
+                                                    ),
+                                                )
                                             ) : (
                                                 <TableRow>
-                                                    <TableCell colSpan={5} className="text-center py-4 text-xs text-muted-foreground">
+                                                    <TableCell
+                                                        colSpan={5}
+                                                        className="py-4 text-center text-xs text-muted-foreground"
+                                                    >
                                                         No criteria added yet.
                                                     </TableCell>
                                                 </TableRow>
@@ -1095,21 +1313,27 @@ currentIds.splice(idx, 1);
                                         </span>
                                         <div className="flex items-center gap-2">
                                             <span className="font-mono text-sm font-bold">
-                                                {(editWeightsSum * 100).toFixed(2)}%
+                                                {(editWeightsSum * 100).toFixed(
+                                                    2,
+                                                )}
+                                                %
                                             </span>
-                                            {Math.abs(editWeightsSum - 1.0) < 0.0001 ? (
+                                            {Math.abs(editWeightsSum - 1.0) <
+                                            0.0001 ? (
                                                 <Badge
                                                     variant="success"
                                                     className="h-5 border-emerald-500/20 bg-emerald-500/10 px-1 text-[10px] text-emerald-500"
                                                 >
-                                                    <Check className="mr-0.5 h-3 w-3" /> Ready
+                                                    <Check className="mr-0.5 h-3 w-3" />{' '}
+                                                    Ready
                                                 </Badge>
                                             ) : (
                                                 <Badge
                                                     variant="outline"
                                                     className="h-5 border-amber-500/20 bg-amber-500/10 px-1 text-[10px] text-amber-600"
                                                 >
-                                                    <AlertCircle className="mr-0.5 h-3 w-3" /> Not 100%
+                                                    <AlertCircle className="mr-0.5 h-3 w-3" />{' '}
+                                                    Not 100%
                                                 </Badge>
                                             )}
                                         </div>
@@ -1232,22 +1456,37 @@ currentIds.splice(idx, 1);
             </Dialog>
 
             {/* Edit Criteria Details Modal */}
-            <Dialog open={isCriteriaEditOpen} onOpenChange={setIsCriteriaEditOpen}>
+            <Dialog
+                open={isCriteriaEditOpen}
+                onOpenChange={setIsCriteriaEditOpen}
+            >
                 <DialogContent className="max-h-[85vh] overflow-y-auto sm:max-w-[500px]">
                     <DialogHeader>
-                        <DialogTitle>Edit Criteria {criteriaEditData.code ? criteriaEditData.code : ''}</DialogTitle>
+                        <DialogTitle>
+                            Edit Criteria{' '}
+                            {criteriaEditData.code ? criteriaEditData.code : ''}
+                        </DialogTitle>
                         <DialogDescription>
-                            Configure standard labels, weights, and detailed rubric scale guides.
+                            Configure standard labels, weights, and detailed
+                            rubric scale guides.
                         </DialogDescription>
                     </DialogHeader>
-                    <form onSubmit={handleSaveCriteriaEdit} className="space-y-4 py-2">
+                    <form
+                        onSubmit={handleSaveCriteriaEdit}
+                        className="space-y-4 py-2"
+                    >
                         <div className="grid grid-cols-2 gap-4">
                             <div className="grid gap-2">
                                 <Label htmlFor="criteria-sec">Section</Label>
                                 <Input
                                     id="criteria-sec"
                                     value={criteriaEditData.section}
-                                    onChange={(e) => setCriteriaEditData(prev => ({ ...prev, section: e.target.value }))}
+                                    onChange={(e) =>
+                                        setCriteriaEditData((prev) => ({
+                                            ...prev,
+                                            section: e.target.value,
+                                        }))
+                                    }
                                     placeholder="e.g. A"
                                     className="bg-background/50"
                                 />
@@ -1257,7 +1496,12 @@ currentIds.splice(idx, 1);
                                 <Input
                                     id="criteria-code"
                                     value={criteriaEditData.code}
-                                    onChange={(e) => setCriteriaEditData(prev => ({ ...prev, code: e.target.value }))}
+                                    onChange={(e) =>
+                                        setCriteriaEditData((prev) => ({
+                                            ...prev,
+                                            code: e.target.value,
+                                        }))
+                                    }
                                     placeholder="e.g. A1"
                                     className="bg-background/50"
                                 />
@@ -1265,11 +1509,18 @@ currentIds.splice(idx, 1);
                         </div>
 
                         <div className="grid gap-2">
-                            <Label htmlFor="criteria-label">Label / Criteria</Label>
+                            <Label htmlFor="criteria-label">
+                                Label / Criteria
+                            </Label>
                             <Input
                                 id="criteria-label"
                                 value={criteriaEditData.criteria_name}
-                                onChange={(e) => setCriteriaEditData(prev => ({ ...prev, criteria_name: e.target.value }))}
+                                onChange={(e) =>
+                                    setCriteriaEditData((prev) => ({
+                                        ...prev,
+                                        criteria_name: e.target.value,
+                                    }))
+                                }
                                 placeholder="e.g. Project Functionality"
                                 className="bg-background/50"
                                 required
@@ -1277,11 +1528,18 @@ currentIds.splice(idx, 1);
                         </div>
 
                         <div className="grid gap-2">
-                            <Label htmlFor="criteria-guide">Description / Guide</Label>
+                            <Label htmlFor="criteria-guide">
+                                Description / Guide
+                            </Label>
                             <Textarea
                                 id="criteria-guide"
                                 value={criteriaEditData.description}
-                                onChange={(e) => setCriteriaEditData(prev => ({ ...prev, description: e.target.value }))}
+                                onChange={(e) =>
+                                    setCriteriaEditData((prev) => ({
+                                        ...prev,
+                                        description: e.target.value,
+                                    }))
+                                }
                                 placeholder="e.g. Grading Scale: [LO2, PO3]"
                                 className="h-20 resize-none bg-background/50"
                             />
@@ -1297,7 +1555,12 @@ currentIds.splice(idx, 1);
                                     min="0"
                                     max="100"
                                     value={criteriaEditData.weight}
-                                    onChange={(e) => setCriteriaEditData(prev => ({ ...prev, weight: e.target.value }))}
+                                    onChange={(e) =>
+                                        setCriteriaEditData((prev) => ({
+                                            ...prev,
+                                            weight: e.target.value,
+                                        }))
+                                    }
                                     className="bg-background/50 pr-8 font-mono"
                                     required
                                 />
@@ -1306,25 +1569,33 @@ currentIds.splice(idx, 1);
                         </div>
 
                         <div className="space-y-2.5">
-                            <Label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                            <Label className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
                                 Grading Scale Criteria (0 - 5)
                             </Label>
                             <div className="space-y-2">
                                 {[0, 1, 2, 3, 4, 5].map((point) => (
-                                    <div key={point} className="flex items-center gap-3">
+                                    <div
+                                        key={point}
+                                        className="flex items-center gap-3"
+                                    >
                                         <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-border bg-muted/50 font-mono text-xs font-bold">
                                             {point}
                                         </span>
                                         <Input
-                                            value={criteriaEditData.scale_descriptions[point] || ''}
+                                            value={
+                                                criteriaEditData
+                                                    .scale_descriptions[
+                                                    point
+                                                ] || ''
+                                            }
                                             onChange={(e) => {
                                                 const text = e.target.value;
-                                                setCriteriaEditData(prev => ({
+                                                setCriteriaEditData((prev) => ({
                                                     ...prev,
                                                     scale_descriptions: {
                                                         ...prev.scale_descriptions,
-                                                        [point]: text
-                                                    }
+                                                        [point]: text,
+                                                    },
                                                 }));
                                             }}
                                             placeholder={`Scale guide for score ${point}...`}
@@ -1343,9 +1614,7 @@ currentIds.splice(idx, 1);
                             >
                                 Cancel
                             </Button>
-                            <Button type="submit">
-                                Save Changes
-                            </Button>
+                            <Button type="submit">Save Changes</Button>
                         </DialogFooter>
                     </form>
                 </DialogContent>

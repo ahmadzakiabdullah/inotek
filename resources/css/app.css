@@ -1,7 +1,7 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @import './themes.css';
-@import "@fontsource-variable/inter";
+@import '@fontsource-variable/inter';
 
 @source '../views';
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
@@ -190,8 +190,8 @@
     [data-slot='drawer-overlay'] {
         @apply bg-black/20! backdrop-blur-sm;
     }
-  html {
-    @apply font-sans;
+    html {
+        @apply font-sans;
     }
 }
 

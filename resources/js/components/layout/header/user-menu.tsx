@@ -1,9 +1,5 @@
 import { Link, usePage, router } from '@inertiajs/react';
-import {
-    BadgeCheck,
-    Bell,
-    LogOut,
-} from 'lucide-react';
+import { BadgeCheck, Bell, LogOut } from 'lucide-react';
 
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import {

@@ -2,7 +2,13 @@ import { Head, router } from '@inertiajs/react';
 import { BarChart3 } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from 'recharts';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+    Card,
+    CardContent,
+    CardDescription,
+    CardHeader,
+    CardTitle,
+} from '@/components/ui/card';
 import {
     ChartContainer,
     ChartLegend,
@@ -46,8 +52,17 @@ interface SessionAnalytics {
         evaluations: number;
         average_score: number | null;
     };
-    byCategory: Array<{ category: string; registered: number; approved: number; average_score: number | null }>;
-    byInstitution: Array<{ institution: string; registered: number; approved: number }>;
+    byCategory: Array<{
+        category: string;
+        registered: number;
+        approved: number;
+        average_score: number | null;
+    }>;
+    byInstitution: Array<{
+        institution: string;
+        registered: number;
+        approved: number;
+    }>;
     scoreDistribution: Array<{ band: string; round1: number; round2: number }>;
     judgeConsistency: Array<{
         judge: string;
@@ -88,17 +103,31 @@ function StatTile({ label, value }: { label: string; value: string }) {
 }
 
 /** Every chart also offers its numbers as a table (screen readers, exact values, print). */
-function DataTable({ caption, headers, rows }: { caption: string; headers: string[]; rows: Array<Array<ReactNode>> }) {
+function DataTable({
+    caption,
+    headers,
+    rows,
+}: {
+    caption: string;
+    headers: string[];
+    rows: Array<Array<ReactNode>>;
+}) {
     return (
         <details className="mt-3 text-xs">
-            <summary className="cursor-pointer font-medium text-muted-foreground hover:text-foreground">View as table</summary>
+            <summary className="cursor-pointer font-medium text-muted-foreground hover:text-foreground">
+                View as table
+            </summary>
             <div className="mt-2 overflow-x-auto">
                 <table className="w-full">
                     <caption className="sr-only">{caption}</caption>
                     <thead>
                         <tr className="border-b border-border/60 text-left text-muted-foreground">
                             {headers.map((header, index) => (
-                                <th key={header} scope="col" className={`py-1.5 pr-3 font-medium ${index > 0 ? 'text-right' : ''}`}>
+                                <th
+                                    key={header}
+                                    scope="col"
+                                    className={`py-1.5 pr-3 font-medium ${index > 0 ? 'text-right' : ''}`}
+                                >
                                     {header}
                                 </th>
                             ))}
@@ -106,9 +135,15 @@ function DataTable({ caption, headers, rows }: { caption: string; headers: strin
                     </thead>
                     <tbody>
                         {rows.map((row, rowIndex) => (
-                            <tr key={rowIndex} className="border-b border-border/30 last:border-0">
+                            <tr
+                                key={rowIndex}
+                                className="border-b border-border/30 last:border-0"
+                            >
                                 {row.map((cell, cellIndex) => (
-                                    <td key={cellIndex} className={`py-1.5 pr-3 ${cellIndex > 0 ? 'text-right tabular-nums' : ''}`}>
+                                    <td
+                                        key={cellIndex}
+                                        className={`py-1.5 pr-3 ${cellIndex > 0 ? 'text-right tabular-nums' : ''}`}
+                                    >
                                         {cell}
                                     </td>
                                 ))}
@@ -135,17 +170,53 @@ function GroupedColumns({
     label: string;
 }) {
     return (
-        <ChartContainer config={config} className="aspect-auto h-64 w-full" role="img" aria-label={label}>
-            <BarChart data={data} barGap={2} margin={{ top: 8, right: 8, left: -12, bottom: 0 }}>
+        <ChartContainer
+            config={config}
+            className="aspect-auto h-64 w-full"
+            role="img"
+            aria-label={label}
+        >
+            <BarChart
+                data={data}
+                barGap={2}
+                margin={{ top: 8, right: 8, left: -12, bottom: 0 }}
+            >
                 <CartesianGrid vertical={false} strokeWidth={1} />
-                <XAxis dataKey={categoryKey} tickLine={false} axisLine={false} tickMargin={8} interval={0} fontSize={11} />
-                <YAxis allowDecimals={false} tickLine={false} axisLine={false} width={40} fontSize={11} />
-                <ChartTooltip cursor={{ fillOpacity: 0.06 }} content={<ChartTooltipContent />} />
+                <XAxis
+                    dataKey={categoryKey}
+                    tickLine={false}
+                    axisLine={false}
+                    tickMargin={8}
+                    interval={0}
+                    fontSize={11}
+                />
+                <YAxis
+                    allowDecimals={false}
+                    tickLine={false}
+                    axisLine={false}
+                    width={40}
+                    fontSize={11}
+                />
+                <ChartTooltip
+                    cursor={{ fillOpacity: 0.06 }}
+                    content={<ChartTooltipContent />}
+                />
                 <ChartLegend
-                    content={({ payload, verticalAlign }) => <ChartLegendContent payload={payload} verticalAlign={verticalAlign} />}
+                    content={({ payload, verticalAlign }) => (
+                        <ChartLegendContent
+                            payload={payload}
+                            verticalAlign={verticalAlign}
+                        />
+                    )}
                 />
                 {seriesKeys.map((key) => (
-                    <Bar key={key} dataKey={key} fill={`var(--color-${key})`} radius={[4, 4, 0, 0]} maxBarSize={24} />
+                    <Bar
+                        key={key}
+                        dataKey={key}
+                        fill={`var(--color-${key})`}
+                        radius={[4, 4, 0, 0]}
+                        maxBarSize={24}
+                    />
                 ))}
             </BarChart>
         </ChartContainer>
@@ -162,18 +233,37 @@ function DeviationBar({ value, scale }: { value: number; scale: number }) {
             <div className="absolute inset-y-0 left-1/2 w-px bg-border" />
             <div
                 className={`absolute inset-y-0 ${positive ? 'rounded-r bg-[#2a78d6] dark:bg-[#3987e5]' : 'rounded-l bg-[#e34948] dark:bg-[#e66767]'}`}
-                style={positive ? { left: '50%', width: `${width}%` } : { right: '50%', width: `${width}%` }}
+                style={
+                    positive
+                        ? { left: '50%', width: `${width}%` }
+                        : { right: '50%', width: `${width}%` }
+                }
             />
         </div>
     );
 }
 
-export default function AnalyticsIndex({ sessions, selectedSessionId, trend, session, minSharedEvaluations }: Props) {
+export default function AnalyticsIndex({
+    sessions,
+    selectedSessionId,
+    trend,
+    session,
+    minSharedEvaluations,
+}: Props) {
     const changeSession = (id: string) => {
-        router.get('/dashboard/analytics', { session_id: id }, { preserveScroll: true, preserveState: true });
+        router.get(
+            '/dashboard/analytics',
+            { session_id: id },
+            { preserveScroll: true, preserveState: true },
+        );
     };
 
-    const deviationScale = Math.max(5, ...(session?.judgeConsistency ?? []).map((row) => Math.abs(row.average_deviation ?? 0)));
+    const deviationScale = Math.max(
+        5,
+        ...(session?.judgeConsistency ?? []).map((row) =>
+            Math.abs(row.average_deviation ?? 0),
+        ),
+    );
 
     return (
         <>
@@ -186,17 +276,22 @@ export default function AnalyticsIndex({ sessions, selectedSessionId, trend, ses
                             <BarChart3 className="h-8 w-8 text-primary" />
                             Analytics
                         </h1>
-                        <p className="text-sm text-muted-foreground">Participation trends, category results and judge scoring patterns.</p>
+                        <p className="text-sm text-muted-foreground">
+                            Participation trends, category results and judge
+                            scoring patterns.
+                        </p>
                     </div>
 
                     {sessions.length > 0 && (
                         <div className="space-y-1.5 sm:w-72">
-                            <Label htmlFor="analytics-session">Competition session</Label>
+                            <Label htmlFor="analytics-session">
+                                Competition session
+                            </Label>
                             <select
                                 id="analytics-session"
                                 value={selectedSessionId ?? ''}
                                 onChange={(e) => changeSession(e.target.value)}
-                                className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+                                className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm focus:ring-2 focus:ring-ring focus:outline-none"
                             >
                                 {sessions.map((option) => (
                                     <option key={option.id} value={option.id}>
@@ -211,24 +306,59 @@ export default function AnalyticsIndex({ sessions, selectedSessionId, trend, ses
 
                 {session && (
                     <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
-                        <StatTile label="Registered projects" value={numberFormat.format(session.summary.registered)} />
-                        <StatTile label="Approved" value={numberFormat.format(session.summary.approved)} />
-                        <StatTile label="Awaiting review" value={numberFormat.format(session.summary.pending)} />
-                        <StatTile label="Judges who scored" value={numberFormat.format(session.summary.judges)} />
-                        <StatTile label="Evaluations" value={numberFormat.format(session.summary.evaluations)} />
-                        <StatTile label="Average score" value={session.summary.average_score === null ? '–' : `${session.summary.average_score}%`} />
+                        <StatTile
+                            label="Registered projects"
+                            value={numberFormat.format(
+                                session.summary.registered,
+                            )}
+                        />
+                        <StatTile
+                            label="Approved"
+                            value={numberFormat.format(
+                                session.summary.approved,
+                            )}
+                        />
+                        <StatTile
+                            label="Awaiting review"
+                            value={numberFormat.format(session.summary.pending)}
+                        />
+                        <StatTile
+                            label="Judges who scored"
+                            value={numberFormat.format(session.summary.judges)}
+                        />
+                        <StatTile
+                            label="Evaluations"
+                            value={numberFormat.format(
+                                session.summary.evaluations,
+                            )}
+                        />
+                        <StatTile
+                            label="Average score"
+                            value={
+                                session.summary.average_score === null
+                                    ? '–'
+                                    : `${session.summary.average_score}%`
+                            }
+                        />
                     </div>
                 )}
 
                 <div className="grid gap-6 xl:grid-cols-2">
                     <Card className="border border-border/50 bg-card/60">
                         <CardHeader>
-                            <CardTitle className="text-base font-semibold">Participation across sessions</CardTitle>
-                            <CardDescription>Projects registered and approved in each competition session.</CardDescription>
+                            <CardTitle className="text-base font-semibold">
+                                Participation across sessions
+                            </CardTitle>
+                            <CardDescription>
+                                Projects registered and approved in each
+                                competition session.
+                            </CardDescription>
                         </CardHeader>
                         <CardContent>
                             {trend.length === 0 ? (
-                                <p className="text-sm text-muted-foreground">No sessions yet.</p>
+                                <p className="text-sm text-muted-foreground">
+                                    No sessions yet.
+                                </p>
                             ) : (
                                 <>
                                     <GroupedColumns
@@ -240,8 +370,22 @@ export default function AnalyticsIndex({ sessions, selectedSessionId, trend, ses
                                     />
                                     <DataTable
                                         caption="Participation across sessions"
-                                        headers={['Session', 'Registered', 'Approved', 'Participants', 'Judges', 'Evaluations']}
-                                        rows={trend.map((row) => [row.name, row.registered, row.approved, row.participants, row.judges, row.evaluations])}
+                                        headers={[
+                                            'Session',
+                                            'Registered',
+                                            'Approved',
+                                            'Participants',
+                                            'Judges',
+                                            'Evaluations',
+                                        ]}
+                                        rows={trend.map((row) => [
+                                            row.name,
+                                            row.registered,
+                                            row.approved,
+                                            row.participants,
+                                            row.judges,
+                                            row.evaluations,
+                                        ])}
                                     />
                                 </>
                             )}
@@ -251,12 +395,19 @@ export default function AnalyticsIndex({ sessions, selectedSessionId, trend, ses
                     {session && (
                         <Card className="border border-border/50 bg-card/60">
                             <CardHeader>
-                                <CardTitle className="text-base font-semibold">Score distribution</CardTitle>
-                                <CardDescription>Number of evaluations in each score band, by round.</CardDescription>
+                                <CardTitle className="text-base font-semibold">
+                                    Score distribution
+                                </CardTitle>
+                                <CardDescription>
+                                    Number of evaluations in each score band, by
+                                    round.
+                                </CardDescription>
                             </CardHeader>
                             <CardContent>
                                 {session.summary.evaluations === 0 ? (
-                                    <p className="text-sm text-muted-foreground">No evaluations in this session yet.</p>
+                                    <p className="text-sm text-muted-foreground">
+                                        No evaluations in this session yet.
+                                    </p>
                                 ) : (
                                     <>
                                         <GroupedColumns
@@ -268,8 +419,18 @@ export default function AnalyticsIndex({ sessions, selectedSessionId, trend, ses
                                         />
                                         <DataTable
                                             caption="Score distribution"
-                                            headers={['Score band (%)', 'Round 1', 'Round 2']}
-                                            rows={session.scoreDistribution.map((row) => [row.band, row.round1, row.round2])}
+                                            headers={[
+                                                'Score band (%)',
+                                                'Round 1',
+                                                'Round 2',
+                                            ]}
+                                            rows={session.scoreDistribution.map(
+                                                (row) => [
+                                                    row.band,
+                                                    row.round1,
+                                                    row.round2,
+                                                ],
+                                            )}
                                         />
                                     </>
                                 )}
@@ -282,30 +443,49 @@ export default function AnalyticsIndex({ sessions, selectedSessionId, trend, ses
                     <div className="grid gap-6 xl:grid-cols-3">
                         <Card className="border border-border/50 bg-card/60 xl:col-span-2">
                             <CardHeader>
-                                <CardTitle className="text-base font-semibold">Projects by category</CardTitle>
-                                <CardDescription>Registrations, approvals and the average final score in each category.</CardDescription>
+                                <CardTitle className="text-base font-semibold">
+                                    Projects by category
+                                </CardTitle>
+                                <CardDescription>
+                                    Registrations, approvals and the average
+                                    final score in each category.
+                                </CardDescription>
                             </CardHeader>
                             <CardContent>
                                 {session.byCategory.length === 0 ? (
-                                    <p className="text-sm text-muted-foreground">No projects in this session yet.</p>
+                                    <p className="text-sm text-muted-foreground">
+                                        No projects in this session yet.
+                                    </p>
                                 ) : (
                                     <>
                                         <GroupedColumns
                                             config={participationConfig}
                                             data={session.byCategory}
                                             categoryKey="category"
-                                            seriesKeys={['registered', 'approved']}
+                                            seriesKeys={[
+                                                'registered',
+                                                'approved',
+                                            ]}
                                             label="Column chart of registered and approved projects per category"
                                         />
                                         <DataTable
                                             caption="Projects by category"
-                                            headers={['Category', 'Registered', 'Approved', 'Average final score']}
-                                            rows={session.byCategory.map((row) => [
-                                                row.category,
-                                                row.registered,
-                                                row.approved,
-                                                row.average_score === null ? '–' : `${row.average_score}%`,
-                                            ])}
+                                            headers={[
+                                                'Category',
+                                                'Registered',
+                                                'Approved',
+                                                'Average final score',
+                                            ]}
+                                            rows={session.byCategory.map(
+                                                (row) => [
+                                                    row.category,
+                                                    row.registered,
+                                                    row.approved,
+                                                    row.average_score === null
+                                                        ? '–'
+                                                        : `${row.average_score}%`,
+                                                ],
+                                            )}
                                         />
                                     </>
                                 )}
@@ -314,25 +494,55 @@ export default function AnalyticsIndex({ sessions, selectedSessionId, trend, ses
 
                         <Card className="border border-border/50 bg-card/60">
                             <CardHeader>
-                                <CardTitle className="text-base font-semibold">By institution</CardTitle>
-                                <CardDescription>UTeM and other institutions in this session.</CardDescription>
+                                <CardTitle className="text-base font-semibold">
+                                    By institution
+                                </CardTitle>
+                                <CardDescription>
+                                    UTeM and other institutions in this session.
+                                </CardDescription>
                             </CardHeader>
                             <CardContent>
                                 <table className="w-full text-sm">
-                                    <caption className="sr-only">Projects by institution</caption>
+                                    <caption className="sr-only">
+                                        Projects by institution
+                                    </caption>
                                     <thead>
                                         <tr className="border-b border-border/60 text-left text-xs text-muted-foreground">
-                                            <th scope="col" className="py-1.5 font-medium">Institution</th>
-                                            <th scope="col" className="py-1.5 text-right font-medium">Registered</th>
-                                            <th scope="col" className="py-1.5 text-right font-medium">Approved</th>
+                                            <th
+                                                scope="col"
+                                                className="py-1.5 font-medium"
+                                            >
+                                                Institution
+                                            </th>
+                                            <th
+                                                scope="col"
+                                                className="py-1.5 text-right font-medium"
+                                            >
+                                                Registered
+                                            </th>
+                                            <th
+                                                scope="col"
+                                                className="py-1.5 text-right font-medium"
+                                            >
+                                                Approved
+                                            </th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         {session.byInstitution.map((row) => (
-                                            <tr key={row.institution} className="border-b border-border/30 last:border-0">
-                                                <td className="py-2">{row.institution}</td>
-                                                <td className="py-2 text-right tabular-nums">{row.registered}</td>
-                                                <td className="py-2 text-right tabular-nums">{row.approved}</td>
+                                            <tr
+                                                key={row.institution}
+                                                className="border-b border-border/30 last:border-0"
+                                            >
+                                                <td className="py-2">
+                                                    {row.institution}
+                                                </td>
+                                                <td className="py-2 text-right tabular-nums">
+                                                    {row.registered}
+                                                </td>
+                                                <td className="py-2 text-right tabular-nums">
+                                                    {row.approved}
+                                                </td>
                                             </tr>
                                         ))}
                                     </tbody>
@@ -345,48 +555,102 @@ export default function AnalyticsIndex({ sessions, selectedSessionId, trend, ses
                 {session && (
                     <Card className="border border-border/50 bg-card/60">
                         <CardHeader>
-                            <CardTitle className="text-base font-semibold">Judge scoring consistency</CardTitle>
+                            <CardTitle className="text-base font-semibold">
+                                Judge scoring consistency
+                            </CardTitle>
                             <CardDescription>
-                                How each judge&rsquo;s scores compare with the other judges of the same project and round. Above peers
-                                means more lenient; below means stricter. Shown once a judge shares at least {minSharedEvaluations}{' '}
-                                evaluations with other judges.
+                                How each judge&rsquo;s scores compare with the
+                                other judges of the same project and round.
+                                Above peers means more lenient; below means
+                                stricter. Shown once a judge shares at least{' '}
+                                {minSharedEvaluations} evaluations with other
+                                judges.
                             </CardDescription>
                         </CardHeader>
                         <CardContent className="overflow-x-auto">
                             {session.judgeConsistency.length === 0 ? (
-                                <p className="text-sm text-muted-foreground">No evaluations in this session yet.</p>
+                                <p className="text-sm text-muted-foreground">
+                                    No evaluations in this session yet.
+                                </p>
                             ) : (
                                 <table className="w-full text-sm">
-                                    <caption className="sr-only">Judge scoring consistency</caption>
+                                    <caption className="sr-only">
+                                        Judge scoring consistency
+                                    </caption>
                                     <thead>
                                         <tr className="border-b border-border/60 text-left text-xs text-muted-foreground">
-                                            <th scope="col" className="py-1.5 pr-3 font-medium">Judge</th>
-                                            <th scope="col" className="py-1.5 pr-3 text-right font-medium">Evaluations</th>
-                                            <th scope="col" className="py-1.5 pr-3 text-right font-medium">Average given</th>
-                                            <th scope="col" className="py-1.5 pr-3 text-center font-medium">
+                                            <th
+                                                scope="col"
+                                                className="py-1.5 pr-3 font-medium"
+                                            >
+                                                Judge
+                                            </th>
+                                            <th
+                                                scope="col"
+                                                className="py-1.5 pr-3 text-right font-medium"
+                                            >
+                                                Evaluations
+                                            </th>
+                                            <th
+                                                scope="col"
+                                                className="py-1.5 pr-3 text-right font-medium"
+                                            >
+                                                Average given
+                                            </th>
+                                            <th
+                                                scope="col"
+                                                className="py-1.5 pr-3 text-center font-medium"
+                                            >
                                                 <span className="flex justify-between gap-2">
                                                     <span>Below peers</span>
                                                     <span>Above peers</span>
                                                 </span>
                                             </th>
-                                            <th scope="col" className="py-1.5 text-right font-medium">Difference</th>
+                                            <th
+                                                scope="col"
+                                                className="py-1.5 text-right font-medium"
+                                            >
+                                                Difference
+                                            </th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         {session.judgeConsistency.map((row) => (
-                                            <tr key={row.judge} className="border-b border-border/30 last:border-0">
-                                                <td className="py-2 pr-3">{row.judge}</td>
-                                                <td className="py-2 pr-3 text-right tabular-nums">{row.evaluations}</td>
-                                                <td className="py-2 pr-3 text-right tabular-nums">{row.average_given}%</td>
+                                            <tr
+                                                key={row.judge}
+                                                className="border-b border-border/30 last:border-0"
+                                            >
                                                 <td className="py-2 pr-3">
-                                                    {row.average_deviation !== null && (
-                                                        <DeviationBar value={row.average_deviation} scale={deviationScale} />
+                                                    {row.judge}
+                                                </td>
+                                                <td className="py-2 pr-3 text-right tabular-nums">
+                                                    {row.evaluations}
+                                                </td>
+                                                <td className="py-2 pr-3 text-right tabular-nums">
+                                                    {row.average_given}%
+                                                </td>
+                                                <td className="py-2 pr-3">
+                                                    {row.average_deviation !==
+                                                        null && (
+                                                        <DeviationBar
+                                                            value={
+                                                                row.average_deviation
+                                                            }
+                                                            scale={
+                                                                deviationScale
+                                                            }
+                                                        />
                                                     )}
                                                 </td>
                                                 <td className="py-2 text-right tabular-nums">
-                                                    {row.average_deviation === null ? (
+                                                    {row.average_deviation ===
+                                                    null ? (
                                                         <span className="text-xs text-muted-foreground">
-                                                            Too few shared ({row.shared_evaluations})
+                                                            Too few shared (
+                                                            {
+                                                                row.shared_evaluations
+                                                            }
+                                                            )
                                                         </span>
                                                     ) : (
                                                         `${row.average_deviation > 0 ? '+' : ''}${row.average_deviation} pts`

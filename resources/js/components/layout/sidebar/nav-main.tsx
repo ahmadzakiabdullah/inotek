@@ -1,6 +1,5 @@
 'use client';
 
-
 import { Link, usePage } from '@inertiajs/react';
 import {
     ActivityIcon,
@@ -35,7 +34,6 @@ import {
     UserIcon,
     UsersIcon,
     WalletMinimalIcon,
-    
     GithubIcon,
     RedoDotIcon,
     Paintbrush,
@@ -46,9 +44,9 @@ import {
     PuzzleIcon,
     ShieldAlertIcon,
     Trophy,
-    BellIcon
+    BellIcon,
 } from 'lucide-react';
-import type {LucideIcon} from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import * as React from 'react';
 import {
     Collapsible,
@@ -109,11 +107,13 @@ export function getNavItems(
                     icon: ChartPieIcon,
                 },
                 ...(userRole !== 'user'
-                    ? [{
-                        title: 'Live Leaderboard',
-                        href: '/dashboard/leaderboard',
-                        icon: Trophy,
-                    }]
+                    ? [
+                          {
+                              title: 'Live Leaderboard',
+                              href: '/dashboard/leaderboard',
+                              icon: Trophy,
+                          },
+                      ]
                     : []),
             ],
         },
@@ -242,11 +242,13 @@ export function getNavItems(
                 },
                 // Only lecturers an admin has allowed to assign judges.
                 ...(canAssignJudges
-                    ? [{
-                        title: 'Judge Assignments',
-                        href: '/dashboard/assignments',
-                        icon: ClipboardCheckIcon,
-                    }]
+                    ? [
+                          {
+                              title: 'Judge Assignments',
+                              href: '/dashboard/assignments',
+                              icon: ClipboardCheckIcon,
+                          },
+                      ]
                     : []),
             ],
         });
@@ -275,11 +277,13 @@ export function getNavItems(
                 icon: UserIcon,
             },
             ...(userRole === 'admin'
-                ? [{
-                    title: 'System Updates',
-                    href: '/dashboard/changelog',
-                    icon: ActivityIcon,
-                }]
+                ? [
+                      {
+                          title: 'System Updates',
+                          href: '/dashboard/changelog',
+                          icon: ActivityIcon,
+                      },
+                  ]
                 : []),
             {
                 title: 'Settings',

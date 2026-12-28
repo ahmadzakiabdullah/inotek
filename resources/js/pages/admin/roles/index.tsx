@@ -156,8 +156,8 @@ export default function RolesIndex({ roles }: Props) {
         e.preventDefault();
 
         if (!selectedRole) {
-return;
-}
+            return;
+        }
 
         // POST + _method: IIS rejects real PUT requests.
         editForm.transform((data) => ({ ...data, _method: 'put' }));
@@ -178,8 +178,8 @@ return;
         e.preventDefault();
 
         if (!selectedRole) {
-return;
-}
+            return;
+        }
 
         // POST + _method: IIS rejects real DELETE requests.
         deleteForm.transform((data) => ({ ...data, _method: 'delete' }));

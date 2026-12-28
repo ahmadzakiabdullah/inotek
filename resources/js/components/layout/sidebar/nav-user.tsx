@@ -2,11 +2,7 @@
 
 import { usePage, router } from '@inertiajs/react';
 import { DotsVerticalIcon } from '@radix-ui/react-icons';
-import {
-    BellIcon,
-    LogOutIcon,
-    UserCircle2Icon,
-} from 'lucide-react';
+import { BellIcon, LogOutIcon, UserCircle2Icon } from 'lucide-react';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import {
     DropdownMenu,

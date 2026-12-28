@@ -18,12 +18,13 @@ import {
 import { DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 
-
 export default function Search() {
     const [open, setOpen] = useState(false);
     const { props } = usePage();
     const userRole = (props.auth as any)?.user?.role;
-    const canAssignJudges = Boolean((props.auth as any)?.user?.can_assign_judges);
+    const canAssignJudges = Boolean(
+        (props.auth as any)?.user?.can_assign_judges,
+    );
 
     useEffect(() => {
         const down = (e: KeyboardEvent) => {
@@ -40,11 +41,11 @@ export default function Search() {
     const items = React.useMemo(() => {
         const rawGroups = getNavItems(userRole, canAssignJudges);
 
-        return rawGroups.map(group => {
+        return rawGroups.map((group) => {
             const flattenedItems: any[] = [];
-            group.items.forEach(item => {
+            group.items.forEach((item) => {
                 if (Array.isArray(item.items) && item.items.length > 0) {
-                    item.items.forEach(sub => {
+                    item.items.forEach((sub) => {
                         flattenedItems.push({
                             title: `${item.title} > ${sub.title}`,
                             href: sub.href,

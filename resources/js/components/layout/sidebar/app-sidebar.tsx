@@ -28,7 +28,6 @@ import {
 } from '@/components/ui/sidebar';
 import { useIsTablet } from '@/hooks/use-mobile';
 
-
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
     const { url: pathname, props: pageProps } = usePage();
     const { setOpen, setOpenMobile, isMobile } = useSidebar();
@@ -38,8 +37,8 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
 
     useEffect(() => {
         if (isMobile) {
-setOpenMobile(false);
-}
+            setOpenMobile(false);
+        }
     }, [pathname]);
 
     useEffect(() => {
@@ -87,7 +86,7 @@ setOpenMobile(false);
                         </Button>
                     </CardContent>
                 </Card>
-                <div className="px-4 py-1 text-[10px] font-mono text-muted-foreground/40 group-data-[collapsible=icon]:hidden border-t border-border/10">
+                <div className="border-t border-border/10 px-4 py-1 font-mono text-[10px] text-muted-foreground/40 group-data-[collapsible=icon]:hidden">
                     INOTEK v{appVersion}
                 </div>
                 <NavUser />

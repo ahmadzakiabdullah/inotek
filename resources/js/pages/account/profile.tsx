@@ -17,7 +17,8 @@ export default function ProfilePage() {
                             Profile
                         </h1>
                         <p className="text-sm text-muted-foreground">
-                            View your account information and participant details.
+                            View your account information and participant
+                            details.
                         </p>
                     </div>
                     <Button asChild variant="outline">

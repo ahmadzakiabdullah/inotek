@@ -1,18 +1,54 @@
 import { Head, router, useForm } from '@inertiajs/react';
-import { AlertCircle, CheckCircle2, ChevronLeft, ChevronRight, Lock, Plus, Search, UserPlus, Users, Wand2, X } from 'lucide-react';
+import {
+    AlertCircle,
+    CheckCircle2,
+    ChevronLeft,
+    ChevronRight,
+    Lock,
+    Plus,
+    Search,
+    UserPlus,
+    Users,
+    Wand2,
+    X,
+} from 'lucide-react';
 import React, { useMemo, useState } from 'react';
 import InputError from '@/components/input-error';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
-import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import {
+    Command,
+    CommandEmpty,
+    CommandGroup,
+    CommandInput,
+    CommandItem,
+    CommandList,
+} from '@/components/ui/command';
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogHeader,
+    DialogTitle,
+} from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import {
+    Popover,
+    PopoverContent,
+    PopoverTrigger,
+} from '@/components/ui/popover';
 import { Progress } from '@/components/ui/progress';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import {
+    Table,
+    TableBody,
+    TableCell,
+    TableHead,
+    TableHeader,
+    TableRow,
+} from '@/components/ui/table';
 
 interface ProjectRow {
     id: number;
@@ -60,7 +96,12 @@ const selectClass =
     'h-9 rounded-md border border-border bg-background px-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring';
 
 /** Why a judge cannot take this project in this round, or null when they can. */
-function ineligibleReason(project: ProjectRow, judgeId: number, round: Round, assignedJudgeIds: Set<number>): string | null {
+function ineligibleReason(
+    project: ProjectRow,
+    judgeId: number,
+    round: Round,
+    assignedJudgeIds: Set<number>,
+): string | null {
     if (assignedJudgeIds.has(judgeId)) {
         return 'Already assigned';
     }
@@ -87,15 +128,26 @@ interface PickerOption {
 }
 
 /** Searchable judge list, least-loaded eligible judges first. */
-function JudgePicker({ options, onPick }: { options: PickerOption[]; onPick: (judgeId: number) => void }) {
+function JudgePicker({
+    options,
+    onPick,
+}: {
+    options: PickerOption[];
+    onPick: (judgeId: number) => void;
+}) {
     const sorted = [...options].sort(
-        (a, b) => Number(a.disabled) - Number(b.disabled) || a.load - b.load || a.judge.name.localeCompare(b.judge.name),
+        (a, b) =>
+            Number(a.disabled) - Number(b.disabled) ||
+            a.load - b.load ||
+            a.judge.name.localeCompare(b.judge.name),
     );
 
     return (
         <Command
             // Match on name and email.
-            filter={(value, search) => (value.toLowerCase().includes(search.toLowerCase()) ? 1 : 0)}
+            filter={(value, search) =>
+                value.toLowerCase().includes(search.toLowerCase()) ? 1 : 0
+            }
         >
             <CommandInput placeholder="Search judges…" />
             <CommandList className="max-h-72">
@@ -110,10 +162,16 @@ function JudgePicker({ options, onPick }: { options: PickerOption[]; onPick: (ju
                             className="flex items-center justify-between gap-3"
                         >
                             <span className="min-w-0">
-                                <span className="block truncate">{option.judge.name}</span>
-                                <span className="block truncate text-[11px] text-muted-foreground">{option.judge.email}</span>
+                                <span className="block truncate">
+                                    {option.judge.name}
+                                </span>
+                                <span className="block truncate text-[11px] text-muted-foreground">
+                                    {option.judge.email}
+                                </span>
                             </span>
-                            <span className="shrink-0 text-[11px] text-muted-foreground">{option.note}</span>
+                            <span className="shrink-0 text-[11px] text-muted-foreground">
+                                {option.note}
+                            </span>
                         </CommandItem>
                     ))}
                 </CommandGroup>
@@ -137,7 +195,10 @@ function AutoAssignDialog({
     max: number;
     judgeCount: number;
 }) {
-    const autoForm = useForm({ round_no: String(round), judges_per_project: defaultJudgesPerProject });
+    const autoForm = useForm({
+        round_no: String(round),
+        judges_per_project: defaultJudgesPerProject,
+    });
 
     const submit = (e: React.FormEvent) => {
         e.preventDefault();
@@ -159,9 +220,11 @@ function AutoAssignDialog({
                         Auto-assign judges · Round {round}
                     </DialogTitle>
                     <DialogDescription>
-                        Gives every {round === 2 ? 'shortlisted' : 'approved'} project the chosen number of judges, spreading
-                        the workload evenly across all {judgeCount} judge(s). Existing assignments are kept, and conflicts of
-                        interest{round === 2 ? ' and Round 1 judges' : ''} are skipped.
+                        Gives every {round === 2 ? 'shortlisted' : 'approved'}{' '}
+                        project the chosen number of judges, spreading the
+                        workload evenly across all {judgeCount} judge(s).
+                        Existing assignments are kept, and conflicts of interest
+                        {round === 2 ? ' and Round 1 judges' : ''} are skipped.
                     </DialogDescription>
                 </DialogHeader>
                 <form onSubmit={submit} className="space-y-4">
@@ -173,16 +236,31 @@ function AutoAssignDialog({
                             min={1}
                             max={max}
                             value={autoForm.data.judges_per_project}
-                            onChange={(e) => autoForm.setData('judges_per_project', Number(e.target.value))}
+                            onChange={(e) =>
+                                autoForm.setData(
+                                    'judges_per_project',
+                                    Number(e.target.value),
+                                )
+                            }
                             className="w-28"
                         />
-                        <InputError message={autoForm.errors.judges_per_project} />
+                        <InputError
+                            message={autoForm.errors.judges_per_project}
+                        />
                     </div>
                     <div className="flex justify-end gap-2">
-                        <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
+                        <Button
+                            type="button"
+                            variant="outline"
+                            onClick={() => onOpenChange(false)}
+                        >
                             Cancel
                         </Button>
-                        <Button type="submit" disabled={autoForm.processing} className="gap-2">
+                        <Button
+                            type="submit"
+                            disabled={autoForm.processing}
+                            className="gap-2"
+                        >
                             <Wand2 className="h-4 w-4" />
                             {autoForm.processing ? 'Assigning…' : 'Auto-assign'}
                         </Button>
@@ -214,34 +292,54 @@ export default function AssignmentsIndex({
     const [busy, setBusy] = useState(false);
 
     const roundAvailable = round === 1 || roundOneComplete;
-    const canEdit = round === 1 ? !roundOneLocked : roundOneComplete && !activeSession?.r2_locked;
+    const canEdit =
+        round === 1
+            ? !roundOneLocked
+            : roundOneComplete && !activeSession?.r2_locked;
 
-    const judgesById = useMemo(() => new Map(judges.map((judge) => [judge.id, judge])), [judges]);
+    const judgesById = useMemo(
+        () => new Map(judges.map((judge) => [judge.id, judge])),
+        [judges],
+    );
 
-    const roundAssignments = useMemo(() => assignments.filter((a) => a.round_no === round), [assignments, round]);
+    const roundAssignments = useMemo(
+        () => assignments.filter((a) => a.round_no === round),
+        [assignments, round],
+    );
 
     const assignmentsByProject = useMemo(() => {
         const map = new Map<number, Assignment[]>();
 
         for (const assignment of roundAssignments) {
-            map.set(assignment.project_id, [...(map.get(assignment.project_id) ?? []), assignment]);
+            map.set(assignment.project_id, [
+                ...(map.get(assignment.project_id) ?? []),
+                assignment,
+            ]);
         }
 
         return map;
     }, [roundAssignments]);
 
     const loadByJudge = useMemo(() => {
-        const map = new Map<number, number>(judges.map((judge) => [judge.id, 0]));
+        const map = new Map<number, number>(
+            judges.map((judge) => [judge.id, 0]),
+        );
 
         for (const assignment of roundAssignments) {
-            map.set(assignment.judge_id, (map.get(assignment.judge_id) ?? 0) + 1);
+            map.set(
+                assignment.judge_id,
+                (map.get(assignment.judge_id) ?? 0) + 1,
+            );
         }
 
         return map;
     }, [judges, roundAssignments]);
 
     const roundProjects = useMemo(
-        () => (round === 2 ? projects.filter((project) => project.shortlisted) : projects),
+        () =>
+            round === 2
+                ? projects.filter((project) => project.shortlisted)
+                : projects,
         [projects, round],
     );
 
@@ -258,14 +356,17 @@ export default function AssignmentsIndex({
     }, [roundProjects]);
 
     const summary = useMemo(() => {
-        const counts = roundProjects.map((project) => assignmentsByProject.get(project.id)?.length ?? 0);
+        const counts = roundProjects.map(
+            (project) => assignmentsByProject.get(project.id)?.length ?? 0,
+        );
         const loads = [...loadByJudge.values()];
 
         return {
             total: roundProjects.length,
             complete: counts.filter((count) => count >= targetJudges).length,
             none: counts.filter((count) => count === 0).length,
-            under: counts.filter((count) => count > 0 && count < targetJudges).length,
+            under: counts.filter((count) => count > 0 && count < targetJudges)
+                .length,
             minLoad: loads.length ? Math.min(...loads) : 0,
             maxLoad: loads.length ? Math.max(...loads) : 0,
         };
@@ -277,8 +378,12 @@ export default function AssignmentsIndex({
         return roundProjects.filter((project) => {
             const count = assignmentsByProject.get(project.id)?.length ?? 0;
             const matchesSearch =
-                !term || project.title.toLowerCase().includes(term) || (project.pcode ?? '').toLowerCase().includes(term);
-            const matchesCategory = categoryId === 'all' || String(project.category?.id) === categoryId;
+                !term ||
+                project.title.toLowerCase().includes(term) ||
+                (project.pcode ?? '').toLowerCase().includes(term);
+            const matchesCategory =
+                categoryId === 'all' ||
+                String(project.category?.id) === categoryId;
             const matchesCoverage =
                 coverage === 'all' ||
                 (coverage === 'none' && count === 0) ||
@@ -287,20 +392,36 @@ export default function AssignmentsIndex({
 
             return matchesSearch && matchesCategory && matchesCoverage;
         });
-    }, [roundProjects, search, categoryId, coverage, assignmentsByProject, targetJudges]);
+    }, [
+        roundProjects,
+        search,
+        categoryId,
+        coverage,
+        assignmentsByProject,
+        targetJudges,
+    ]);
 
     const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
     const currentPage = Math.min(page, pageCount - 1);
-    const visible = filtered.slice(currentPage * PAGE_SIZE, (currentPage + 1) * PAGE_SIZE);
+    const visible = filtered.slice(
+        currentPage * PAGE_SIZE,
+        (currentPage + 1) * PAGE_SIZE,
+    );
 
     const resetView = () => {
         setPage(0);
         setSelected(new Set());
     };
 
-    const assignedSet = (projectId: number) => new Set((assignmentsByProject.get(projectId) ?? []).map((a) => a.judge_id));
+    const assignedSet = (projectId: number) =>
+        new Set(
+            (assignmentsByProject.get(projectId) ?? []).map((a) => a.judge_id),
+        );
 
-    const submitPairs = (pairs: Array<{ project_id: number; judge_id: number }>, onDone?: () => void) => {
+    const submitPairs = (
+        pairs: Array<{ project_id: number; judge_id: number }>,
+        onDone?: () => void,
+    ) => {
         setBusy(true);
         router.post(
             '/dashboard/assignments/bulk',
@@ -318,18 +439,27 @@ export default function AssignmentsIndex({
     };
 
     const removeAssignment = (assignment: Assignment, project: ProjectRow) => {
-        const judgeName = judgesById.get(assignment.judge_id)?.name ?? 'this judge';
+        const judgeName =
+            judgesById.get(assignment.judge_id)?.name ?? 'this judge';
 
-        if (!window.confirm(`Remove ${judgeName} from ${project.pcode ?? project.title} (Round ${round})?`)) {
+        if (
+            !window.confirm(
+                `Remove ${judgeName} from ${project.pcode ?? project.title} (Round ${round})?`,
+            )
+        ) {
             return;
         }
 
         setBusy(true);
-        router.post(`/dashboard/assignments/${assignment.id}/delete`, {}, {
-            preserveScroll: true,
-            preserveState: true,
-            onFinish: () => setBusy(false),
-        });
+        router.post(
+            `/dashboard/assignments/${assignment.id}/delete`,
+            {},
+            {
+                preserveScroll: true,
+                preserveState: true,
+                onFinish: () => setBusy(false),
+            },
+        );
     };
 
     const singleOptions = (project: ProjectRow): PickerOption[] => {
@@ -339,36 +469,66 @@ export default function AssignmentsIndex({
             const reason = ineligibleReason(project, judge.id, round, assigned);
             const load = loadByJudge.get(judge.id) ?? 0;
 
-            return { judge, load, disabled: reason !== null, note: reason ?? `${load} assigned` };
+            return {
+                judge,
+                load,
+                disabled: reason !== null,
+                note: reason ?? `${load} assigned`,
+            };
         });
     };
 
-    const selectedProjects = filtered.filter((project) => selected.has(project.id));
+    const selectedProjects = filtered.filter((project) =>
+        selected.has(project.id),
+    );
 
     const bulkOptions = (): PickerOption[] =>
         judges.map((judge) => {
-            const eligible = selectedProjects.filter((project) => ineligibleReason(project, judge.id, round, assignedSet(project.id)) === null).length;
+            const eligible = selectedProjects.filter(
+                (project) =>
+                    ineligibleReason(
+                        project,
+                        judge.id,
+                        round,
+                        assignedSet(project.id),
+                    ) === null,
+            ).length;
             const load = loadByJudge.get(judge.id) ?? 0;
 
             return {
                 judge,
                 load,
                 disabled: eligible === 0,
-                note: eligible === selectedProjects.length ? `${load} assigned` : `${eligible}/${selectedProjects.length} eligible`,
+                note:
+                    eligible === selectedProjects.length
+                        ? `${load} assigned`
+                        : `${eligible}/${selectedProjects.length} eligible`,
             };
         });
 
     const assignToSelected = (judgeId: number) => {
         // Only send eligible pairs; the server re-checks each one anyway.
         const pairs = selectedProjects
-            .filter((project) => ineligibleReason(project, judgeId, round, assignedSet(project.id)) === null)
+            .filter(
+                (project) =>
+                    ineligibleReason(
+                        project,
+                        judgeId,
+                        round,
+                        assignedSet(project.id),
+                    ) === null,
+            )
             .map((project) => ({ project_id: project.id, judge_id: judgeId }));
 
         submitPairs(pairs, () => setSelected(new Set()));
     };
 
-    const allVisibleSelected = visible.length > 0 && visible.every((project) => selected.has(project.id));
-    const someVisibleSelected = visible.some((project) => selected.has(project.id));
+    const allVisibleSelected =
+        visible.length > 0 &&
+        visible.every((project) => selected.has(project.id));
+    const someVisibleSelected = visible.some((project) =>
+        selected.has(project.id),
+    );
 
     const toggleAllVisible = (checked: boolean) => {
         const next = new Set(selected);
@@ -402,13 +562,16 @@ export default function AssignmentsIndex({
                 <Head title="Judge Assignments" />
                 <div className="flex items-center gap-2 rounded-lg border border-amber-500/30 bg-amber-500/5 p-4 text-sm text-amber-700 dark:text-amber-400">
                     <AlertCircle className="h-5 w-5" />
-                    No active competition session found. Configure and activate a session in Sessions Management first.
+                    No active competition session found. Configure and activate
+                    a session in Sessions Management first.
                 </div>
             </>
         );
     }
 
-    const coveragePercent = summary.total ? Math.round((summary.complete / summary.total) * 100) : 0;
+    const coveragePercent = summary.total
+        ? Math.round((summary.complete / summary.total) * 100)
+        : 0;
 
     return (
         <>
@@ -422,10 +585,16 @@ export default function AssignmentsIndex({
                             <Users className="h-8 w-8 text-primary" />
                             Judge Assignments
                         </h1>
-                        <p className="text-sm text-muted-foreground">Active session: {activeSession.name}</p>
+                        <p className="text-sm text-muted-foreground">
+                            Active session: {activeSession.name}
+                        </p>
                     </div>
 
-                    <div className="inline-flex rounded-lg border border-border p-1" role="group" aria-label="Evaluation round">
+                    <div
+                        className="inline-flex rounded-lg border border-border p-1"
+                        role="group"
+                        aria-label="Evaluation round"
+                    >
                         {([1, 2] as Round[]).map((value) => (
                             <Button
                                 key={value}
@@ -439,7 +608,9 @@ export default function AssignmentsIndex({
                                 }}
                             >
                                 Round {value}
-                                {value === 2 && !roundOneComplete && <Lock className="ml-1 h-3 w-3" />}
+                                {value === 2 && !roundOneComplete && (
+                                    <Lock className="ml-1 h-3 w-3" />
+                                )}
                             </Button>
                         ))}
                     </div>
@@ -449,19 +620,22 @@ export default function AssignmentsIndex({
                 {round === 1 && roundOneLocked && (
                     <p className="flex items-center gap-2 rounded-lg border border-amber-500/30 bg-amber-500/5 p-3 text-sm text-amber-700 dark:text-amber-400">
                         <Lock className="h-4 w-4 shrink-0" />
-                        Round 1 is closed because Round 2 judging has started. Assignments are shown for reference only.
+                        Round 1 is closed because Round 2 judging has started.
+                        Assignments are shown for reference only.
                     </p>
                 )}
                 {round === 2 && !roundOneComplete && (
                     <p className="flex items-center gap-2 rounded-lg border border-amber-500/30 bg-amber-500/5 p-3 text-sm text-amber-700 dark:text-amber-400">
                         <Lock className="h-4 w-4 shrink-0" />
-                        Round 2 opens once every Round 1 evaluation is complete. The shortlist below may still change.
+                        Round 2 opens once every Round 1 evaluation is complete.
+                        The shortlist below may still change.
                     </p>
                 )}
                 {round === 2 && activeSession.r2_locked && (
                     <p className="flex items-center gap-2 rounded-lg border border-amber-500/30 bg-amber-500/5 p-3 text-sm text-amber-700 dark:text-amber-400">
                         <Lock className="h-4 w-4 shrink-0" />
-                        Round 2 has been finalized, so its assignments can no longer change.
+                        Round 2 has been finalized, so its assignments can no
+                        longer change.
                     </p>
                 )}
 
@@ -471,14 +645,22 @@ export default function AssignmentsIndex({
                         <div className="min-w-0 flex-1 space-y-2">
                             <div className="flex flex-wrap items-baseline justify-between gap-2 text-sm">
                                 <span>
-                                    <strong className="text-base">{summary.complete}</strong> of {summary.total}{' '}
-                                    {round === 2 ? 'shortlisted' : ''} projects have {targetJudges}+ judges
+                                    <strong className="text-base">
+                                        {summary.complete}
+                                    </strong>{' '}
+                                    of {summary.total}{' '}
+                                    {round === 2 ? 'shortlisted' : ''} projects
+                                    have {targetJudges}+ judges
                                 </span>
                                 <span className="text-xs text-muted-foreground">
-                                    Target {targetJudges} per project (System Settings)
+                                    Target {targetJudges} per project (System
+                                    Settings)
                                 </span>
                             </div>
-                            <Progress value={coveragePercent} aria-label={`${coveragePercent}% of projects have enough judges`} />
+                            <Progress
+                                value={coveragePercent}
+                                aria-label={`${coveragePercent}% of projects have enough judges`}
+                            />
                             <div className="flex flex-wrap gap-2 text-xs">
                                 <button
                                     type="button"
@@ -501,13 +683,20 @@ export default function AssignmentsIndex({
                                     {summary.under} below target
                                 </button>
                                 <span className="px-1 py-0.5 text-muted-foreground">
-                                    Judge workload this round: {summary.minLoad}–{summary.maxLoad} projects
+                                    Judge workload this round: {summary.minLoad}
+                                    –{summary.maxLoad} projects
                                 </span>
                             </div>
                         </div>
 
                         {autoAssign.enabled && (
-                            <Button type="button" variant="outline" className="gap-2" disabled={!canEdit} onClick={() => setAutoOpen(true)}>
+                            <Button
+                                type="button"
+                                variant="outline"
+                                className="gap-2"
+                                disabled={!canEdit}
+                                onClick={() => setAutoOpen(true)}
+                            >
                                 <Wand2 className="h-4 w-4" />
                                 Auto-assign…
                             </Button>
@@ -566,21 +755,44 @@ export default function AssignmentsIndex({
                 {canEdit && selected.size > 0 && (
                     <div className="sticky top-2 z-10 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-primary/40 bg-background/95 p-3 shadow-md backdrop-blur">
                         <span className="text-sm font-medium">
-                            {selectedProjects.length} project{selectedProjects.length === 1 ? '' : 's'} selected
+                            {selectedProjects.length} project
+                            {selectedProjects.length === 1 ? '' : 's'} selected
                         </span>
                         <div className="flex gap-2">
-                            <Popover open={pickerFor === 'bulk'} onOpenChange={(open) => setPickerFor(open ? 'bulk' : null)}>
+                            <Popover
+                                open={pickerFor === 'bulk'}
+                                onOpenChange={(open) =>
+                                    setPickerFor(open ? 'bulk' : null)
+                                }
+                            >
                                 <PopoverTrigger asChild>
-                                    <Button size="sm" className="gap-1.5" disabled={busy || selectedProjects.length === 0}>
+                                    <Button
+                                        size="sm"
+                                        className="gap-1.5"
+                                        disabled={
+                                            busy ||
+                                            selectedProjects.length === 0
+                                        }
+                                    >
                                         <UserPlus className="h-4 w-4" />
                                         Assign a judge to all selected
                                     </Button>
                                 </PopoverTrigger>
-                                <PopoverContent className="w-80 p-0" align="end">
-                                    <JudgePicker options={bulkOptions()} onPick={assignToSelected} />
+                                <PopoverContent
+                                    className="w-80 p-0"
+                                    align="end"
+                                >
+                                    <JudgePicker
+                                        options={bulkOptions()}
+                                        onPick={assignToSelected}
+                                    />
                                 </PopoverContent>
                             </Popover>
-                            <Button size="sm" variant="outline" onClick={() => setSelected(new Set())}>
+                            <Button
+                                size="sm"
+                                variant="outline"
+                                onClick={() => setSelected(new Set())}
+                            >
                                 Clear selection
                             </Button>
                         </div>
@@ -595,9 +807,19 @@ export default function AssignmentsIndex({
                                 <TableHead className="w-10 pl-4">
                                     <Checkbox
                                         aria-label="Select all projects on this page"
-                                        checked={allVisibleSelected ? true : someVisibleSelected ? 'indeterminate' : false}
-                                        onCheckedChange={(checked) => toggleAllVisible(checked === true)}
-                                        disabled={!canEdit || visible.length === 0}
+                                        checked={
+                                            allVisibleSelected
+                                                ? true
+                                                : someVisibleSelected
+                                                  ? 'indeterminate'
+                                                  : false
+                                        }
+                                        onCheckedChange={(checked) =>
+                                            toggleAllVisible(checked === true)
+                                        }
+                                        disabled={
+                                            !canEdit || visible.length === 0
+                                        }
                                     />
                                 </TableHead>
                                 <TableHead className="w-24">Code</TableHead>
@@ -611,7 +833,10 @@ export default function AssignmentsIndex({
                         <TableBody>
                             {visible.length === 0 ? (
                                 <TableRow>
-                                    <TableCell colSpan={5} className="py-10 text-center text-sm text-muted-foreground">
+                                    <TableCell
+                                        colSpan={5}
+                                        className="py-10 text-center text-sm text-muted-foreground"
+                                    >
                                         {!roundAvailable && round === 2
                                             ? 'No shortlist yet.'
                                             : roundProjects.length === 0
@@ -623,54 +848,102 @@ export default function AssignmentsIndex({
                                 </TableRow>
                             ) : (
                                 visible.map((project) => {
-                                    const projectAssignments = assignmentsByProject.get(project.id) ?? [];
+                                    const projectAssignments =
+                                        assignmentsByProject.get(project.id) ??
+                                        [];
                                     const count = projectAssignments.length;
 
                                     return (
-                                        <TableRow key={project.id} data-state={selected.has(project.id) ? 'selected' : undefined}>
+                                        <TableRow
+                                            key={project.id}
+                                            data-state={
+                                                selected.has(project.id)
+                                                    ? 'selected'
+                                                    : undefined
+                                            }
+                                        >
                                             <TableCell className="pl-4 align-top">
                                                 <Checkbox
                                                     aria-label={`Select ${project.pcode ?? project.title}`}
-                                                    checked={selected.has(project.id)}
-                                                    onCheckedChange={(checked) => toggleOne(project.id, checked === true)}
+                                                    checked={selected.has(
+                                                        project.id,
+                                                    )}
+                                                    onCheckedChange={(
+                                                        checked,
+                                                    ) =>
+                                                        toggleOne(
+                                                            project.id,
+                                                            checked === true,
+                                                        )
+                                                    }
                                                     disabled={!canEdit}
                                                 />
                                             </TableCell>
-                                            <TableCell className="align-top font-mono text-xs font-semibold">{project.pcode ?? '—'}</TableCell>
+                                            <TableCell className="align-top font-mono text-xs font-semibold">
+                                                {project.pcode ?? '—'}
+                                            </TableCell>
                                             <TableCell className="align-top">
-                                                <div className="max-w-xs font-medium leading-snug">{project.title}</div>
-                                                <div className="text-xs text-muted-foreground">{project.category?.name ?? '—'}</div>
+                                                <div className="max-w-xs leading-snug font-medium">
+                                                    {project.title}
+                                                </div>
+                                                <div className="text-xs text-muted-foreground">
+                                                    {project.category?.name ??
+                                                        '—'}
+                                                </div>
                                             </TableCell>
                                             <TableCell className="align-top">
                                                 <div className="flex flex-wrap items-center gap-1.5">
-                                                    {projectAssignments.map((assignment) => {
-                                                        const judgeName = judgesById.get(assignment.judge_id)?.name ?? 'Unknown judge';
+                                                    {projectAssignments.map(
+                                                        (assignment) => {
+                                                            const judgeName =
+                                                                judgesById.get(
+                                                                    assignment.judge_id,
+                                                                )?.name ??
+                                                                'Unknown judge';
 
-                                                        return (
-                                                            <Badge
-                                                                key={assignment.id}
-                                                                variant="secondary"
-                                                                className="gap-1 py-0.5 pr-1 font-normal"
-                                                                title={assignment.scored ? 'Score submitted' : 'Not scored yet'}
-                                                            >
-                                                                {assignment.scored && (
-                                                                    <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" aria-label="Score submitted" />
-                                                                )}
-                                                                {judgeName}
-                                                                {canEdit && !assignment.scored && (
-                                                                    <button
-                                                                        type="button"
-                                                                        onClick={() => removeAssignment(assignment, project)}
-                                                                        disabled={busy}
-                                                                        className="rounded-sm p-0.5 hover:bg-destructive/15 hover:text-destructive"
-                                                                        aria-label={`Remove ${judgeName} from ${project.pcode ?? project.title}`}
-                                                                    >
-                                                                        <X className="h-3 w-3" />
-                                                                    </button>
-                                                                )}
-                                                            </Badge>
-                                                        );
-                                                    })}
+                                                            return (
+                                                                <Badge
+                                                                    key={
+                                                                        assignment.id
+                                                                    }
+                                                                    variant="secondary"
+                                                                    className="gap-1 py-0.5 pr-1 font-normal"
+                                                                    title={
+                                                                        assignment.scored
+                                                                            ? 'Score submitted'
+                                                                            : 'Not scored yet'
+                                                                    }
+                                                                >
+                                                                    {assignment.scored && (
+                                                                        <CheckCircle2
+                                                                            className="h-3.5 w-3.5 text-emerald-600"
+                                                                            aria-label="Score submitted"
+                                                                        />
+                                                                    )}
+                                                                    {judgeName}
+                                                                    {canEdit &&
+                                                                        !assignment.scored && (
+                                                                            <button
+                                                                                type="button"
+                                                                                onClick={() =>
+                                                                                    removeAssignment(
+                                                                                        assignment,
+                                                                                        project,
+                                                                                    )
+                                                                                }
+                                                                                disabled={
+                                                                                    busy
+                                                                                }
+                                                                                className="rounded-sm p-0.5 hover:bg-destructive/15 hover:text-destructive"
+                                                                                aria-label={`Remove ${judgeName} from ${project.pcode ?? project.title}`}
+                                                                            >
+                                                                                <X className="h-3 w-3" />
+                                                                            </button>
+                                                                        )}
+                                                                </Badge>
+                                                            );
+                                                        },
+                                                    )}
                                                     <span
                                                         className={`text-xs tabular-nums ${count >= targetJudges ? 'text-muted-foreground' : 'font-semibold text-amber-700 dark:text-amber-400'}`}
                                                     >
@@ -681,8 +954,17 @@ export default function AssignmentsIndex({
                                             <TableCell className="pr-4 text-right align-top">
                                                 {canEdit && (
                                                     <Popover
-                                                        open={pickerFor === project.id}
-                                                        onOpenChange={(open) => setPickerFor(open ? project.id : null)}
+                                                        open={
+                                                            pickerFor ===
+                                                            project.id
+                                                        }
+                                                        onOpenChange={(open) =>
+                                                            setPickerFor(
+                                                                open
+                                                                    ? project.id
+                                                                    : null,
+                                                            )
+                                                        }
                                                     >
                                                         <PopoverTrigger asChild>
                                                             <Button
@@ -696,10 +978,28 @@ export default function AssignmentsIndex({
                                                                 Judge
                                                             </Button>
                                                         </PopoverTrigger>
-                                                        <PopoverContent className="w-80 p-0" align="end">
+                                                        <PopoverContent
+                                                            className="w-80 p-0"
+                                                            align="end"
+                                                        >
                                                             <JudgePicker
-                                                                options={singleOptions(project)}
-                                                                onPick={(judgeId) => submitPairs([{ project_id: project.id, judge_id: judgeId }])}
+                                                                options={singleOptions(
+                                                                    project,
+                                                                )}
+                                                                onPick={(
+                                                                    judgeId,
+                                                                ) =>
+                                                                    submitPairs(
+                                                                        [
+                                                                            {
+                                                                                project_id:
+                                                                                    project.id,
+                                                                                judge_id:
+                                                                                    judgeId,
+                                                                            },
+                                                                        ],
+                                                                    )
+                                                                }
                                                             />
                                                         </PopoverContent>
                                                     </Popover>
@@ -715,7 +1015,12 @@ export default function AssignmentsIndex({
                     {filtered.length > PAGE_SIZE && (
                         <div className="flex items-center justify-between border-t border-border/60 px-4 py-2 text-sm">
                             <span className="text-muted-foreground">
-                                {currentPage * PAGE_SIZE + 1}–{Math.min((currentPage + 1) * PAGE_SIZE, filtered.length)} of {filtered.length}
+                                {currentPage * PAGE_SIZE + 1}–
+                                {Math.min(
+                                    (currentPage + 1) * PAGE_SIZE,
+                                    filtered.length,
+                                )}{' '}
+                                of {filtered.length}
                             </span>
                             <div className="flex gap-1">
                                 <Button

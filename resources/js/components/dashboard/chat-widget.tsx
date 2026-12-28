@@ -151,8 +151,8 @@ export function ChatWidget() {
                             event.preventDefault();
 
                             if (inputLength === 0) {
-return;
-}
+                                return;
+                            }
 
                             setMessages([
                                 ...messages,

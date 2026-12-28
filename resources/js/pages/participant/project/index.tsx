@@ -135,13 +135,18 @@ export default function ProjectIndex({
     });
 
     // Validation errors for a team member field arrive as `team_members.<index>.<field>`.
-    const memberError = (index: number, field: 'name' | 'email' | 'phone'): string | undefined =>
-        (form.errors as Record<string, string | undefined>)[`team_members.${index}.${field}`];
+    const memberError = (
+        index: number,
+        field: 'name' | 'email' | 'phone',
+    ): string | undefined =>
+        (form.errors as Record<string, string | undefined>)[
+            `team_members.${index}.${field}`
+        ];
 
     const isTeamAllowed = useMemo(() => {
         if (!form.data.category_id) {
-return false;
-}
+            return false;
+        }
 
         const cat = categories.find(
             (c) => c.id.toString() === form.data.category_id,
@@ -206,8 +211,8 @@ return false;
 
     const handleFinalSubmit = () => {
         if (!project) {
-return;
-}
+            return;
+        }
 
         if (
             confirm(
@@ -220,8 +225,8 @@ return;
 
     const handleDelete = () => {
         if (!project) {
-return;
-}
+            return;
+        }
 
         if (
             confirm(
@@ -314,78 +319,87 @@ return;
                                         </CardDescription>
                                     </div>
                                     <div className="flex flex-wrap gap-2">
-                                        {registrationOpen && inArray(project.status, [1, 2]) && (
-                                            <>
-                                                <Button
-                                                    onClick={() =>
-                                                        setIsEditing(true)
-                                                    }
-                                                    variant="outline"
-                                                    size="sm"
-                                                    className="h-9"
-                                                >
-                                                    <Edit className="mr-2 h-4 w-4" />
-                                                    Edit Project
-                                                </Button>
-                                                <Button
-                                                    onClick={handleFinalSubmit}
-                                                    size="sm"
-                                                    className="h-9"
-                                                >
-                                                    <Send className="mr-2 h-4 w-4" />
-                                                    Submit Project
-                                                </Button>
-                                                <Button
-                                                    onClick={handleDelete}
-                                                    variant="destructive"
-                                                    size="sm"
-                                                    className="h-9"
-                                                >
-                                                    <Trash2 className="h-4 w-4" />
-                                                </Button>
-                                            </>
-                                        )}
-                                        {project.status === 4 && !activeSession?.r2_locked && (
-                                            <span className="self-center text-xs text-muted-foreground">
-                                                Certificates are available after the results are announced.
-                                            </span>
-                                        )}
-                                        {project.status === 4 && activeSession?.r2_locked && (
-                                            <>
-                                                <Button
-                                                    asChild
-                                                    variant="outline"
-                                                    size="sm"
-                                                    className="h-9 border-primary/30 text-primary hover:bg-primary/5"
-                                                >
-                                                    <a
-                                                        href={`/dashboard/projects/${project.id}/certificate/participation`}
-                                                        target="_blank"
-                                                        rel="noreferrer"
+                                        {registrationOpen &&
+                                            inArray(project.status, [1, 2]) && (
+                                                <>
+                                                    <Button
+                                                        onClick={() =>
+                                                            setIsEditing(true)
+                                                        }
+                                                        variant="outline"
+                                                        size="sm"
+                                                        className="h-9"
                                                     >
-                                                        <FileText className="mr-2 h-4 w-4" />
-                                                        Participation Certificate
-                                                    </a>
-                                                </Button>
-                                                {project.award_level && (
+                                                        <Edit className="mr-2 h-4 w-4" />
+                                                        Edit Project
+                                                    </Button>
+                                                    <Button
+                                                        onClick={
+                                                            handleFinalSubmit
+                                                        }
+                                                        size="sm"
+                                                        className="h-9"
+                                                    >
+                                                        <Send className="mr-2 h-4 w-4" />
+                                                        Submit Project
+                                                    </Button>
+                                                    <Button
+                                                        onClick={handleDelete}
+                                                        variant="destructive"
+                                                        size="sm"
+                                                        className="h-9"
+                                                    >
+                                                        <Trash2 className="h-4 w-4" />
+                                                    </Button>
+                                                </>
+                                            )}
+                                        {project.status === 4 &&
+                                            !activeSession?.r2_locked && (
+                                                <span className="self-center text-xs text-muted-foreground">
+                                                    Certificates are available
+                                                    after the results are
+                                                    announced.
+                                                </span>
+                                            )}
+                                        {project.status === 4 &&
+                                            activeSession?.r2_locked && (
+                                                <>
                                                     <Button
                                                         asChild
-                                                        variant="default"
+                                                        variant="outline"
                                                         size="sm"
-                                                        className="h-9 bg-amber-600 hover:bg-amber-700 text-white border-amber-600"
+                                                        className="h-9 border-primary/30 text-primary hover:bg-primary/5"
                                                     >
                                                         <a
-                                                            href={`/dashboard/projects/${project.id}/certificate/achievement`}
+                                                            href={`/dashboard/projects/${project.id}/certificate/participation`}
                                                             target="_blank"
                                                             rel="noreferrer"
                                                         >
-                                                            <Award className="mr-2 h-4 w-4" />
-                                                            Achievement Certificate
+                                                            <FileText className="mr-2 h-4 w-4" />
+                                                            Participation
+                                                            Certificate
                                                         </a>
                                                     </Button>
-                                                )}
-                                            </>
-                                        )}
+                                                    {project.award_level && (
+                                                        <Button
+                                                            asChild
+                                                            variant="default"
+                                                            size="sm"
+                                                            className="h-9 border-amber-600 bg-amber-600 text-white hover:bg-amber-700"
+                                                        >
+                                                            <a
+                                                                href={`/dashboard/projects/${project.id}/certificate/achievement`}
+                                                                target="_blank"
+                                                                rel="noreferrer"
+                                                            >
+                                                                <Award className="mr-2 h-4 w-4" />
+                                                                Achievement
+                                                                Certificate
+                                                            </a>
+                                                        </Button>
+                                                    )}
+                                                </>
+                                            )}
                                     </div>
                                 </div>
                             </CardHeader>
@@ -1021,7 +1035,12 @@ return;
                                                                     className="h-9 bg-background/50"
                                                                     required
                                                                 />
-                                                                <InputError message={memberError(idx, 'name')} />
+                                                                <InputError
+                                                                    message={memberError(
+                                                                        idx,
+                                                                        'name',
+                                                                    )}
+                                                                />
                                                             </div>
                                                             <div className="grid flex-1 gap-1.5">
                                                                 <Input
@@ -1044,7 +1063,12 @@ return;
                                                                     aria-label={`Team member ${idx + 1} email address`}
                                                                     className="h-9 bg-background/50"
                                                                 />
-                                                                <InputError message={memberError(idx, 'email')} />
+                                                                <InputError
+                                                                    message={memberError(
+                                                                        idx,
+                                                                        'email',
+                                                                    )}
+                                                                />
                                                             </div>
                                                             <div className="grid flex-1 gap-1.5">
                                                                 <Input
@@ -1066,7 +1090,12 @@ return;
                                                                     aria-label={`Team member ${idx + 1} phone number`}
                                                                     className="h-9 bg-background/50"
                                                                 />
-                                                                <InputError message={memberError(idx, 'phone')} />
+                                                                <InputError
+                                                                    message={memberError(
+                                                                        idx,
+                                                                        'phone',
+                                                                    )}
+                                                                />
                                                             </div>
                                                             <Button
                                                                 type="button"
@@ -1094,7 +1123,11 @@ return;
                                                         here.
                                                     </p>
                                                 )}
-                                                <InputError message={form.errors.team_members} />
+                                                <InputError
+                                                    message={
+                                                        form.errors.team_members
+                                                    }
+                                                />
                                             </div>
                                         </TabsContent>
                                     )}
@@ -1136,7 +1169,9 @@ return;
                                 Registration Closed
                             </CardTitle>
                             <CardDescription>
-                                Registration for {activeSession.name} is currently closed. You can return during the registration period.
+                                Registration for {activeSession.name} is
+                                currently closed. You can return during the
+                                registration period.
                             </CardDescription>
                         </CardHeader>
                     </Card>

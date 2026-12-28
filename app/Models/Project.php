@@ -68,6 +68,9 @@ class Project extends Model
         'video_url' => SafeLink::class,
     ];
 
+    // Shown as the status badge on the approvals and participant pages.
+    protected $appends = ['status_label'];
+
     protected static function booted(): void
     {
         // A deleted project can no longer be judged. Its assignments would

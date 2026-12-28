@@ -41,6 +41,29 @@ class ProjectVerificationTest extends TestCase
         $response->assertInertia(fn ($page) => $page->component('admin/approvals/index'));
     }
 
+    public function test_approvals_page_receives_the_status_label(): void
+    {
+        $admin = User::factory()->create(['role_id' => 1]);
+        $session = CompetitionSession::create(['name' => 'Session 1', 'is_active' => true]);
+        $category = Category::create(['session_id' => $session->id, 'code' => 'C1', 'name' => 'Tech']);
+
+        Project::create([
+            'session_id' => $session->id,
+            'category_id' => $category->id,
+            'user_id' => User::factory()->create(['role_id' => 4])->id,
+            'title' => 'Project 1',
+            'abstract' => 'Sample',
+            'institution_type' => 'utem',
+            'status' => Project::STATUS_APPROVED,
+            'supervisor_name' => 'Super',
+            'supervisor_email' => 's@test.com',
+        ]);
+
+        $this->actingAs($admin)
+            ->get(route('admin.approvals.index'))
+            ->assertInertia(fn ($page) => $page->where('projects.0.status_label', 'Approved'));
+    }
+
     public function test_admin_can_bulk_approve_projects(): void
     {
         $admin = User::factory()->create(['role_id' => 1]);

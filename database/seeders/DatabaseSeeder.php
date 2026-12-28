@@ -24,10 +24,10 @@ class DatabaseSeeder extends Seeder
         // Demo accounts use predictable credentials and must never be created in production.
         if (! app()->environment(['local', 'testing'])) {
             if (! User::withRole('admin')->exists()) {
-                $email = env('INOTEK_BOOTSTRAP_ADMIN_EMAIL');
-                $password = env('INOTEK_BOOTSTRAP_ADMIN_PASSWORD');
+                $email = config('app.bootstrap_admin.email');
+                $password = config('app.bootstrap_admin.password');
 
-                if (! filter_var($email, FILTER_VALIDATE_EMAIL) || ! is_string($password) || strlen($password) < 16) {
+                if (! is_string($email) || ! filter_var($email, FILTER_VALIDATE_EMAIL) || ! is_string($password) || strlen($password) < 16) {
                     throw new RuntimeException('Set a valid INOTEK_BOOTSTRAP_ADMIN_EMAIL and an INOTEK_BOOTSTRAP_ADMIN_PASSWORD of at least 16 characters to create the first production admin.');
                 }
 

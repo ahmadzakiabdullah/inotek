@@ -638,7 +638,7 @@ export default function AssignmentsIndex({
                                             </TableCell>
                                             <TableCell className="align-top font-mono text-xs font-semibold">{project.pcode ?? '—'}</TableCell>
                                             <TableCell className="align-top">
-                                                <div className="max-w-xs font-medium leading-snug">{project.title}</div>
+                                                <div className="max-w-xl min-w-[280px] font-medium leading-snug break-words whitespace-normal">{project.title}</div>
                                                 <div className="text-xs text-muted-foreground">{project.category?.name ?? '—'}</div>
                                             </TableCell>
                                             <TableCell className="align-top">
